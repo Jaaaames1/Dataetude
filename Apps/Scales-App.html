@@ -465,6 +465,75 @@ var IDB=(function(){
 // ── CONSTANTS ─────────────────────────────────────────────────────────────────
 var SH='\u266F',FL='\u266D',JF="'Josefin Sans',sans-serif";
 
+// ── DO RE MI NOTE NAMES (display only) ───────────────────────────────────────
+// The app works in letter names internally (C D E F G A B) and every lookup,
+// fingering key and saved value stays that way. When SETTINGS.solfege is on, the
+// text the person SEES is converted to fixed-do syllables (Do Re Mi Fa Sol La Si,
+// B = Si) by this one pass over the page's text, so nothing in the music logic
+// changes. Original text is remembered on each text node so switching back
+// restores it exactly. Chord qualities follow the syllable (Do m, Sol7, La\u00B0).
+var SOLFEGE={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+var SF_TOKEN=/(^|[^A-Za-z0-9\u266F\u266D])([A-G])([\u266F\u266D]{0,2})(maj7|m7|\u00B07|\u00F87|m|\u00B0|\+|\u00F8|7|[1-6])?(?![A-Za-z0-9\u266F\u266D])/g;
+var SF_NOTEISH=/^[\sA-G\u266F\u266D0-9\u00B0\u00F8m+,\/\u2013\u2014\-\u00B7()]*$/;
+var SF_KEYWORD=/^\s+(Major|Minor|major|minor|Natural|Harmonic|Melodic|Dim|Aug|Chords|Arpeggio|Pentatonic|Chromatic|\u2014|\u2013|-)/;
+function solfegeText(str){
+  if(!str||!/[A-G]/.test(str))return str;
+  var noteish=SF_NOTEISH.test(str);
+  return str.replace(SF_TOKEN,function(m,pre,L,acc,suf,off,whole){
+    // A bare letter (no sharp/flat, chord quality or octave) is only a note name
+    // when the text is a note list, or a key word follows ("A Major", "G Natural Minor").
+    if(!acc&&!suf){
+      var after=whole.slice(off+m.length);
+      if(!noteish&&!SF_KEYWORD.test(after))return m;
+    }
+    // minor / major-7 words get a thin space (Do m, Re m7, Sol maj7) so a chord never reads as another word (Dom); symbols and 7 attach (La\u00B0, Sol7)
+    return pre+SOLFEGE[L]+acc+((suf==='m'||suf==='m7'||suf==='maj7')?'\u2009':'')+(suf||'');
+  });
+}
+function sfProcess(n){
+  var cur=n.nodeValue,orig=n.__sfOrig;
+  if(SETTINGS.solfege){
+    var base=(orig!==undefined&&cur===n.__sfConv)?orig:cur; // app rewrote the text -> that is the new original
+    var conv=solfegeText(base);
+    if(conv!==base){n.__sfOrig=base;n.__sfConv=conv;if(cur!==conv)n.nodeValue=conv;}
+    else if(orig!==undefined){delete n.__sfOrig;delete n.__sfConv;}
+  }else if(orig!==undefined){
+    if(cur===n.__sfConv)n.nodeValue=orig;
+    delete n.__sfOrig;delete n.__sfConv;
+  }
+}
+function sfWalk(root){
+  if(!root)return;
+  if(root.nodeType===3){sfProcess(root);return;}
+  if(root.nodeType!==1)return;
+  var tg=root.tagName;if(tg==='SCRIPT'||tg==='STYLE'||tg==='TEXTAREA')return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+  while((n=w.nextNode())){var pt=n.parentNode&&n.parentNode.tagName;if(pt==='SCRIPT'||pt==='STYLE'||pt==='TEXTAREA')continue;list.push(n);}
+  list.forEach(sfProcess);
+}
+var _sfObs=null,_sfQueue=[],_sfTimer=0;
+function sfFlush(){
+  _sfTimer=0;var q=_sfQueue;_sfQueue=[];
+  q.forEach(function(n){if(n.isConnected)sfWalk(n);});
+}
+function sfStart(){
+  if(_sfObs||!window.MutationObserver)return;
+  _sfObs=new MutationObserver(function(muts){
+    if(!SETTINGS.solfege)return;
+    muts.forEach(function(m){
+      if(m.type==='characterData')_sfQueue.push(m.target);
+      else m.addedNodes.forEach(function(a){_sfQueue.push(a);});
+    });
+    if(!_sfTimer)_sfTimer=setTimeout(sfFlush,0);
+  });
+  _sfObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+function sfApplyAll(){
+  document.body.classList.toggle('solfege',!!SETTINGS.solfege);
+  sfStart();
+  sfWalk(document.body);
+}
+
 // Haptic feedback — uses Capacitor Haptics plugin on Android APK,
 // falls back to navigator.vibrate in browser
 function haptic(){
@@ -1052,7 +1121,7 @@ function persist(){var _pS=(window.UI&&UI.cofSavedOct!=null)?Object.assign({},S,
 // Palettes: [name, lhHighlight, lhDark, rhHighlight, rhDark]
 // Colours inspired by original reference — soft, pastel washes
 var SETTINGS={theme:'dark',palette:0,tempo:120,haptic:false,playOnLock:false,trainerWakeLock:true,defaultMetroSound:'loud',playCountIn:false,playCountInBars:1,
-  defaultKey:'C',defaultScaleType:'Major',showNoteNames:true,darkKeys:false,dismissedUpdateVersion:null,whatsNewSeen:0};
+  defaultKey:'C',defaultScaleType:'Major',showNoteNames:true,solfege:false,darkKeys:false,dismissedUpdateVersion:null,whatsNewSeen:0};
 var PALETTES=[
   // name, LH hi, LH dk, RH hi, RH dk
   ['Rose & Gold', '#f8c0d0','#a03050','#dfd090','#7a6010'],
@@ -4076,7 +4145,7 @@ function buildSettingsSheet(){
   var nnRow=el('div',{cls:'sett-row'});
   nnRow.appendChild(el('div',{},[
     el('div',{cls:'sett-name'},'Show note names below keys'),
-    el('div',{cls:'sett-note'},'Show C D E F G A B labels below piano keys')
+    el('div',{cls:'sett-note'},'Show note labels below piano keys')
   ]));
   var nnTogWrap=el('label',{cls:'tog-wrap'});
   var nnTogInp=el('input',{type:'checkbox'});
@@ -4091,6 +4160,23 @@ function buildSettingsSheet(){
   });
   nnTogWrap.appendChild(nnTogInp);nnTogWrap.appendChild(el('span',{cls:'tog-slider'}));
   nnRow.appendChild(nnTogWrap);dispSec.appendChild(nnRow);
+
+  // Do Re Mi note names (display only)
+  var sfRow=el('div',{cls:'sett-row'});
+  sfRow.appendChild(el('div',{},[
+    el('div',{cls:'sett-name'},'Do Re Mi note names'),
+    el('div',{cls:'sett-note'},'Show Do Re Mi Fa Sol La Si instead of the letter names')
+  ]));
+  var sfTogWrap=el('label',{cls:'tog-wrap'});
+  var sfTogInp=el('input',{type:'checkbox'});
+  if(SETTINGS.solfege)sfTogInp.checked=true;
+  sfTogInp.addEventListener('change',function(){
+    SETTINGS.solfege=sfTogInp.checked;
+    persist();
+    sfApplyAll();
+  });
+  sfTogWrap.appendChild(sfTogInp);sfTogWrap.appendChild(el('span',{cls:'tog-slider'}));
+  sfRow.appendChild(sfTogWrap);dispSec.appendChild(sfRow);
 
   // Dark keyboard toggle
   var dkRow=el('div',{cls:'sett-row'});
@@ -4419,7 +4505,7 @@ function buildSettingsSheet(){
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.9rem',fontWeight:'700',
       color:'var(--text)',letterSpacing:'0.06em',marginBottom:'4px'}},'Piano Scales Lab'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.6rem',
-      color:'var(--sub)',marginBottom:'4px'}},'Version 1.1.8'));
+      color:'var(--sub)',marginBottom:'4px'}},'Version 1.1.9'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.62rem',
       color:'var(--sub)',marginBottom:'20px',lineHeight:'1.5'}},'Piano scales, arpeggios and practice tools for every level'));
 
@@ -4641,14 +4727,8 @@ function showUpdatePopup(availableVersionCode){
 // again any time from Settings > About. build must match versionCode in
 // android/app/build.gradle; bump it, and rewrite items, with every release that
 // should show the popup. Order items New, then Improved, then Fixed, always. SETTINGS.whatsNewSeen remembers the last build shown.
-var WHATS_NEW={build:33,version:'1.1.8',items:[
-  {tag:'New',text:'Dim 7 Arpeggio scale type: all 12 keys, one or two octaves, with fingering for both hands.'},
-  {tag:'New',text:'Augmented chords on the Chords page and on the All chords screen.'},
-  {tag:'New',text:'Keys now visibly press down when you tap them, and when scales and chords play, on every keyboard.'},
-  {tag:'Improved',text:'Scale type buttons are tidier, in two neat rows.'},
-  {tag:'Improved',text:'The Circle of fifths button now stays available for Dim 7.'},
-  {tag:'Fixed',text:'The ⬆+3 key button now always moves up exactly 3 semitones.'},
-  {tag:'Fixed',text:'B♭ and E♭ harmonic minor right-hand fingering now matches the other minor scales.'}
+var WHATS_NEW={build:34,version:'1.1.9',items:[
+  {tag:'New',text:'Do Re Mi note names: switch them on in Settings, under Display, to see Do Re Mi Fa Sol La Si instead of letters everywhere in the app.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
@@ -8463,6 +8543,7 @@ IDB.load(function(saved){
       if(sv.defaultKey&&TONICS.find(function(r){return r.label===sv.defaultKey;}))SETTINGS.defaultKey=sv.defaultKey;
       if(sv.defaultScaleType&&STYPES.indexOf(sv.defaultScaleType)>=0)SETTINGS.defaultScaleType=sv.defaultScaleType;
       if(typeof sv.showNoteNames==='boolean')SETTINGS.showNoteNames=sv.showNoteNames;
+      if(typeof sv.solfege==='boolean')SETTINGS.solfege=sv.solfege;
       if(typeof sv.darkKeys==='boolean')SETTINGS.darkKeys=sv.darkKeys;
       if(typeof sv.btDelay==='number')SETTINGS.btDelay=sv.btDelay;
       if(typeof sv.dismissedUpdateVersion==='number')SETTINGS.dismissedUpdateVersion=sv.dismissedUpdateVersion;
@@ -8581,6 +8662,7 @@ IDB.load(function(saved){
   // Pre-populate fingering editor keyboards without switching to editor tab
   var _ekey=fkey(S.tonic,S.scaleType,S.melodicDir);
   if(_ekey){var _savedTab=S.tab;loadEditorScale(_ekey,true);S.tab=_savedTab;}
+  sfApplyAll(); // Do Re Mi note names, if the person has them switched on
   // What's New: a fresh install starts "up to date" (nothing to announce); an existing user sees it once per update.
   if(!saved){if(SETTINGS.whatsNewSeen!==WHATS_NEW.build){SETTINGS.whatsNewSeen=WHATS_NEW.build;persist();}}
   else if((SETTINGS.whatsNewSeen||0)<WHATS_NEW.build){scheduleWhatsNew(0);}
