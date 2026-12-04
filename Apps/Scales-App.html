@@ -524,7 +524,9 @@ function sfStart(){
       if(m.type==='characterData')_sfQueue.push(m.target);
       else m.addedNodes.forEach(function(a){_sfQueue.push(a);});
     });
-    if(!_sfTimer)_sfTimer=setTimeout(sfFlush,0);
+    // Convert right now, inside the observer callback: it runs before the browser paints,
+    // so the letter names are never visible for even one frame (a timer here let one through).
+    sfFlush();
   });
   _sfObs.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
