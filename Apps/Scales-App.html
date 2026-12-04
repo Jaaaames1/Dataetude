@@ -2300,7 +2300,11 @@ function cpTick(){
   });
   // Use exact same dur/vol as playChordNow so sound is identical to manual card taps
   clamped.forEach(function(m){playNote(m,ac.currentTime+0.01,1.8,0.45);});
-  if(CP.kbRef)CP.kbRef.upd(clamped,[],rhHi(),rhDk());
+  if(CP.kbRef){
+    CP.kbRef.upd(clamped,[],rhHi(),rhDk());
+    // the chord's keys also go down, as when a chord is tapped by hand (released a little before the next chord)
+    if(CP.kbRef.pulse)CP.kbRef.pulse(clamped,Math.min(380,Math.max(120,step-60)));
+  }
   CS.progStep=CP.pos;
   if(typeof refreshProgStepUI==='function')refreshProgStepUI();
   var isLast=CP.pos>=CP.seq.length-1;
@@ -4730,7 +4734,8 @@ function showUpdatePopup(availableVersionCode){
 // android/app/build.gradle; bump it, and rewrite items, with every release that
 // should show the popup. Order items New, then Improved, then Fixed, always. SETTINGS.whatsNewSeen remembers the last build shown.
 var WHATS_NEW={build:34,version:'1.1.9',items:[
-  {tag:'New',text:'Do Re Mi note names: switch them on in Settings, under Display, to see Do Re Mi Fa Sol La Si instead of letters everywhere in the app.'}
+  {tag:'New',text:'Do Re Mi note names: switch them on in Settings, under Display, to see Do Re Mi Fa Sol La Si instead of letters everywhere in the app.'},
+  {tag:'Improved',text:'Keys now press down when a chord progression plays, as they do for scales and single chords.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
