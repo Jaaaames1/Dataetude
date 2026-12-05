@@ -169,27 +169,28 @@ footer a:hover{color:#666;}
 <p>Tap <strong>Save Preset</strong> at the bottom of the Tempo Trainer panel to store your current set-up under a name — start, target and increment BPM, loops per step, Metro only, count-in, Training Info choices and any Scale Cycle keys and options. Tap <strong>Load Preset</strong> to bring a saved set-up back with one tap, or to delete ones you no longer need.</p>
 
 <h2>Scale Cycle</h2>
-<p>Extends the Tempo Trainer to rotate through multiple keys automatically at each tempo step.</p>
+<p>Extends the Tempo Trainer to rotate through a list of scales automatically at each tempo step. Each slot holds its own key and scale type.</p>
 
 <h3>Setting up Scale Cycle</h3>
 <ul class="guide">
   <li>Toggle Enable Scale Cycle in the Tempo Trainer panel</li>
-  <li>Tap the cycle button to open the key picker</li>
-  <li>Choose a scale type for the cycle — all keys use this type</li>
-  <li>Tap keys to include them — tap again to deselect</li>
-  <li>Choose Chromatic or Fifths order for the playback sequence</li>
+  <li>Tap <strong>Scale Cycle Slots</strong> to open the slots</li>
+  <li>Choose a scale type, then tap a key to put it in the selected slot &mdash; the next slot is selected for you, so tapping C, D, E fills slots 1, 2 and 3</li>
+  <li>Change the scale type between keys to mix types, for example C Major, C Nat Min and C Harm Min</li>
+  <li>Use &minus; and + to set 1 to 8 slots, tap a slot to select it and replace it, or tap Clear to empty them all</li>
+  <li>Slots play in order; empty slots are skipped</li>
 </ul>
-<div class="tip"><p>With 3 keys and Every N loops set to 2: C x2, D x2, E x2 at the first tempo, then all three again at the next tempo.</p></div>
+<div class="tip"><p>With Every N loops set to 2 and three filled slots: each slot plays twice at the first tempo, then all three again at the next tempo.</p></div>
 
 <h3>Key Change Mode</h3>
 <ul class="guide">
   <li><strong>Full Scale</strong> (default) — completes every note including the final root before switching.</li>
-  <li><strong>Smooth Transition</strong> — skips the final note and plays the first note of the next key in its place.</li>
+  <li><strong>Smooth Transition</strong> — skips the final note and plays the first note of the next slot in its place.</li>
 </ul>
 
 <h3>Pause Between Keys</h3>
 <p>Full Scale mode only. Adds a single beat gap with a metronome click between key changes. Enabled by default.</p>
-<div class="highlight"><p>For exam prep across all keys: select all 12 in fifths order, set your start and target BPM, Every N loops to 2, enable Count-in and Pause Between Keys. The app works through every key systematically, getting faster each round.</p></div>
+<div class="highlight"><p>For exam prep: fill the slots with the scales you need to practise, set your start and target BPM, Every N loops to 2, and enable Count-in and Pause Between Keys. The app works through every slot in order, getting faster each round.</p></div>
 
 <div class="nav-links"><a href="/piano-scales-lab">← Piano Scales Lab</a><a href="/piano-scales-lab/chords">Chord Progressions →</a></div>
 </main>
