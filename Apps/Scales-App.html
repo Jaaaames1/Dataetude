@@ -99,6 +99,10 @@ input{font-family:inherit;}
 @media(orientation:portrait) and (max-width:380px){
   .stype-wrap .pill{font-size:0.6rem;letter-spacing:0.01em;}
 }
+/* Scale Cycle sheet: the same two even rows of five as the Scales page, in any orientation */
+.cyc-types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
+.cyc-types .pill{padding:6px 0;text-align:center;white-space:nowrap;letter-spacing:0.02em;overflow:hidden;}
+@media(max-width:380px){.cyc-types .pill{font-size:0.6rem;letter-spacing:0.01em;}}
 .pill{padding:6px 11px;border-radius:14px;font-family:'Josefin Sans',sans-serif;
   font-size:0.67rem;letter-spacing:0.04em;cursor:pointer;}
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;}
@@ -723,11 +727,11 @@ var DEF={
 DEF['A'+SH+'/B'+FL+' Harmonic Minor'] = {lh:[2,1,3,2,1,4,3,2,1,3,2,1,4,3,2],rh:[2,1,2,3,1,2,3,4,1,2,3,1,2,3,4]};
 DEF['A'+SH+'/B'+FL+' Natural Minor'] = {lh:[2,1,3,2,1,4,3,2,1,3,2,1,4,3,2],rh:[2,1,2,3,1,2,3,4,1,2,3,1,2,3,4]};
 DEF['A'+SH+'/B'+FL+' Melodic Minor (Asc)'] = {lh:[2,1,3,2,1,4,3,2,1,3,2,1,4,3,2],rh:[2,1,2,3,1,2,3,4,1,2,3,1,2,3,4]};
-DEF['A'+SH+'/B'+FL+' Minor Arpeggio (2 oct.)'] = {lh:[3,2,1,3,2,1,3],rh:[2,3,1,2,3,1,2]};
+DEF['A'+SH+'/B'+FL+' Minor Arpeggio (2 oct.)'] = {lh:[3,2,1,3,2,1,2],rh:[2,3,1,2,3,1,2]};
 DEF['A'+FL+' Major'] = {lh:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,2],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
 DEF['A'+FL+' Major Arpeggio (2 oct.)'] = {lh:[2,1,4,2,1,4,2],rh:[2,1,2,4,1,2,4]};
 DEF['B'+FL+' Major'] = {lh:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,2],rh:[2,1,2,3,1,2,3,4,1,2,3,1,2,3,4]};
-DEF['B'+FL+' Major Arpeggio (2 oct.)'] = {lh:[3,2,1,3,2,1,3],rh:[2,1,2,4,1,2,4]};
+DEF['B'+FL+' Major Arpeggio (2 oct.)'] = {lh:[3,2,1,3,2,1,2],rh:[2,1,2,4,1,2,4]};
 DEF['C'+SH+'/D'+FL+' Major'] = {lh:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,2],rh:[2,3,1,2,3,4,1,2,3,1,2,3,4,1,2]};
 DEF['C'+SH+' Major Arpeggio (2 oct.)'] = {lh:[2,1,4,2,1,4,2],rh:[2,1,2,4,1,2,4]};
 DEF['C'+SH+' Harmonic Minor'] = {lh:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,2],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
@@ -745,12 +749,12 @@ DEF['F Natural Minor'] = {lh:[5,4,3,2,1,3,2,1,4,3,2,1,3,2,1],rh:[1,2,3,4,1,2,3,1
 DEF['F'+SH+'/G'+FL+' Harmonic Minor'] = {lh:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,2],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
 DEF['F'+SH+'/G'+FL+' Major'] = {lh:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,2],rh:[2,3,4,1,2,3,1,2,3,4,1,2,3,1,2]};
 DEF['F'+SH+' Major Arpeggio (2 oct.)'] = {lh:[5,3,2,1,3,2,1],rh:[1,2,3,1,2,3,5]};
-DEF['F'+SH+' Natural Minor'] = {lh:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,4],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
-DEF['F'+SH+' Melodic Minor (Asc)'] = {lh:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,4],rh:[2,3,1,2,3,4,1,2,3,1,2,3,4,1,3]};
+DEF['F'+SH+' Natural Minor'] = {lh:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,2],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
+DEF['F'+SH+' Melodic Minor (Asc)'] = {lh:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,2],rh:[2,3,1,2,3,4,1,2,3,1,2,3,4,1,3]};
 DEF['F'+SH+' Minor Arpeggio (2 oct.)'] = {lh:[2,1,4,2,1,4,2],rh:[2,1,2,4,1,2,4]};
 DEF['G'+SH+'/A'+FL+' Harmonic Minor'] = {lh:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,2],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
-DEF['G'+SH+'/A'+FL+' Natural Minor'] = {lh:[3,2,1,3,2,1,4,3,2,1,3,2,1,4,3],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
-DEF['G'+SH+'/A'+FL+' Melodic Minor (Asc)'] = {lh:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,3],rh:[3,4,1,2,3,1,2,3,4,1,2,3,1,2,3]};
+DEF['G'+SH+'/A'+FL+' Natural Minor'] = {lh:[3,2,1,3,2,1,4,3,2,1,3,2,1,3,2],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
+DEF['G'+SH+'/A'+FL+' Melodic Minor (Asc)'] = {lh:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,2],rh:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]};
 DEF['G'+SH+' Minor Arpeggio (2 oct.)'] = {lh:[2,1,4,2,1,4,2],rh:[2,1,2,4,1,2,4]};
 
 // Major Pentatonic fingering (one octave = 6 notes ascending, descending auto-mirrored)
@@ -862,8 +866,16 @@ DEF['G'+SH+' Minor Arpeggio (2 oct.)'] = {lh:[2,1,4,2,1,4,2],rh:[2,1,2,4,1,2,4]}
   });
 })();
 
-// Diminished 7th arpeggio, two octaves. The pattern is from a teacher's sheet (B); the same pattern is the starting point for every key.
+// Diminished 7th arpeggio, two octaves. The 1-2-3-4 pattern (teacher's sheet, B) is the default; black-note starts are set just below.
 KEY_MIN.forEach(function(nm){DEF[nm+' Dim 7 Arpeggio (2 oct.)']={lh:[5,4,3,2,1,4,3,2,1],rh:[1,2,3,4,1,2,3,4,5]};});
+// Beginning on C sharp the book (AB 3407) keeps the thumb off C sharp:
+DEF['C'+SH+' Dim 7 Arpeggio (2 oct.)']={lh:[3,2,1,4,3,2,1,3,2],rh:[2,1,2,3,4,1,2,3,4]};
+// Other black-note starts, thumbs on white keys (Fergus Black, ABRSM Grade 8 dim 7 guide); the pattern
+// carries on to the top note, and an opening RH 4 on a black key becomes 2, as the book does for C sharp.
+DEF['E'+FL+' Dim 7 Arpeggio (2 oct.)']={lh:[4,3,2,1,4,3,2,1,4],rh:[3,4,1,2,3,4,1,2,3]};
+DEF['F'+SH+' Dim 7 Arpeggio (2 oct.)']={lh:[3,2,1,4,3,2,1,4,3],rh:[2,1,2,3,4,1,2,3,4]};
+DEF['G'+SH+' Dim 7 Arpeggio (2 oct.)']={lh:[4,3,2,1,4,3,2,1,4],rh:[2,1,2,3,4,1,2,3,4]};
+DEF['B'+FL+' Dim 7 Arpeggio (2 oct.)']={lh:[4,3,2,1,4,3,2,1,4],rh:[3,4,1,2,3,4,1,2,3]};
 var FING=JSON.parse(JSON.stringify(DEF));
 var FNAMES=Object.keys(DEF).sort();
 var FP={C:{M:'C',Nm:'C',Hm:'C',Mm:'C',MA:'C',mA:'C'},D:{M:'D',Nm:'D',Hm:'D',Mm:'D',MA:'D',mA:'D'},E:{M:'E',Nm:'E',Hm:'E',Mm:'E',MA:'E',mA:'E'},F:{M:'F',Nm:'F',Hm:'F',Mm:'F',MA:'F',mA:'F'},G:{M:'G',Nm:'G',Hm:'G',Mm:'G',MA:'G',mA:'G'},A:{M:'A',Nm:'A',Hm:'A',Mm:'A',MA:'A',mA:'A'},B:{M:'B',Nm:'B',Hm:'B',Mm:'B',MA:'B',mA:'B'}};
@@ -908,10 +920,36 @@ function oneOctaveFing(e,st){
   if(r[7]===1)r[7]=Math.min(5,r[6]+1);
   return {rh:r,lh:l};
 }
+// Four-octave fingering is derived from the stored two-octave fingering, so edits
+// there carry through. The four-octave book prints the two-octave fingering and the
+// pattern carries on, so the crossovers keep alternating in the same order.
+// Two-octave data is p notes per octave + the top note: f[0..p-1] f[p..2p-1] f[2p].
+// The opening can differ at the bottom (e.g. LH 5) and the turnaround at the top, so:
+// first octave as stored, two middle octaves of f[p..2p-2] + f[p-1], then the second
+// octave and top note as stored. Where both octaves are alike this is a plain repeat.
+function ext4(f,p){
+  if(!f||f.length!==2*p+1)return f;
+  var mid=f.slice(p,2*p-1).concat([f[p-1]]);
+  return f.slice(0,p).concat(mid,mid,f.slice(p));
+}
+function fourOctaveFing(e,st){
+  if(st==='Chromatic'){
+    // Stored as 25 up + 24 down; extend each direction separately.
+    var ch=function(a){
+      var up=a.slice(0,25),dn=[a[24]].concat(a.slice(25));
+      var up4=ext4(up,12),dn4=dn.length===25?ext4(dn,12):dn;
+      return up4.concat(dn4.slice(1));
+    };
+    return {rh:ch(e.rh),lh:ch(e.lh)};
+  }
+  var p=st===DIM7?4:(st==='Major Arpeggio'||st==='Minor Arpeggio')?3:7;
+  return {rh:ext4(e.rh,p),lh:ext4(e.lh,p)};
+}
 function gf(tl,st,dir){
   var k=fkey(tl,st,dir),e=FING[k];
   if(!e)return null;
   if(S.octaves===1&&st!=='Major Pentatonic'&&st!=='Minor Pentatonic')return oneOctaveFing(e,st);
+  if(S.octaves===4&&st!=='Major Pentatonic'&&st!=='Minor Pentatonic')return fourOctaveFing(e,st);
   return e;
 }
 function mOf(pc,oc){return(oc+1)*12+pc;}
@@ -924,9 +962,10 @@ function midis(sem,st,dir,rs,re,oct){
   if(st==='Melodic Minor')key=dir==='ASC'?'Melodic Minor Asc':'Melodic Minor Desc';
   var iv=IV[key]||IV['Major'];
   var isPent=st==='Major Pentatonic'||st==='Minor Pentatonic';
-  // One octave when the Octaves setting is 1 (pentatonics are always one octave).
+  // 1, 2 or 4 octaves from the Octaves setting (pentatonics are always one octave).
   // The fingering editor passes oct=2 so it always works on the full two-octave data.
-  var loops=isPent?1:((oct===undefined?S.octaves:oct)===1?1:2);
+  var _o=oct===undefined?S.octaves:oct;
+  var loops=isPent?1:(_o===1?1:_o===4?4:2);
   var span=iv.reduce(function(a,b){return a+b;},0)*loops;
   var so=2;
   for(var o=0;o<=8;o++){var s=mOf(sem,o);if(s>=rs&&s+span<=re){so=o;break;}}
@@ -1090,7 +1129,16 @@ var LS=41,LE=83,RS=53,RE=95,KS=48,KE=88; // KS/KE = chord keyboard range
 // so it lands on the same starting pitch as the right hand and moves the
 // opposite direction.
 var LS_C=LS-12,LE_C=LE-12;
+// Four octaves: wider windows, hands an octave apart (RH starts C3..B3, LH C2..B2;
+// the top note of B major lands on B7, inside an 88-key piano). Contrary motion
+// isn't offered at four octaves (it would need eight octaves of keyboard).
+var RS4=48,RE4=107,LS4=36,LE4=95;
+function winRS(o){return (o===undefined?S.octaves:o)===4?RS4:RS;}
+function winRE(o){return (o===undefined?S.octaves:o)===4?RE4:RE;}
+function curRS(){return winRS();}
+function curRE(){return winRE();}
 function curLS(){
+  if(S.octaves===4)return LS4;
   if(!S.lhContrary)return LS;
   // Pentatonic scales only span one octave (not two, like every other scale
   // type here), so their own natural top note already lands exactly on the
@@ -1103,6 +1151,7 @@ function curLS(){
   return isPent?LS:LS_C;
 }
 function curLE(){
+  if(S.octaves===4)return LE4;
   if(!S.lhContrary)return LE;
   var isPent=S.scaleType==='Major Pentatonic'||S.scaleType==='Minor Pentatonic'||S.octaves===1;
   return isPent?LE:LE_C;
@@ -2829,9 +2878,9 @@ function trSeqLenFor(st,tonicLabel,oct){
   var row=TONICS.find(function(r){return r.label===tonicLabel;})||tRow();
   var sem=row.semitone,seq;
   if(st==='Melodic Minor'){
-    seq=melodicSeq(midis(sem,st,'ASC',RS,RE,oct),midis(sem,st,'DESC',RS,RE,oct));
+    seq=melodicSeq(midis(sem,st,'ASC',winRS(oct),winRE(oct),oct),midis(sem,st,'DESC',winRS(oct),winRE(oct),oct));
   } else {
-    seq=buildSeq(midis(sem,st,S.melodicDir,RS,RE,oct));
+    seq=buildSeq(midis(sem,st,S.melodicDir,winRS(oct),winRE(oct),oct));
   }
   return Math.max(1,seq.length-1);
 }
@@ -2844,7 +2893,7 @@ function stTotalMsForSched(sched,st,cfgAt){
   var cache={};
   function lenOf(e,i){
     var k=e.key||S.tonic,c=cfgAt?cfgAt(i):null;
-    var cst=c?c.st:st,coct=c?c.oct:undefined;
+    var cst=c?c.st:(e.st||st),coct=c?c.oct:undefined;
     var ck=k+'|'+cst+'|'+coct;
     if(cache[ck]===undefined)cache[ck]=trSeqLenFor(cst,k,coct);
     return cache[ck];
@@ -2859,9 +2908,10 @@ function stTotalMsForSched(sched,st,cfgAt){
     var prev=sched[i-1],cur=sched[i];
     // BPM step boundary: one note-gap plays at the old tempo but is counted at the new
     if(cur.bpm!==prev.bpm)total+=(30000/prev.bpm)-(30000/cur.bpm);
-    if(cur.key&&cur.key!==prev.key&&!ST.cycleSmooth){
+    if(cur.key&&(cur.key!==prev.key||(cur.st&&cur.st!==prev.st))&&!ST.cycleSmooth){
       total+=30000/cur.bpm;                       // extra root note at the new key's BPM
-      if(ST.cyclePause)total+=30000/prev.bpm;     // pause beat at the outgoing BPM
+      var _pb=ST.cyclePauseBeats|0;
+      if(_pb>0)total+=_pb*30000/prev.bpm;         // pause clicks at the outgoing BPM
     }
   }
   return total+debt;
@@ -2898,7 +2948,7 @@ function trStop(){
   if(wasMelodic){
     var sem=tRow().semitone,name=sName();
     var lm=midis(sem,S.scaleType,S.melodicDir,curLS(),curLE());
-    var rm=midis(sem,S.scaleType,S.melodicDir,RS,RE);
+    var rm=midis(sem,S.scaleType,S.melodicDir,curRS(),curRE());
     var f=gf(S.tonic,S.scaleType,S.melodicDir);
     var lf=f?f.lh:[],rf=f?f.rh:[];
     if(UI.lhKb){UI.lhKb.upd(lm,lf,lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+name;}
@@ -2941,7 +2991,7 @@ function trTick(){
       TR.displayDir=dir;
       var _sem=tRow().semitone;
       var _lm=midis(_sem,'Melodic Minor',dir,curLS(),curLE());
-      var _rm=midis(_sem,'Melodic Minor',dir,RS,RE);
+      var _rm=midis(_sem,'Melodic Minor',dir,curRS(),curRE());
       var _f=gf(S.tonic,'Melodic Minor',dir);
       var _lf=_f?_f.lh:[],_rf=_f?_f.rh:[];
       var _name=keyRoot(tRow().semitone,'Melodic Minor')+' Melodic Minor ('+(dir==='ASC'?'Asc':'Desc')+')';
@@ -2968,8 +3018,8 @@ function trTick(){
     var nextIdx=ST._schedIdx+1;
     if(nextIdx<ST._schedule.length){
       var nextEntry=ST._schedule[nextIdx];
-      if(nextEntry.key&&nextEntry.key!==S.tonic){
-        S.scaleType=ST.cycleScaleType;
+      if(nextEntry.key&&(nextEntry.key!==S.tonic||(nextEntry.st&&nextEntry.st!==S.scaleType))){
+        S.scaleType=nextEntry.st||ST.cycleScaleType;
         TR._targetTonic=nextEntry.key;
         TR.keyChangeQueued=true;
         ST._cycleKeyChangePending=true;
@@ -3004,6 +3054,7 @@ function trTick(){
     if(TR.pendingContrary!=null){S.lhContrary=TR.pendingContrary;persist();}
     TR.pendingContrary=null;
     if(TR.pendingOctaves!=null){S.octaves=TR.pendingOctaves;persist();}
+    if(S.lhContrary&&S.octaves===4){S.octaves=2;persist();}
     TR.pendingOctaves=null;TR._octOnly=false;TR._cfgApplied=true;
     if(UI.updateOctBtnUI)UI.updateOctBtnUI();
     if(UI.stUpdateDuration)UI.stUpdateDuration();
@@ -3012,25 +3063,25 @@ function trTick(){
     var sem2=(TONICS.find(function(r){return r.label===S.tonic;})||TONICS[0]).semitone;
     var isMel=S.scaleType==='Melodic Minor';
     if(isMel){
-      var rhA=midis(sem2,'Melodic Minor','ASC',RS,RE);
-      var rhD=midis(sem2,'Melodic Minor','DESC',RS,RE);
+      var rhA=midis(sem2,'Melodic Minor','ASC',curRS(),curRE());
+      var rhD=midis(sem2,'Melodic Minor','DESC',curRS(),curRE());
       var lhA=midis(sem2,'Melodic Minor','ASC',curLS(),curLE());
       var lhD=midis(sem2,'Melodic Minor','DESC',curLS(),curLE());
       function mSeq2(a,d,reversed){var up=a.slice();var dn=d.slice().reverse();if(reversed){if(up.length&&up[0]===dn[dn.length-1])up=up.slice(1);return dn.concat(up);}if(dn.length&&dn[0]===up[up.length-1])dn=dn.slice(1);return up.concat(dn);}
       TR.rhSeq=mSeq2(rhA,rhD);TR.lhSeq=mSeq2(lhA,lhD,S.lhContrary);TR.melodicAscLen=rhA.length;
     } else {
       TR.lhSeq=buildSeq(midis(sem2,S.scaleType,S.melodicDir,curLS(),curLE()),S.lhContrary);
-      TR.rhSeq=buildSeq(midis(sem2,S.scaleType,S.melodicDir,RS,RE));
+      TR.rhSeq=buildSeq(midis(sem2,S.scaleType,S.melodicDir,curRS(),curRE()));
       TR.melodicAscLen=-1;
     }
     TR.displayDir=null;TR.pos=0;
     var dir3=isMel?'ASC':S.melodicDir;
     var f3=gf(S.tonic,S.scaleType,dir3);
-    if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE())){
+    if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
       UI.rebuildLhKeyboardDom();
     }
     if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+sName();}
-    if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,RS,RE),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
+    if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
     if(UI.updateScaleKcBtn)UI.updateScaleKcBtn();
     refreshScaleHeader();
     if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
@@ -3153,6 +3204,7 @@ function trTick(){
           if(TR.pendingContrary!=null){S.lhContrary=TR.pendingContrary;persist();}
           TR.pendingContrary=null;
     if(TR.pendingOctaves!=null){S.octaves=TR.pendingOctaves;persist();}
+    if(S.lhContrary&&S.octaves===4){S.octaves=2;persist();}
     TR.pendingOctaves=null;TR._octOnly=false;TR._cfgApplied=true;
     if(UI.updateOctBtnUI)UI.updateOctBtnUI();
     if(UI.stUpdateDuration)UI.stUpdateDuration();
@@ -3161,25 +3213,25 @@ function trTick(){
           var sem2=(TONICS.find(function(r){return r.label===S.tonic;})||TONICS[0]).semitone;
           var isMel=S.scaleType==='Melodic Minor';
           if(isMel){
-            var rhA=midis(sem2,'Melodic Minor','ASC',RS,RE);
-            var rhD=midis(sem2,'Melodic Minor','DESC',RS,RE);
+            var rhA=midis(sem2,'Melodic Minor','ASC',curRS(),curRE());
+            var rhD=midis(sem2,'Melodic Minor','DESC',curRS(),curRE());
             var lhA=midis(sem2,'Melodic Minor','ASC',curLS(),curLE());
             var lhD=midis(sem2,'Melodic Minor','DESC',curLS(),curLE());
             function mSeq(a,d,reversed){var up=a.slice();var dn=d.slice().reverse();if(reversed){if(up.length&&up[0]===dn[dn.length-1])up=up.slice(1);return dn.concat(up);}if(dn.length&&dn[0]===up[up.length-1])dn=dn.slice(1);return up.concat(dn);}
             TR.rhSeq=mSeq(rhA,rhD);TR.lhSeq=mSeq(lhA,lhD,S.lhContrary);TR.melodicAscLen=rhA.length;
           } else {
             TR.lhSeq=buildSeq(midis(sem2,S.scaleType,S.melodicDir,curLS(),curLE()),S.lhContrary);
-            TR.rhSeq=buildSeq(midis(sem2,S.scaleType,S.melodicDir,RS,RE));
+            TR.rhSeq=buildSeq(midis(sem2,S.scaleType,S.melodicDir,curRS(),curRE()));
             TR.melodicAscLen=-1;
           }
           TR.displayDir=null;TR.pos=0;
           var dir3=isMel?'ASC':S.melodicDir;
           var f3=gf(S.tonic,S.scaleType,dir3);
-          if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE())){
+          if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
             UI.rebuildLhKeyboardDom();
           }
           if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+sName();}
-          if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,RS,RE),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
+          if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
           if(UI.updateScaleKcBtn)UI.updateScaleKcBtn();
           refreshScaleHeader();
           if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
@@ -3481,8 +3533,8 @@ function trPlayCurrent(){
   if(isMelodic){
     var lhAsc=midis(sem,'Melodic Minor','ASC',curLS(),curLE());
     var lhDesc=midis(sem,'Melodic Minor','DESC',curLS(),curLE());
-    var rhAsc=midis(sem,'Melodic Minor','ASC',RS,RE);
-    var rhDesc=midis(sem,'Melodic Minor','DESC',RS,RE);
+    var rhAsc=midis(sem,'Melodic Minor','ASC',curRS(),curRE());
+    var rhDesc=midis(sem,'Melodic Minor','DESC',curRS(),curRE());
 
     TR.rhSeq=melodicSeq(rhAsc,rhDesc);
     TR.lhSeq=melodicSeq(lhAsc,lhDesc,S.lhContrary);
@@ -3491,7 +3543,7 @@ function trPlayCurrent(){
     TR.displayDir=null;
   } else {
     var lhMs=midis(sem,S.scaleType,S.melodicDir,curLS(),curLE());
-    var rhMs=midis(sem,S.scaleType,S.melodicDir,RS,RE);
+    var rhMs=midis(sem,S.scaleType,S.melodicDir,curRS(),curRE());
     TR.lhSeq=buildSeq(lhMs,S.lhContrary);
     TR.rhSeq=buildSeq(rhMs);
     TR.melodicAscLen=-1;
@@ -3606,9 +3658,11 @@ function mkKb(label,sM,eM){
   var _pt={}; // per-key token so a quick second tap isn't released early by the first tap's spring-back timer
   function press(midi,on){_pressed[midi]=on?true:false;upd([],[]);}
 
-  // Gesture handler: touchAction:none so we control everything.
-  // Direction locked after 6px movement. Vertical releases pointer capture so
-  // native scroll of the correct ancestor works unhindered.
+  // Gesture handler. Keys are touch-action:pan-y, so a vertical swipe that starts
+  // on the keyboard is the browser's own page scroll (with its fling/momentum, like
+  // anywhere else on the page); the browser then sends pointercancel and the key is
+  // released. Taps and sideways drags (scrolling the keyboard) are handled here.
+  // The vertical branch below remains for mouse drags, where there is no native pan.
   var ptrs={};
   function findScrollParent(){
     // Walk up from cv to find a scrollable ancestor for vertical scroll
@@ -3701,7 +3755,7 @@ function mkKb(label,sM,eM){
       border:'1px solid var(--wborder)',borderRadius:'0 0 4px 4px',
       boxShadow:'inset 0 -2px 4px rgba(0,0,0,.1)',zIndex:'1',
       display:'flex',alignItems:'flex-end',justifyContent:'center',paddingBottom:'4px',
-      userSelect:'none',touchAction:'none',cursor:'pointer'}});
+      userSelect:'none',touchAction:'pan-y',cursor:'pointer'}});
     k.dataset.midi=wk.midi;
     var lb=el('span',{style:{fontSize:(0.72*_kbs)+'rem',fontFamily:JF,fontWeight:'700',lineHeight:'1',userSelect:'none',display:'none'}});
     k.appendChild(lb);ka.appendChild(k);wn.push({n:k,lb:lb,midi:wk.midi});
@@ -3715,7 +3769,7 @@ function mkKb(label,sM,eM){
       background:'var(--bkey)',borderRadius:'0 0 3px 3px',
       boxShadow:'0 3px 7px rgba(0,0,0,.7)',zIndex:'2',
       display:'flex',alignItems:'flex-end',justifyContent:'center',paddingBottom:'3px',
-      userSelect:'none',touchAction:'none',cursor:'pointer'}});
+      userSelect:'none',touchAction:'pan-y',cursor:'pointer'}});
     k.dataset.midi=bk.midi;
     var lb=el('span',{style:{fontSize:(0.58*_kbs)+'rem',fontFamily:JF,fontWeight:'700',lineHeight:'1',
       userSelect:'none',display:'none',color:'#fff',textShadow:'0 1px 2px rgba(0,0,0,.8)'}});
@@ -3826,7 +3880,7 @@ function buildEditorPanel(){
   FE.title=el("div",{style:{fontFamily:JF,fontSize:"0.92rem",fontWeight:"700",lineHeight:"1.3",marginBottom:"8px",color:"var(--text)"}},"");
   wrap.appendChild(FE.title);
   wrap.appendChild(el('p',{style:{fontSize:'0.62rem',color:'#666',fontFamily:JF,letterSpacing:'0.04em',marginBottom:'10px',lineHeight:'1.6'}},
-    'Select a scale. Tap any highlighted key to cycle its finger number (1\u21922\u21923\u21924\u21925\u21921).'));
+    'Select a scale. Tap any highlighted key to cycle its finger number (1\u21922\u21923\u21924\u21925\u21921). One and four octaves follow the fingering you set here.'));
 
   FE.rhKb=mkKb("RIGHT HAND",RS,RE);
   FE.lhKb=mkKb("LEFT HAND",LS,LE);
@@ -4078,6 +4132,7 @@ function buildSettingsSheet(){
     b.onclick=function(){
       SETTINGS.theme=th.id;
       applyTheme();persist();
+      if(UI.updateOctBtnUI)UI.updateOctBtnUI(); // its 1/2/4 colours depend on light or dark
       // Refresh keyboard highlight colours without calling update() (which stops playback)
       if(UI.rhKb)UI.rhKb.upd([],[],rhHi(),rhDk());
       if(UI.lhKb)UI.lhKb.upd([],[],lhHi(),lhDk());
@@ -4511,7 +4566,7 @@ function buildSettingsSheet(){
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.9rem',fontWeight:'700',
       color:'var(--text)',letterSpacing:'0.06em',marginBottom:'4px'}},'Piano Scales Lab'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.6rem',
-      color:'var(--sub)',marginBottom:'4px'}},'Version 1.1.9'));
+      color:'var(--sub)',marginBottom:'4px'}},'Version 1.2.0'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.62rem',
       color:'var(--sub)',marginBottom:'20px',lineHeight:'1.5'}},'Piano scales, arpeggios and practice tools for every level'));
 
@@ -4733,9 +4788,13 @@ function showUpdatePopup(availableVersionCode){
 // again any time from Settings > About. build must match versionCode in
 // android/app/build.gradle; bump it, and rewrite items, with every release that
 // should show the popup. Order items New, then Improved, then Fixed, always. SETTINGS.whatsNewSeen remembers the last build shown.
-var WHATS_NEW={build:34,version:'1.1.9',items:[
+var WHATS_NEW={build:35,version:'1.2.0',items:[
+  {tag:'New',text:'Four octaves: tap the Octaves button to go 1, 2, 4. Scales, arpeggios and diminished sevenths play over four octaves with the fingering carried on, and the keyboards widen and scroll.'},
+  {tag:'New',text:'Scale Cycle slots: fill up to 12 slots with any scale type and key, such as C Major, C Nat Min, C Harm Min, and the Tempo Trainer cycles through them in order, with 0 to 4 clicks between them.'},
   {tag:'New',text:'Do Re Mi note names: switch them on in Settings, under Display, to see Do Re Mi Fa Sol La Si instead of letters everywhere in the app.'},
-  {tag:'Improved',text:'Keys now press down when a chord progression plays, as they do for scales and single chords.'}
+  {tag:'Improved',text:'Keys now press down when a chord progression plays, as they do for scales and single chords.'},
+  {tag:'Fixed',text:'Fingering corrections: F\u266f and G\u266f minor scales, B\u266d arpeggios, and diminished sevenths starting on black keys (thumbs now on white keys). Any fingering you edited yourself is kept.'},
+  {tag:'Fixed',text:'Swiping up or down from the keyboard now keeps scrolling smoothly, like anywhere else on the page.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
@@ -5275,6 +5334,9 @@ function showCircleOverlay(){
   var prevHand=TR.handMode;
   // The keyboard here shows a single octave, so play a single octave too (the Octaves setting is put back on close, never saved).
   var prevOct=S.octaves;UI.cofSavedOct=prevOct;S.octaves=1;if(UI.updateOctBtnUI)UI.updateOctBtnUI();
+  // Coming from four octaves, put the keyboards back to the normal range before the right hand is moved in here
+  // (resizing swaps the keyboard for a new one, which must happen while it's still on the Scales page). Close puts four back via update().
+  if(UI.rebuildLhKeyboardDom&&UI.lhKb&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){UI.rebuildLhKeyboardDom();}
   TR.handMode='rh';setTransportUI();
   if(UI.handStack)UI.handStack.style.display='none';
   if(UI.handSepAfter)UI.handSepAfter.style.display='none';
@@ -6484,7 +6546,7 @@ function buildUI(){
   UI.mP=el('div',{style:{padding:'0',display:S.tab==='metro'?'block':'none',overflowY:'auto'}});
 
   // ── SCALES TAB ──
-  UI.rhKb=mkKb('RIGHT HAND \u2014 '+sName(),RS,RE);
+  UI.rhKb=mkKb('RIGHT HAND \u2014 '+sName(),curRS(),curRE());
   UI.lhKb=mkKb('LEFT HAND \u2014 '+sName(),curLS(),curLE());
   UI.kP.appendChild(UI.rhKb.wrap);
   UI.kP.appendChild(UI.lhKb.wrap);
@@ -6519,6 +6581,16 @@ function buildUI(){
     newKb.upd(lm2,lf2,lhHi(),lhDk());
     if(oldWrap.parentNode)oldWrap.parentNode.replaceChild(newKb.wrap,oldWrap);
     UI.lhKb=newKb;
+    // Four octaves uses a wider right-hand range too: swap that keyboard the same way.
+    if(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())){
+      var oldRh=UI.rhKb,newRh=mkKb('RIGHT HAND \u2014 '+sName(),curRS(),curRE());
+      var rm2=midis(sem2,S.scaleType,S.melodicDir,curRS(),curRE());
+      newRh.upd(rm2,f2?f2.rh:[],rhHi(),rhDk());
+      if(oldRh.wrap.parentNode)oldRh.wrap.parentNode.replaceChild(newRh.wrap,oldRh.wrap);
+      UI.rhKb=newRh;
+      UI.rhKb.cv.scrollLeft=targetScrollLeft;
+      if(window.TR&&TR.kbRH===oldRh)TR.kbRH=newRh;
+    }
     UI.lhKb.cv.scrollLeft=targetScrollLeft;
     wireLhScrollSync();
     // The trainer keeps its own reference to which keyboard to flash during
@@ -6607,6 +6679,7 @@ function buildUI(){
       updateContraryToggleUI();
     } else {
       S.lhContrary=contraryInp.checked;
+      if(S.lhContrary&&S.octaves===4){S.octaves=2;if(UI.updateOctBtnUI)UI.updateOctBtnUI();}
       persist();
       rebuildLhKeyboard();
     }
@@ -6615,7 +6688,8 @@ function buildUI(){
   contraryGroup.appendChild(contraryTogWrap);
   syncRow.appendChild(contraryGroup);
 
-  // Octaves: 1 or 2. Selector only for now — playback doesn't use it yet.
+  // Octaves: 1, 2 or 4. Four isn't offered with contrary motion.
+  function nextOct(cur,contrary){return cur===1?2:cur===2?(contrary?1:4):1;}
   var octGroup=el('div',{style:{display:'flex',alignItems:'center',gap:'6px'}});
   octGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'OCTAVES'));
   function octLabel(){return String(S.octaves);}
@@ -6626,17 +6700,25 @@ function buildUI(){
     var pend=TR.pendingOctaves!=null;
     var shown=pend?TR.pendingOctaves:S.octaves;
     UI.octBtn.textContent=String(shown);
+    // Each setting has its own colour: 1 yellow, 2 green (the usual active colour), 4 purple.
+    // A pending change while playing keeps the faint amber "queued" look.
+    var lt=SETTINGS.theme==='light';
+    var OCT_COL={
+      1:lt?{c:'#8a6d00',bg:'rgba(200,160,0,0.14)',b:'rgba(160,120,0,0.45)'}:{c:'#e8c547',bg:'rgba(232,197,71,0.13)',b:'rgba(232,197,71,0.42)'},
+      4:lt?{c:'#6a4bc4',bg:'rgba(110,80,200,0.12)',b:'rgba(110,80,200,0.45)'}:{c:'#b49cf0',bg:'rgba(160,130,240,0.15)',b:'rgba(160,130,240,0.45)'}
+    };
+    var oc=!pend&&OCT_COL[shown];
     UI.octBtn.className='kb-sync-btn'+(shown===2&&!pend?' active':'');
-    UI.octBtn.style.background=pend?'rgba(255,180,0,0.07)':'';
-    UI.octBtn.style.color=pend?'#aa8822':'';
-    UI.octBtn.style.border=pend?'1px solid rgba(255,180,0,0.15)':'';
+    UI.octBtn.style.background=pend?'rgba(255,180,0,0.07)':(oc?oc.bg:'');
+    UI.octBtn.style.color=pend?'#aa8822':(oc?oc.c:'');
+    UI.octBtn.style.border=pend?'1px solid rgba(255,180,0,0.15)':(oc?'1px solid '+oc.b:'');
     UI.octBtn.style.boxShadow='none';
   }
   UI.updateOctBtnUI=updateOctBtnUI;
   UI.octBtn.onclick=function(){
     if(TR.active&&TR.loop){
       var cur=TR.pendingOctaves!=null?TR.pendingOctaves:S.octaves;
-      var target=cur===2?1:2;
+      var target=nextOct(cur,TR.pendingContrary!=null?TR.pendingContrary:S.lhContrary);
       if(target===S.octaves){
         TR.pendingOctaves=null; // flicked back to what's already playing — cancel
         if(TR._octOnly){TR._octOnly=false;TR.keyChangeQueued=false;TR._targetTonic=null;} // nothing else was waiting
@@ -6652,7 +6734,7 @@ function buildUI(){
       }
       updateOctBtnUI();
     } else {
-      S.octaves=S.octaves===2?1:2;
+      S.octaves=nextOct(S.octaves,S.lhContrary);
       persist();
       updateOctBtnUI();
       rebuildLhKeyboard();
@@ -6808,9 +6890,24 @@ function buildUI(){
   trans.appendChild(transRow1);
 
   // ── TEMPO TRAINER ──────────────────────────────────────────────────────────
-  var ST=window.ST||{active:false,startBpm:60,targetBpm:120,increment:5,everyLoops:2,loopCount:0,metroOnly:false,countIn:true,countInBars:1,goalReached:false,goalLoopCount:0,overlayModes:['bpm','time'],countdownMs:null,lastLoopMs:0,
-    cycleMode:false,cycleScaleType:'Major',cycleKeys:[],cycleIdx:0,cycleRoundLoops:0,cycleSmooth:false,cyclePause:true,cycleOrder:'chromatic'};
+  var ST=window.ST||{active:false,startBpm:60,targetBpm:120,increment:5,everyLoops:2,loopCount:0,metroOnly:false,countIn:true,countInBars:1,goalReached:false,goalLoopCount:0,overlayModes:['bpm','time','next'],countdownMs:null,lastLoopMs:0,
+    cycleMode:false,cycleScaleType:'Major',cycleSlots:[null,null],cycleIdx:0,cycleRoundLoops:0,cycleSmooth:false,cyclePauseBeats:1};
   window.ST=ST;
+  // Scale Cycle slots: each slot is {k:key label, t:scale type} or null (empty).
+  // Played in slot order; empty slots are skipped. ST_SLOT_MIN to ST_SLOT_MAX slots.
+  var ST_SLOT_MAX=12,ST_SLOT_MIN=2;
+  function stCycleList(){return (ST.cycleSlots||[]).filter(function(x){return x&&x.k&&x.t;});}
+  window.stCycleList=stCycleList;
+  // Older presets stored a set of keys, one scale type and an order (chromatic/fifths)
+  function stSlotsFromKeys(keys,type,order){
+    var F=[0,7,2,9,4,11,6,1,8,3,10,5];
+    var semOf=function(k){return (TONICS.find(function(r){return r.label===k;})||{semitone:0}).semitone;};
+    var ks=(keys||[]).slice().sort(function(a,b){
+      return order==='fifths'?F.indexOf(semOf(a))-F.indexOf(semOf(b)):semOf(a)-semOf(b);});
+    var out=ks.map(function(k){return {k:k,t:type||'Major'};});
+    while(out.length<2)out.push(null);
+    return out;
+  }
   var stSection=el('div',{style:{margin:'12px 0 0'}});
   stSection.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.58rem',letterSpacing:'0.14em',color:'var(--sub)',marginBottom:'8px',paddingLeft:'2px'}},'TEMPO TRAINER'));
   var stPanel=el('div',{style:{display:'flex',background:'var(--ov-bg)',
@@ -6926,25 +7023,13 @@ function buildUI(){
     // Scale type the session will actually play (Scale Cycle switches to its own type)
     // While a type change is queued, S.scaleType already holds the target — the estimate must describe what is actually playing
     var _playSt=(TR.active&&TR.loop&&TR.keyChangeQueued&&TR.keyChangeOrigScaleType)?TR.keyChangeOrigScaleType:S.scaleType;
-    var estType=(ST.cycleMode&&ST.cycleKeys&&ST.cycleKeys.length>0)?ST.cycleScaleType:_playSt;
+    var estType=_playSt;
     var start=ST.startBpm,target=ST.targetBpm,incr=ST.increment,loops=ST.everyLoops;
     if(start>=target||incr<=0){stDurationEl.textContent='';return;}
 
     // Build lightweight schedule matching the real schedule builder exactly
-    var FIFTHS_S=[0,7,2,9,4,11,6,1,8,3,10,5];
-    var estKeys=ST.cycleMode&&ST.cycleKeys&&ST.cycleKeys.length>0
-      ?ST.cycleKeys.slice().sort(function(a,b){
-          var orderArr=ST.cycleOrder==='fifths'?FIFTHS_S:null;
-          if(orderArr){
-            var sa2=(window.TONICS.find(function(r){return r.label===a;})||{semitone:0}).semitone;
-            var sb2=(window.TONICS.find(function(r){return r.label===b;})||{semitone:0}).semitone;
-            return orderArr.indexOf(sa2)-orderArr.indexOf(sb2);
-          }
-          var sa=(window.TONICS.find(function(r){return r.label===a;})||{semitone:0}).semitone;
-          var sb=(window.TONICS.find(function(r){return r.label===b;})||{semitone:0}).semitone;
-          return sa-sb;})
-      :null;
-    var keyCount=estKeys?estKeys.length:1;
+    var estKeys=ST.cycleMode?stCycleList():[];
+    if(!estKeys.length)estKeys=null;
 
     var estSched=[];
     var lastBpmE=start;
@@ -6952,7 +7037,7 @@ function buildUI(){
       lastBpmE=bpmE;
       if(estKeys){
         for(var ki=0;ki<estKeys.length;ki++){
-          for(var li=0;li<loops;li++) estSched.push({bpm:bpmE,key:estKeys[ki]});
+          for(var li=0;li<loops;li++) estSched.push({bpm:bpmE,key:estKeys[ki].k,st:estKeys[ki].t});
         }
       } else {
         for(var li2=0;li2<loops;li2++) estSched.push({bpm:bpmE,key:null});
@@ -6961,7 +7046,7 @@ function buildUI(){
     if(lastBpmE<target){
       if(estKeys){
         for(var ki2=0;ki2<estKeys.length;ki2++){
-          for(var li3=0;li3<loops;li3++) estSched.push({bpm:target,key:estKeys[ki2]});
+          for(var li3=0;li3<loops;li3++) estSched.push({bpm:target,key:estKeys[ki2].k,st:estKeys[ki2].t});
         }
       } else {
         for(var li4=0;li4<loops;li4++) estSched.push({bpm:target,key:null});
@@ -7041,7 +7126,7 @@ function buildUI(){
     if(nextIdx>=ST._schedule.length)return null;
     var entry=ST._schedule[nextIdx];
     if(!entry.key)return null;
-    return entry.key+' '+(ST.cycleScaleType||'Major');
+    return entry.key+' '+(entry.st||ST.cycleScaleType||'Major');
   }
 
   function stUpdateCountdown(){
@@ -7176,7 +7261,7 @@ function buildUI(){
         _wakeActive=true;_updateWakeBtn();_acquireWakeLock();
       }
       ST._trainerWasAwake=_trainerWasAwake;
-      if(ST.cycleMode&&ST.cycleKeys.length===0){
+      if(ST.cycleMode&&stCycleList().length===0){
         var warnMod=el('div',{style:{position:'fixed',inset:'0',zIndex:'9999',
           background:'rgba(0,0,0,0.6)',display:'flex',alignItems:'center',
           justifyContent:'center'}});
@@ -7187,7 +7272,7 @@ function buildUI(){
         warnBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.75rem',fontWeight:'700',
           color:'var(--text)',marginBottom:'8px',letterSpacing:'0.04em'}},'Scale Cycle is enabled'));
         warnBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.65rem',color:'var(--sub)',
-          lineHeight:'1.5',marginBottom:'16px'}},'No keys are selected. Open Scale Cycle Keys and pick at least one key to practice.'));
+          lineHeight:'1.5',marginBottom:'16px'}},'All the slots are empty. Open Scale Cycle Slots and fill at least one slot to practise.'));
         var warnClose=el('button',{style:{fontFamily:JF,fontSize:'0.65rem',fontWeight:'600',
           padding:'8px 20px',borderRadius:'8px',background:'var(--ov-bg)',
           color:'var(--text)',border:'1px solid var(--ov-border)',cursor:'pointer'}},'OK');
@@ -7200,24 +7285,12 @@ function buildUI(){
       }
       ST.active=true;ST.goalReached=false;ST.goalLoopCount=0;
 
-      // Sort cycle keys chromatically
-      // Fifths order by semitone: C G D A E B F# C# G# D# A# F
-      var FIFTHS_SEMITONES=[0,7,2,9,4,11,6,1,8,3,10,5];
-      var sortedKeys=ST.cycleMode&&ST.cycleKeys.length>0
-        ?ST.cycleKeys.slice().sort(function(a,b){
-            var orderArr=ST.cycleOrder==='fifths'?FIFTHS_SEMITONES:null;
-            if(orderArr){
-              var sa=(TONICS.find(function(r){return r.label===a;})||{semitone:0}).semitone;
-              var sb=(TONICS.find(function(r){return r.label===b;})||{semitone:0}).semitone;
-              return orderArr.indexOf(sa)-orderArr.indexOf(sb);
-            }
-            var sa2=(TONICS.find(function(r){return r.label===a;})||{semitone:0}).semitone;
-            var sb2=(TONICS.find(function(r){return r.label===b;})||{semitone:0}).semitone;
-            return sa2-sb2;})
-        :null;
+      // Scale Cycle: the filled slots, in slot order
+      var sortedKeys=ST.cycleMode?stCycleList():[];
+      if(!sortedKeys.length)sortedKeys=null;
       ST._sortedCycleKeys=sortedKeys;
 
-      // Build schedule: [{bpm,key}] for every individual loop
+      // Build schedule: [{bpm,key,st}] for every individual loop
       var sched=[];
       var lastBpm=ST.startBpm;
       for(var sb2=ST.startBpm;sb2<=ST.targetBpm;sb2+=ST.increment){
@@ -7225,7 +7298,7 @@ function buildUI(){
         if(sortedKeys){
           for(var ki=0;ki<sortedKeys.length;ki++){
             for(var li=0;li<ST.everyLoops;li++){
-              sched.push({bpm:sb2,key:sortedKeys[ki]});
+              sched.push({bpm:sb2,key:sortedKeys[ki].k,st:sortedKeys[ki].t});
             }
           }
         } else {
@@ -7239,7 +7312,7 @@ function buildUI(){
         if(sortedKeys){
           for(var ki2=0;ki2<sortedKeys.length;ki2++){
             for(var li3=0;li3<ST.everyLoops;li3++){
-              sched.push({bpm:ST.targetBpm,key:sortedKeys[ki2]});
+              sched.push({bpm:ST.targetBpm,key:sortedKeys[ki2].k,st:sortedKeys[ki2].t});
             }
           }
         } else {
@@ -7253,9 +7326,9 @@ function buildUI(){
 
       // Calculate exact total session ms from the scale that will actually play
       // (computed fresh — not from whatever scale happened to be played last)
-      var _schedType=(sortedKeys&&sortedKeys.length>0)?ST.cycleScaleType:S.scaleType;
+      var _schedType=S.scaleType;
       ST._schedIsCycle=!!(sortedKeys&&sortedKeys.length>0);
-      ST._cfgLog=sched.map(function(){return {st:_schedType,oct:S.octaves};});
+      ST._cfgLog=sched.map(function(e){return {st:e.st||_schedType,oct:S.octaves};});
       TR._cfgApplied=false;
       ST._sessionTotalMs=stTotalMsForSched(sched,_schedType,function(i){return ST._cfgLog[i];});
       ST._sessionStartMs=null;
@@ -7265,7 +7338,7 @@ function buildUI(){
       SETTINGS.tempo=first.bpm;
       if(UI.bpmSlider)UI.bpmSlider.value=first.bpm;
       if(UI.bpmVal)UI.bpmVal.textContent=first.bpm+' BPM';
-      if(first.key){S.tonic=first.key;S.scaleType=ST.cycleScaleType;}
+      if(first.key){S.tonic=first.key;S.scaleType=first.st||ST.cycleScaleType;}
       persist();
       stGoBtn.textContent='■ Stop Trainer';
       stGoBtn.style.background='linear-gradient(135deg,#aa4444,#882222)';
@@ -7309,7 +7382,7 @@ function buildUI(){
   stCycleEnWrap2.appendChild(togSlider2);
   var stCycleBtn=document.createElement('button');
   stCycleBtn.style.cssText='flex:1;height:28px;border-radius:8px;font-family:'+JF+';font-size:0.6rem;font-weight:600;letter-spacing:0.04em;cursor:pointer;white-space:nowrap;background:'+(ST.cycleMode?'rgba(167,139,250,0.2)':'var(--ov-bg)')+';color:'+(ST.cycleMode?'#a78bfa':'var(--sub)')+';border:'+(ST.cycleMode?'1px solid rgba(167,139,250,0.4)':'1px solid var(--ov-border)');
-  stCycleBtn.textContent='Scale Cycle Keys';
+  stCycleBtn.textContent='Scale Cycle Slots';
   stCycleEnInp2.addEventListener('change',function(){
     ST.cycleMode=stCycleEnInp2.checked;
     stCycleBtn.style.background=ST.cycleMode?'rgba(167,139,250,0.2)':'var(--ov-bg)';
@@ -7339,7 +7412,7 @@ function buildUI(){
     color:'var(--sub)',fontSize:'1.2rem',cursor:'pointer',lineHeight:'1',padding:'0'}},'\u00D7');
   function closeStCycle(){
     stCycleMod.style.display='none';
-    stCycleBtn.textContent='Scale Cycle Keys';
+    stCycleBtn.textContent='Scale Cycle Slots';
     stCycleBtn.style.background=ST.cycleMode?'rgba(167,139,250,0.2)':'var(--ov-bg)';
     stCycleBtn.style.color=ST.cycleMode?'#a78bfa':'var(--sub)';
     stCycleBtn.style.border=ST.cycleMode?'1px solid var(--cycle-border)':'1px solid var(--ov-border)';
@@ -7357,10 +7430,11 @@ function buildUI(){
   // Scale type pills
   stCycleSheet.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.58rem',
     color:'var(--sub)',letterSpacing:'0.08em',marginBottom:'8px'}},'SCALE TYPE'));
-  var stCycleTypePills=el('div',{style:{display:'flex',gap:'6px',flexWrap:'wrap',marginBottom:'14px'}});
+  var stCycleTypePills=el('div',{cls:'cyc-types',style:{marginBottom:'14px'}});
   STYPES.forEach(function(t){
     var act=ST.cycleScaleType===t;
-    var b=el('button',{cls:'pill',style:{fontWeight:act?'700':'400',
+    var stIdx=STYPES.indexOf(t);var stOrd=(t==='Chromatic')?4:(stIdx>=4?stIdx+1:stIdx); // as on the Scales page
+    var b=el('button',{cls:'pill',style:{order:String(stOrd),fontWeight:act?'700':'400',
       background:act?'var(--active-bg)':'var(--ov-bg)',
       color:act?'var(--active-color)':'#666',
       border:act?'1px solid var(--active-border)':'1px solid var(--ov-border)'}},SHORT[t]);
@@ -7378,104 +7452,137 @@ function buildUI(){
   });
   stCycleSheet.appendChild(stCycleTypePills);
 
-  // Key order toggle + key selector
-  var FIFTHS_ORDER=[0,7,2,9,4,11,6,1,8,3,10,5]; // semitones: C G D A E B F# C# G# D# A# F
-  if(!ST.cycleOrder)ST.cycleOrder='chromatic';
-
-  var stCycleKeyHdr=el('div',{style:{display:'flex',alignItems:'center',
-    justifyContent:'space-between',marginBottom:'8px'}});
-  var stCycleKeyLabelWrap=el('div',{style:{display:'flex',flexDirection:'column',gap:'2px'}});
+  // Keys — tapping one fills the selected slot with this key and the scale type above,
+  // then moves on to the next slot (so C, D, E fills slots 1, 2, 3).
+  var stCycleKeyLabelWrap=el('div',{style:{display:'flex',flexDirection:'column',gap:'2px',marginBottom:'8px'}});
   stCycleKeyLabelWrap.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.58rem',
     color:'var(--sub)',letterSpacing:'0.08em'}},'KEYS'));
   stCycleKeyLabelWrap.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.52rem',
-    color:'var(--sub)',opacity:'0.5'}},'select all keys to include'));
-  stCycleKeyHdr.appendChild(stCycleKeyLabelWrap);
-  var stCycleOrderRow=el('div',{style:{display:'flex',gap:'4px'}});
-  ['chromatic','fifths'].forEach(function(ord){
-    var label=ord==='chromatic'?'Chromatic':'Fifths';
-    var b=el('button',{style:{padding:'3px 8px',borderRadius:'6px',fontFamily:JF,
-      fontSize:'0.58rem',cursor:'pointer',
-      background:ST.cycleOrder===ord?'var(--active-bg)':'var(--ov-bg)',
-      color:ST.cycleOrder===ord?'var(--active-color)':'#666',
-      border:ST.cycleOrder===ord?'1px solid var(--active-border)':'1px solid var(--ov-border)'}},label);
-    b.addEventListener('click',function(){
-      ST.cycleOrder=ord;
-      stCycleOrderRow.querySelectorAll('button').forEach(function(btn,i){
-        var o=['chromatic','fifths'][i];
-        btn.style.background=o===ord?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=o===ord?'var(--active-color)':'#666';
-        btn.style.border=o===ord?'1px solid var(--active-border)':'1px solid var(--ov-border)';
-      });
-      rebuildKeyGrid();
-    });
-    stCycleOrderRow.appendChild(b);
-  });
-  stCycleKeyHdr.appendChild(stCycleOrderRow);
-  stCycleSheet.appendChild(stCycleKeyHdr);
+    color:'var(--sub)',opacity:'0.5'}},'tap a key to put it in the selected slot'));
+  stCycleSheet.appendChild(stCycleKeyLabelWrap);
 
   var stCycleKeyGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',
-    gap:'6px',marginBottom:'10px'}});
-  var stCycleKeyBtns={};
-
-  function rebuildKeyGrid(){
-    stCycleKeyGrid.innerHTML='';
-    var orderedTonics=ST.cycleOrder==='fifths'
-      ?FIFTHS_ORDER.map(function(sem){return TONICS.find(function(r){return r.semitone===sem;});}).filter(Boolean)
-      :TONICS;
-    orderedTonics.forEach(function(r){
-      var sel=ST.cycleKeys.indexOf(r.label)>=0;
-      var b=stCycleKeyBtns[r.label];
-      if(!b){
-        b=el('button',{style:{padding:'8px 4px',borderRadius:'8px',fontFamily:JF,
-          fontSize:r.label.length>2?'0.6rem':'0.75rem',fontWeight:sel?'700':'400',
-          background:sel?r.color:'var(--ov-bg)',
-          color:sel?'#fff':'#777',
-          border:sel?'none':'1px solid var(--ov-border)',
-          boxShadow:sel?'0 2px 8px '+r.color+'55':'none',cursor:'pointer'}},r.label);
-        b.addEventListener('click',function(){
-          var idx=ST.cycleKeys.indexOf(r.label);
-          if(idx>=0){ST.cycleKeys.splice(idx,1);}
-          else{ST.cycleKeys.push(r.label);}
-          var nowSel=ST.cycleKeys.indexOf(r.label)>=0;
-          b.style.background=nowSel?r.color:'var(--ov-bg)';
-          b.style.color=nowSel?'#fff':'#777';
-          b.style.border=nowSel?'none':'1px solid var(--ov-border)';
-          b.style.fontWeight=nowSel?'700':'400';
-          b.style.boxShadow=nowSel?'0 2px 8px '+r.color+'55':'none';
-          stUpdateDuration();
-          if(UI.stUpdateDuration)UI.stUpdateDuration();
-        });
-        stCycleKeyBtns[r.label]=b;
-      } else {
-        // Update visual state of existing button to reflect current ST.cycleKeys
-        b.style.background=sel?r.color:'var(--ov-bg)';
-        b.style.color=sel?'#fff':'#777';
-        b.style.border=sel?'none':'1px solid var(--ov-border)';
-        b.style.fontWeight=sel?'700':'400';
-        b.style.boxShadow=sel?'0 2px 8px '+r.color+'55':'none';
-      }
-      stCycleKeyGrid.appendChild(b);
-    });
+    gap:'6px',marginBottom:'14px'}});
+  var stCycleArmed=-1; // slot index the next key tap fills (-1: none)
+  function stCycleArmFirstEmpty(){
+    stCycleArmed=-1;
+    for(var i=0;i<ST.cycleSlots.length;i++){if(!ST.cycleSlots[i]){stCycleArmed=i;break;}}
   }
-  rebuildKeyGrid();
+  TONICS.forEach(function(r){
+    var b=el('button',{style:{padding:'8px 4px',borderRadius:'8px',fontFamily:JF,
+      fontSize:r.label.length>2?'0.6rem':'0.75rem',fontWeight:'400',
+      background:'var(--ov-bg)',color:'#777',border:'1px solid var(--ov-border)',cursor:'pointer'}},r.label);
+    b.addEventListener('click',function(){
+      var idx=stCycleArmed;
+      if(idx<0){ // nothing selected: use the first empty slot
+        for(var i=0;i<ST.cycleSlots.length;i++){if(!ST.cycleSlots[i]){idx=i;break;}}
+      }
+      if(idx<0)return; // every slot is full and none is selected
+      ST.cycleSlots[idx]={k:r.label,t:ST.cycleScaleType};
+      // Move on to the next empty slot, so filling in a row is quick but editing
+      // one slot never runs on into (and overwrites) the filled slots after it
+      stCycleArmed=-1;
+      for(var j=1;j<ST.cycleSlots.length;j++){
+        var nx=(idx+j)%ST.cycleSlots.length;
+        if(!ST.cycleSlots[nx]){stCycleArmed=nx;break;}
+      }
+      renderCycleSlots();
+      stUpdateDuration();
+      if(UI.stOvUpdateNext)UI.stOvUpdateNext();
+    });
+    stCycleKeyGrid.appendChild(b);
+  });
   stCycleSheet.appendChild(stCycleKeyGrid);
 
-  // All keys button
-  var stCycleAllBtn=el('button',{style:{width:'100%',padding:'6px',borderRadius:'8px',
-    fontFamily:JF,fontSize:'0.6rem',fontWeight:'600',
-    background:'var(--ov-bg)',color:'var(--sub)',
-    border:'1px solid var(--ov-border)',cursor:'pointer',marginBottom:'14px'}},'Select all 12');
-  stCycleAllBtn.addEventListener('click',function(){
-    ST.cycleKeys=TONICS.map(function(r){return r.label;});
-    TONICS.forEach(function(r){
-      var b=stCycleKeyBtns[r.label];if(!b)return;
-      b.style.background=r.color;b.style.color='#fff';
-      b.style.border='none';b.style.fontWeight='700';
-      b.style.boxShadow='0 2px 8px '+r.color+'55';
-    });
-    stUpdateDuration();
+  // Slots — header with count stepper and Clear
+  var stSlotHdr=el('div',{style:{display:'flex',alignItems:'center',gap:'6px',marginBottom:'4px'}});
+  stSlotHdr.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.58rem',
+    color:'var(--sub)',letterSpacing:'0.08em',flex:'1'}},'SLOTS'));
+  var stSlotBtnCss={width:'26px',height:'26px',borderRadius:'6px',background:'var(--ov-bg)',
+    border:'1px solid var(--ov-border)',color:'var(--text)',fontFamily:JF,fontSize:'0.8rem',
+    cursor:'pointer',padding:'0',lineHeight:'1'};
+  var stSlotMinus=el('button',{style:stSlotBtnCss},'−');
+  var stSlotCount=el('span',{style:{fontFamily:JF,fontSize:'0.72rem',color:'var(--text)',
+    minWidth:'18px',textAlign:'center',fontWeight:'700'}},'');
+  var stSlotPlus=el('button',{style:stSlotBtnCss},'+');
+  var stSlotClear=el('button',{style:{marginLeft:'6px',padding:'4px 8px',borderRadius:'6px',
+    background:'var(--ov-bg)',border:'1px solid var(--ov-border)',color:'var(--sub)',
+    fontFamily:JF,fontSize:'0.55rem',cursor:'pointer'}},'Clear');
+  stSlotMinus.addEventListener('click',function(){
+    if(ST.cycleSlots.length<=ST_SLOT_MIN)return;
+    ST.cycleSlots.pop();
+    if(stCycleArmed>=ST.cycleSlots.length)stCycleArmed=-1;
+    renderCycleSlots();stUpdateDuration();
+    if(UI.stOvUpdateNext)UI.stOvUpdateNext();
   });
-  stCycleSheet.appendChild(stCycleAllBtn);
+  stSlotPlus.addEventListener('click',function(){
+    if(ST.cycleSlots.length>=ST_SLOT_MAX)return;
+    ST.cycleSlots.push(null);
+    if(stCycleArmed<0)stCycleArmed=ST.cycleSlots.length-1;
+    renderCycleSlots();
+  });
+  stSlotClear.addEventListener('click',function(){
+    ST.cycleSlots=ST.cycleSlots.map(function(){return null;});
+    stCycleArmed=0;
+    renderCycleSlots();stUpdateDuration();
+    if(UI.stOvUpdateNext)UI.stOvUpdateNext();
+  });
+  stSlotHdr.appendChild(stSlotMinus);stSlotHdr.appendChild(stSlotCount);stSlotHdr.appendChild(stSlotPlus);
+  stSlotHdr.appendChild(stSlotClear);
+  stCycleSheet.appendChild(stSlotHdr);
+  stCycleSheet.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.52rem',color:'var(--sub)',
+    opacity:'0.5',marginBottom:'8px'}},'played in order — tap a slot to select it, × to empty it'));
+  var stSlotGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(6,1fr)',
+    gap:'5px',marginBottom:'14px'}});
+  stCycleSheet.appendChild(stSlotGrid);
+
+  function renderCycleSlots(){
+    if(!Array.isArray(ST.cycleSlots))ST.cycleSlots=[];
+    while(ST.cycleSlots.length<ST_SLOT_MIN)ST.cycleSlots.push(null);
+    stSlotGrid.innerHTML='';
+    stSlotCount.textContent=String(ST.cycleSlots.length);
+    stSlotPlus.style.opacity=ST.cycleSlots.length>=ST_SLOT_MAX?'0.35':'1';
+    stSlotMinus.style.opacity=ST.cycleSlots.length<=ST_SLOT_MIN?'0.35':'1';
+    ST.cycleSlots.forEach(function(sl,idx){
+      var armed=stCycleArmed===idx;
+      var r=sl?findTonic(sl.k):null;
+      var col=r?r.color:null;
+      var box=el('button',{style:{position:'relative',minHeight:'36px',padding:'3px 1px',borderRadius:'7px',cursor:'pointer',minWidth:'0',overflow:'visible',
+        fontFamily:JF,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'1px',
+        background:sl?col:'var(--ov-bg)',color:sl?'#fff':'var(--sub)',
+        border:armed?'2px solid #7aa2f7':(sl?'1px solid transparent':'1px dashed var(--ov-border)'),
+        boxShadow:armed?'0 0 8px rgba(122,162,247,0.6)':(sl?'0 2px 8px '+col+'55':'none')}});
+      if(sl){
+        box.appendChild(el('span',{style:{fontSize:sl.k.length>2?'0.5rem':'0.66rem',fontWeight:'700',whiteSpace:'nowrap'}},sl.k));
+        box.appendChild(el('span',{style:{fontSize:'0.44rem',opacity:'0.9',whiteSpace:'nowrap'}},SHORT[sl.t]||sl.t));
+      } else {
+        box.appendChild(el('span',{style:{fontSize:'0.56rem',opacity:'0.6'}},String(idx+1)));
+      }
+      if(sl&&armed){
+        // Selected and filled: × empties just this slot (it stays selected to refill)
+        // Sits on the corner like a badge so it never covers the key name
+        var x=el('span',{style:{position:'absolute',top:'-7px',right:'-5px',width:'16px',height:'16px',
+          borderRadius:'50%',background:'#7aa2f7',color:'#fff',fontSize:'0.6rem',zIndex:'1',
+          lineHeight:'16px',textAlign:'center',fontWeight:'700',boxShadow:'0 1px 4px rgba(0,0,0,0.5)'}},'\u00D7');
+        x.setAttribute('aria-label','Empty this slot');
+        x.addEventListener('click',function(e){
+          e.stopPropagation();
+          ST.cycleSlots[idx]=null;
+          renderCycleSlots();stUpdateDuration();
+          if(UI.stOvUpdateNext)UI.stOvUpdateNext();
+        });
+        box.appendChild(x);
+      }
+      box.addEventListener('click',function(){
+        stCycleArmed=(stCycleArmed===idx?-1:idx);
+        renderCycleSlots();
+      });
+      stSlotGrid.appendChild(box);
+    });
+    if(window.sfApplyAll&&SETTINGS.solfege)sfApplyAll();
+  }
+  UI.renderCycleSlots=renderCycleSlots;
+  renderCycleSlots();
 
   // Transition mode toggle
   var stCycleKcHdr=el('div',{style:{display:'flex',alignItems:'center',gap:'6px',marginBottom:'8px'}});
@@ -7503,11 +7610,11 @@ function buildUI(){
       return row;
     };
     hBox.appendChild(mkRow('Full Scale',
-      'Plays every note of the scale including the final root note, then switches to the next key. Each scale is complete — the most natural way to practise.'));
+      'Plays every note of the scale including the final root note, then moves to the next slot. Each scale is complete — the most natural way to practise.'));
     hBox.appendChild(mkRow('Pause Between Keys',
-      'Adds a one beat gap with a metronome click between each key change. Gives you a moment to prepare before the next scale starts. Only available in Full Scale mode.'));
+      'Adds 0 to 4 metronome clicks, one beat each, between slots. Gives you a moment to prepare before the next scale starts. Only available in Full Scale mode.'));
     hBox.appendChild(mkRow('Smooth Transition',
-      'Skips the final note of each scale and plays the first note of the next key in its place. Creates a seamless join between keys with no gap or pause.'));
+      'Skips the final note of each scale and plays the first note of the next slot in its place. Creates a seamless join between scales with no gap or pause.'));
     var hClose=el('button',{style:{width:'100%',padding:'8px',borderRadius:'8px',
       fontFamily:JF,fontSize:'0.65rem',fontWeight:'600',cursor:'pointer',marginTop:'4px',
       background:'var(--ov-bg)',color:'var(--text)',
@@ -7523,22 +7630,38 @@ function buildUI(){
   var stCycleTranRow=el('div',{style:{display:'flex',gap:'8px',marginBottom:'8px'}});
   UI.stCycleTranRow=stCycleTranRow;
 
-  // Pause toggle — only shown when Full Scale is selected
+  // Pause between keys: 0-4 clicks (one beat each) — only shown when Full Scale is selected
+  if(typeof ST.cyclePauseBeats!=='number')ST.cyclePauseBeats=1;
   var stCyclePauseRow=el('div',{style:{display:ST.cycleSmooth?'none':'flex',
-    alignItems:'center',justifyContent:'space-between',marginBottom:'8px'}});
+    alignItems:'center',justifyContent:'space-between',gap:'8px',marginBottom:'8px'}});
   stCyclePauseRow.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.6rem',
-    color:'var(--sub)',letterSpacing:'0.06em'}},'Pause between keys (1 beat click)'));
-  var stCyclePauseWrap=el('label',{cls:'tog-wrap'});
-  var stCyclePauseInp=el('input',{type:'checkbox'});
-  UI.stCyclePauseInp=stCyclePauseInp;UI.stCyclePauseRow=stCyclePauseRow;
-  if(ST.cyclePause)stCyclePauseInp.checked=true;
-  stCyclePauseInp.addEventListener('change',function(){
-    ST.cyclePause=stCyclePauseInp.checked;
+    color:'var(--sub)',letterSpacing:'0.06em'}},'Pause between keys (clicks)'));
+  // Same − n + stepper as the slot count
+  var stCyclePauseCtrl=el('div',{style:{display:'flex',alignItems:'center',gap:'6px',flexShrink:'0'}});
+  var stPauseMinus=el('button',{style:stSlotBtnCss},'\u2212');
+  var stPauseVal=el('span',{style:{fontFamily:JF,fontSize:'0.72rem',color:'var(--text)',
+    minWidth:'18px',textAlign:'center',fontWeight:'700'}},'');
+  var stPausePlus=el('button',{style:stSlotBtnCss},'+');
+  function stCyclePauseSet(n){
+    ST.cyclePauseBeats=Math.max(0,Math.min(4,n|0));
+    stPauseVal.textContent=String(ST.cyclePauseBeats);
+    stPauseMinus.style.opacity=ST.cyclePauseBeats<=0?'0.35':'1';
+    stPausePlus.style.opacity=ST.cyclePauseBeats>=4?'0.35':'1';
+  }
+  stPauseMinus.addEventListener('click',function(){
+    if(ST.cyclePauseBeats<=0)return;
+    stCyclePauseSet(ST.cyclePauseBeats-1);
     if(UI.stUpdateDuration)UI.stUpdateDuration();
   });
-  stCyclePauseWrap.appendChild(stCyclePauseInp);
-  stCyclePauseWrap.appendChild(el('span',{cls:'tog-slider'}));
-  stCyclePauseRow.appendChild(stCyclePauseWrap);
+  stPausePlus.addEventListener('click',function(){
+    if(ST.cyclePauseBeats>=4)return;
+    stCyclePauseSet(ST.cyclePauseBeats+1);
+    if(UI.stUpdateDuration)UI.stUpdateDuration();
+  });
+  stCyclePauseCtrl.appendChild(stPauseMinus);stCyclePauseCtrl.appendChild(stPauseVal);stCyclePauseCtrl.appendChild(stPausePlus);
+  stCyclePauseSet(ST.cyclePauseBeats);
+  UI.stCyclePauseSet=stCyclePauseSet;UI.stCyclePauseRow=stCyclePauseRow;
+  stCyclePauseRow.appendChild(stCyclePauseCtrl);
 
   ['full','smooth'].forEach(function(mode){
     var label=mode==='smooth'?'Smooth transition':'Full scale';
@@ -7578,16 +7701,18 @@ function buildUI(){
   stCycleMod.addEventListener('click',function(e){if(e.target===stCycleMod)closeStCycle();});
 
   stCycleBtn.addEventListener('click',function(){
+    stCycleArmFirstEmpty();
+    renderCycleSlots();
     stCycleMod.style.display='flex';
     pushModalHistory(closeStCycle);
   });
 
   function stCycleApply(){
-    if(!ST.cycleMode||!ST.cycleKeys.length)return;
-    var keys=ST._sortedCycleKeys||ST.cycleKeys;
-    var key=keys[ST.cycleIdx%keys.length];
-    S.scaleType=ST.cycleScaleType;
-    TR._targetTonic=key;
+    var keys=stCycleList();
+    if(!ST.cycleMode||!keys.length)return;
+    var slot=keys[ST.cycleIdx%keys.length];
+    S.scaleType=slot.t;
+    TR._targetTonic=slot.k;
     TR._pendingType=null;
     TR.keyChangeQueued=true;
     TR.keyChangeTotalSem=0;
@@ -7630,14 +7755,17 @@ function buildUI(){
     // the rest use the new scale. The countdown (total - elapsed) stays exact.
     if(TR._cfgApplied&&ST._cfgLog){
       TR._cfgApplied=false;
-      var _newSt=ST._schedIsCycle?ST.cycleScaleType:S.scaleType;
-      for(var _ci=ST._schedIdx;_ci<ST._cfgLog.length;_ci++)ST._cfgLog[_ci]={st:_newSt,oct:S.octaves};
+      var _newSt=S.scaleType;
+      for(var _ci=ST._schedIdx;_ci<ST._cfgLog.length;_ci++){
+        var _se=ST._schedule[_ci];
+        ST._cfgLog[_ci]={st:(ST._schedIsCycle&&_se&&_se.st)?_se.st:_newSt,oct:S.octaves};
+      }
       ST._sessionTotalMs=stTotalMsForSched(ST._schedule,_newSt,function(i){return ST._cfgLog[i];});
     }
     // Apply next schedule entry
     var entry=ST._schedule[ST._schedIdx];
     var bpmChanged=entry.bpm!==SETTINGS.tempo;
-    var keyChanged=entry.key&&entry.key!==S.tonic;
+    var keyChanged=entry.key&&(entry.key!==S.tonic||(entry.st&&entry.st!==S.scaleType));
 
     if(bpmChanged){
       SETTINGS.tempo=entry.bpm;
@@ -7651,16 +7779,16 @@ function buildUI(){
     // Full scale mode: apply new key directly at loop restart (no note skipping)
     if(keyChanged&&!ST.cycleSmooth){
       var applyFullKey=function(){
-        S.tonic=entry.key;S.scaleType=ST.cycleScaleType;
+        S.tonic=entry.key;S.scaleType=entry.st||ST.cycleScaleType;
         var sem4=(TONICS.find(function(r){return r.label===S.tonic;})||TONICS[0]).semitone;
         var isMel4=S.scaleType==='Melodic Minor';
         if(isMel4){
-          var rA4=midis(sem4,'Melodic Minor','ASC',RS,RE),rD4=midis(sem4,'Melodic Minor','DESC',RS,RE);
+          var rA4=midis(sem4,'Melodic Minor','ASC',curRS(),curRE()),rD4=midis(sem4,'Melodic Minor','DESC',curRS(),curRE());
           var lA4=midis(sem4,'Melodic Minor','ASC',curLS(),curLE()),lD4=midis(sem4,'Melodic Minor','DESC',curLS(),curLE());
           function mCyc4(a,d,reversed){var up=a.slice();var dn=d.slice().reverse();if(reversed){if(up.length&&up[0]===dn[dn.length-1])up=up.slice(1);return dn.concat(up);}if(dn.length&&dn[0]===up[up.length-1])dn=dn.slice(1);return up.concat(dn);}
           TR.rhSeq=mCyc4(rA4,rD4);TR.lhSeq=mCyc4(lA4,lD4,S.lhContrary);TR.melodicAscLen=rA4.length;
         } else {
-          TR.rhSeq=buildSeq(midis(sem4,S.scaleType,S.melodicDir,RS,RE));
+          TR.rhSeq=buildSeq(midis(sem4,S.scaleType,S.melodicDir,curRS(),curRE()));
           TR.lhSeq=buildSeq(midis(sem4,S.scaleType,S.melodicDir,curLS(),curLE()),S.lhContrary);
           TR.melodicAscLen=-1;
         }
@@ -7671,29 +7799,37 @@ function buildUI(){
         // Pentatonic (different octave-shift needed in contrary mode — see curLS/curLE),
         // and this path bypasses update() entirely to avoid interrupting the loop, so it
         // needs its own check or the keyboard's drawn range goes stale and stays stale.
-        if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE())){
+        if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
           UI.rebuildLhKeyboardDom();
         }
         if(UI.lhKb){UI.lhKb.upd(midis(sem4,S.scaleType,dir4,curLS(),curLE()),f4?f4.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+sName();}
-        if(UI.rhKb){UI.rhKb.upd(midis(sem4,S.scaleType,dir4,RS,RE),f4?f4.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
+        if(UI.rhKb){UI.rhKb.upd(midis(sem4,S.scaleType,dir4,curRS(),curRE()),f4?f4.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
         refreshScaleHeader();updateTonicBtnStates();
         if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
       };
-      if(ST.cyclePause){
+      var pauseBeats=ST.cyclePauseBeats|0;
+      if(pauseBeats>0){
+        // Pause between keys: pauseBeats clicks, one per beat (first accented), then the next slot.
+        // Each click is chained on TR.tickTimeout so Stop cancels the rest.
         var pauseStep=Math.round(30000/SETTINGS.tempo);
         if(TR.kbRH)TR.kbRH.flash(null);
         if(TR.kbLH)TR.kbLH.flash(null);
         if(TR.flashTimeout){clearTimeout(TR.flashTimeout);TR.flashTimeout=null;}
-        mtClick(true);
         TR._pausePending=true;
-        TR.tickTimeout=setTimeout(function(){
+        var pauseClick=function(n){
           if(!TR.active)return;
+          if(n<pauseBeats){
+            mtClick(n===0);
+            TR.tickTimeout=setTimeout(function(){pauseClick(n+1);},pauseStep);
+            return;
+          }
           TR._pausePending=false;
           TR._tickExpected=Date.now(); // reset so drift correction doesn't treat pause as jitter
           applyFullKey();
           TR.pos=0;
           trTick();
-        },pauseStep);
+        };
+        pauseClick(0);
         return;
       } else {
         applyFullKey();
@@ -7736,19 +7872,20 @@ function buildUI(){
   }
 
   var ST_SAVE_FIELDS=['startBpm','targetBpm','increment','everyLoops','metroOnly','countIn','countInBars',
-    'overlayModes','cycleMode','cycleScaleType','cycleKeys','cycleSmooth','cyclePause','cycleOrder'];
+    'overlayModes','cycleMode','cycleScaleType','cycleSlots','cycleSmooth','cyclePauseBeats'];
 
   function stSnapshot(){
     var snap={};
-    ST_SAVE_FIELDS.forEach(function(k){snap[k]=Array.isArray(ST[k])?ST[k].slice():ST[k];});
+    ST_SAVE_FIELDS.forEach(function(k){snap[k]=Array.isArray(ST[k])?JSON.parse(JSON.stringify(ST[k])):ST[k];});
     return snap;
   }
 
   function stSummary(snap){
     var parts=[snap.startBpm+'\u2192'+snap.targetBpm+' BPM'];
     parts.push('+'+snap.increment+' every '+snap.everyLoops+' loop'+(snap.everyLoops!==1?'s':''));
-    if(snap.cycleMode&&snap.cycleKeys&&snap.cycleKeys.length)
-      parts.push('Cycle: '+snap.cycleKeys.length+' keys');
+    var _nCyc=snap.cycleSlots?snap.cycleSlots.filter(function(x){return x&&x.k;}).length:(snap.cycleKeys||[]).length;
+    if(snap.cycleMode&&_nCyc)
+      parts.push('Cycle: '+_nCyc+' scale'+(_nCyc!==1?'s':''));
     if(snap.metroOnly)parts.push('Metro only');
     return parts.join(' \u00B7 ');
   }
@@ -7763,8 +7900,12 @@ function buildUI(){
     }
     // Apply all saved fields to ST
     ST_SAVE_FIELDS.forEach(function(k){
-      if(snap[k]!==undefined)ST[k]=Array.isArray(snap[k])?snap[k].slice():snap[k];
+      if(snap[k]!==undefined)ST[k]=Array.isArray(snap[k])?JSON.parse(JSON.stringify(snap[k])):snap[k];
     });
+    // Presets saved before slots: convert the key list (with its one scale type and order) to slots
+    if(snap.cycleSlots===undefined)ST.cycleSlots=stSlotsFromKeys(snap.cycleKeys,snap.cycleScaleType,snap.cycleOrder);
+    // Presets saved before the click count: the pause was on (1 click) or off
+    if(snap.cyclePauseBeats===undefined)ST.cyclePauseBeats=snap.cyclePause===false?0:1;
     // Update the displayed values in the trainer UI
     if(UI.stValEls){
       Object.keys(UI.stValEls).forEach(function(k){
@@ -7809,7 +7950,7 @@ function buildUI(){
       });
     }
     // Pause between keys toggle + row visibility
-    if(UI.stCyclePauseInp)UI.stCyclePauseInp.checked=!!ST.cyclePause;
+    if(UI.stCyclePauseSet)UI.stCyclePauseSet(ST.cyclePauseBeats|0);
     if(UI.stCyclePauseRow)UI.stCyclePauseRow.style.display=ST.cycleSmooth?'none':'flex';
     // Update cycle toggle checkbox
     if(stCycleEnInp2)stCycleEnInp2.checked=!!ST.cycleMode;
@@ -7817,8 +7958,8 @@ function buildUI(){
     stCycleBtn.style.background=ST.cycleMode?'rgba(167,139,250,0.2)':'var(--ov-bg)';
     stCycleBtn.style.color=ST.cycleMode?'#a78bfa':'var(--sub)';
     stCycleBtn.style.border=ST.cycleMode?'1px solid var(--cycle-border)':'1px solid var(--ov-border)';
-    // Rebuild cycle key grid to reflect loaded keys
-    if(typeof rebuildKeyGrid==='function')rebuildKeyGrid();
+    // Redraw the slots for the loaded preset
+    if(UI.renderCycleSlots)UI.renderCycleSlots();
     // Update scale type pills in cycle picker
     if(stCycleTypePills){
       stCycleTypePills.querySelectorAll('button').forEach(function(btn,i){
@@ -7828,15 +7969,6 @@ function buildUI(){
         btn.style.background=act?'var(--active-bg)':'var(--ov-bg)';
         btn.style.color=act?'var(--active-color)':'#666';
         btn.style.border=act?'1px solid var(--active-border)':'1px solid var(--ov-border)';
-      });
-    }
-    // Update order buttons
-    if(stCycleOrderRow){
-      stCycleOrderRow.querySelectorAll('button').forEach(function(btn,i){
-        var ord=['chromatic','fifths'][i];
-        btn.style.background=ord===ST.cycleOrder?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=ord===ST.cycleOrder?'var(--active-color)':'#666';
-        btn.style.border=ord===ST.cycleOrder?'1px solid var(--active-border)':'1px solid var(--ov-border)';
       });
     }
     // Refresh estimated session duration
@@ -8208,14 +8340,14 @@ function update(){
   // scale type just changed to/from Pentatonic while contrary mode is on, the
   // keyboard's already-drawn range no longer matches what's needed, so rebuild
   // it before generating notes against the new range.
-  if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE())){
+  if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
     UI.rebuildLhKeyboardDom();
   }
   var row=tRow(),sem=row.semitone,color=row.color,name=sName();
   var ekey=fkey(S.tonic,S.scaleType,S.melodicDir);
   if(ekey)loadEditorScale(ekey,false);
   var lm=midis(sem,S.scaleType,S.melodicDir,curLS(),curLE());
-  var rm=midis(sem,S.scaleType,S.melodicDir,RS,RE);
+  var rm=midis(sem,S.scaleType,S.melodicDir,curRS(),curRE());
   var f=gf(S.tonic,S.scaleType,S.melodicDir);
   var lf=f?f.lh:[],rf=f?f.rh:[];
   var rel=relScale(sem,S.scaleType),par=parScale(S.tonic,S.scaleType);
@@ -8354,9 +8486,9 @@ function update(){
     'Natural Minor':      'W-H-W-W-H-W-W. Darker and melancholic.',
     'Harmonic Minor':     'W-H-W-W-H-A-H. Exotic sound via raised 7th.',
     'Melodic Minor':      'Ascending: W-H-W-W-W-W-H — raised 6th and 7th eliminate a large interval gap, making the melody flow more naturally. Descending: W-H-W-W-H-W-W — reverts to natural minor, as this is not needed coming back down.',
-    'Major Arpeggio':     'Root, major 3rd, perfect 5th across two octaves.',
-    'Minor Arpeggio':     'Root, minor 3rd, perfect 5th across two octaves.',
-    'Dim 7 Arpeggio':     'Four notes, each a minor 3rd apart (root, minor 3rd, diminished 5th, diminished 7th), across two octaves. The same four notes work from any of them. The fingering shown is the 1-2-3-4 pattern; change it in the Fingering tab if your teacher\'s differs.',
+    'Major Arpeggio':     'Root, major 3rd, perfect 5th, over one, two or four octaves.',
+    'Minor Arpeggio':     'Root, minor 3rd, perfect 5th, over one, two or four octaves.',
+    'Dim 7 Arpeggio':     'Four notes, each a minor 3rd apart (root, minor 3rd, diminished 5th, diminished 7th), over one, two or four octaves. The same four notes work from any of them. Starting on a white key the fingering is the 1-2-3-4 pattern; starting on a black key the thumbs stay on white keys. Change it in the Fingering tab if your teacher\'s differs.',
     'Major Pentatonic':   'W-W-A-W-A. Major scale with 4th and 7th removed. Bright and versatile.',
     'Minor Pentatonic':   'A-W-W-A-W. Natural minor with 2nd and 6th removed.',
     'Chromatic':          'All 12 semitones. Every note one semitone apart.'
@@ -8524,9 +8656,10 @@ IDB.load(function(saved){
       if(s.tonic&&TONICS.find(function(r){return r.label===s.tonic;}))S.tonic=s.tonic;
       if(s.scaleType&&STYPES.indexOf(s.scaleType)>=0)S.scaleType=s.scaleType;
       if(s.melodicDir==='ASC'||s.melodicDir==='DESC')S.melodicDir=s.melodicDir;
-      if(s.octaves===1||s.octaves===2)S.octaves=s.octaves;
+      if(s.octaves===1||s.octaves===2||s.octaves===4)S.octaves=s.octaves;
       if(s.tab&&['scales','chords','info','editor','metro'].indexOf(s.tab)>=0)S.tab=s.tab;
       if(typeof s.lhContrary==='boolean')S.lhContrary=s.lhContrary;
+      if(S.lhContrary&&S.octaves===4)S.octaves=2; // four octaves is parallel motion only
     }
     if(saved.synth){
       var sy=saved.synth;
@@ -8578,7 +8711,26 @@ IDB.load(function(saved){
        {k:'B Major Pentatonic',hand:'lh',from:[1, 5, 4, 3, 2, 1, 2, 3, 4, 5, 1],to:[3, 2, 1, 3, 2, 1, 2, 3, 1, 2, 3]},
        {k:'A'+SH+'/B'+FL+' Major Pentatonic',hand:'rh',from:[3, 1, 2, 1, 2, 3, 2, 1, 2, 1, 3],to:[2, 1, 2, 1, 2, 3, 2, 1, 2, 1, 2]},
        {k:'A'+SH+'/B'+FL+' Harmonic Minor',hand:'rh',from:[4,1,2,3,1,2,3,4,1,2,3,1,2,3,4],to:[2,1,2,3,1,2,3,4,1,2,3,1,2,3,4]},
-       {k:'D'+SH+'/E'+FL+' Harmonic Minor',hand:'rh',from:[3,1,2,3,4,1,2,3,1,2,3,4,1,2,3],to:[2,1,2,3,4,1,2,3,1,2,3,4,1,2,3]}].forEach(function(pt){
+       {k:'D'+SH+'/E'+FL+' Harmonic Minor',hand:'rh',from:[3,1,2,3,4,1,2,3,1,2,3,4,1,2,3],to:[2,1,2,3,4,1,2,3,1,2,3,4,1,2,3]},
+       // Dec 2026, checked against the scale book (AB 3407): top-note turnarounds and G sharp melodic opening.
+       {k:'F'+SH+' Natural Minor',hand:'lh',from:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,4],to:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,2]},
+       {k:'F'+SH+' Melodic Minor (Asc)',hand:'lh',from:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,4],to:[4,3,2,1,3,2,1,4,3,2,1,3,2,1,2]},
+       {k:'G'+SH+'/A'+FL+' Natural Minor',hand:'lh',from:[3,2,1,3,2,1,4,3,2,1,3,2,1,4,3],to:[3,2,1,3,2,1,4,3,2,1,3,2,1,3,2]},
+       {k:'G'+SH+'/A'+FL+' Melodic Minor (Asc)',hand:'lh',from:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,3],to:[3,2,1,4,3,2,1,3,2,1,4,3,2,1,2]},
+       {k:'G'+SH+'/A'+FL+' Melodic Minor (Asc)',hand:'rh',from:[3,4,1,2,3,1,2,3,4,1,2,3,1,2,3],to:[2,3,1,2,3,1,2,3,4,1,2,3,1,2,3]},
+       // Arpeggios and diminished sevenths checked against the same book.
+       {k:'B'+FL+' Major Arpeggio (2 oct.)',hand:'lh',from:[3,2,1,3,2,1,3],to:[3,2,1,3,2,1,2]},
+       {k:'A'+SH+'/B'+FL+' Minor Arpeggio (2 oct.)',hand:'lh',from:[3,2,1,3,2,1,3],to:[3,2,1,3,2,1,2]},
+       {k:'C'+SH+' Dim 7 Arpeggio (2 oct.)',hand:'rh',from:[1,2,3,4,1,2,3,4,5],to:[2,1,2,3,4,1,2,3,4]},
+       {k:'C'+SH+' Dim 7 Arpeggio (2 oct.)',hand:'lh',from:[5,4,3,2,1,4,3,2,1],to:[3,2,1,4,3,2,1,3,2]},
+       {k:'E'+FL+' Dim 7 Arpeggio (2 oct.)',hand:'rh',from:[1,2,3,4,1,2,3,4,5],to:[3,4,1,2,3,4,1,2,3]},
+       {k:'E'+FL+' Dim 7 Arpeggio (2 oct.)',hand:'lh',from:[5,4,3,2,1,4,3,2,1],to:[4,3,2,1,4,3,2,1,4]},
+       {k:'F'+SH+' Dim 7 Arpeggio (2 oct.)',hand:'rh',from:[1,2,3,4,1,2,3,4,5],to:[2,1,2,3,4,1,2,3,4]},
+       {k:'F'+SH+' Dim 7 Arpeggio (2 oct.)',hand:'lh',from:[5,4,3,2,1,4,3,2,1],to:[3,2,1,4,3,2,1,4,3]},
+       {k:'G'+SH+' Dim 7 Arpeggio (2 oct.)',hand:'rh',from:[1,2,3,4,1,2,3,4,5],to:[2,1,2,3,4,1,2,3,4]},
+       {k:'G'+SH+' Dim 7 Arpeggio (2 oct.)',hand:'lh',from:[5,4,3,2,1,4,3,2,1],to:[4,3,2,1,4,3,2,1,4]},
+       {k:'B'+FL+' Dim 7 Arpeggio (2 oct.)',hand:'rh',from:[1,2,3,4,1,2,3,4,5],to:[3,4,1,2,3,4,1,2,3]},
+       {k:'B'+FL+' Dim 7 Arpeggio (2 oct.)',hand:'lh',from:[5,4,3,2,1,4,3,2,1],to:[4,3,2,1,4,3,2,1,4]}].forEach(function(pt){
         var e=FING[pt.k];
         if(e&&Array.isArray(e[pt.hand])&&e[pt.hand].join(',')===pt.from.join(',')){
           e[pt.hand]=pt.to.slice();
