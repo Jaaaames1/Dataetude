@@ -5478,6 +5478,8 @@ var GLOSS=[
   {g:'not',t:'Segno',s:'v:segno',k:['sign'],m:'The sign that D.S. sends you back to',say:'SEN-yoh'},
   {g:'not',t:'Coda',s:'v:coda',m:'The ending section; also the sign that marks it',say:'KOH-dah'}
 ];
+// Every group except Tempo shows a symbol for each entry; where a marking is just a word, show the word as written.
+GLOSS.forEach(function(e){if(!e.s&&e.g!=='tempo')e.s='i:'+e.t;});
 // Drawn symbols: 40×40, in the text colour.
 var GLOSS_SVG=(function(){
   var S='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
@@ -5536,7 +5538,9 @@ function glossMusOk(){
   return _glossMusOk;
 }
 // Build the symbol for an entry (or a group tile). size = font size in px; returns null when there is nothing to show.
-function glossSym(spec,size){
+var _glossCv=null;
+function glossTextW(t,font){try{if(!_glossCv)_glossCv=document.createElement('canvas').getContext('2d');_glossCv.font=font;return _glossCv.measureText(t).width;}catch(e){return 0;}}
+function glossSym(spec,size,fitW){
   if(!spec)return null;
   var kind=spec.charAt(0),v=spec.slice(2);
   var base={color:'var(--active-color)',lineHeight:'1',whiteSpace:'nowrap'};
@@ -5553,7 +5557,14 @@ function glossSym(spec,size){
   var st={fontSize:size+'px'};
   if(kind==='d'){st.fontFamily="'Noto Serif',Georgia,'Times New Roman',serif";st.fontStyle='italic';st.fontWeight='700';}
   else if(kind==='u'){st.fontFamily="'Noto Serif',Georgia,serif";st.fontSize=Math.round(size*1.15)+'px';}
-  else if(kind==='i'){st.fontFamily=JF;st.fontStyle='italic';st.fontWeight='600';st.fontSize=Math.round(size*0.72)+'px';}
+  else if(kind==='i'){st.fontFamily=JF;st.fontStyle='italic';st.fontWeight='600';st.fontSize=Math.round(size*0.72)+'px';
+    if(fitW){ // shrink a long word to fit the symbol column, wrapping two-word markings onto two lines
+      var words=v.split(' '),px=size*0.72,w=glossTextW(v,'italic 600 '+px+'px '+JF);
+      if(words.length>1&&w>fitW){w=Math.max.apply(null,words.map(function(x){return glossTextW(x,'italic 600 '+px+'px '+JF);}));
+        base=Object.assign({},base,{whiteSpace:'normal',lineHeight:'1.1',textAlign:'center',display:'inline-block',maxWidth:fitW+'px'});}
+      if(w>fitW)px=Math.max(9,Math.floor(px*fitW/w));
+      st.fontSize=px+'px';
+    }}
   else {st.fontFamily=JF;st.fontWeight='600';st.fontSize=Math.round(size*0.66)+'px';}
   return el('span',{style:Object.assign(st,base)},v);
 }
@@ -5676,8 +5687,8 @@ function buildGlossaryPage(){
     var c=el('div',{cls:'gloss-card',style:{background:'var(--faint)',border:'1px solid var(--border)',borderRadius:'12px',overflow:'hidden',flexShrink:'0'}});
     var row=el('button',{style:{width:'100%',display:'flex',alignItems:'center',gap:'12px',background:'transparent',border:'none',
       padding:'10px 12px',minHeight:'54px',cursor:'pointer',textAlign:'left',color:'var(--text)',fontFamily:JF}});
-    var symBox=el('span',{style:{width:'54px',flexShrink:'0',display:'flex',justifyContent:'center',alignItems:'center'}});
-    var sym=glossSym(e.s,22);if(sym)symBox.appendChild(sym);
+    var symBox=el('span',{style:{width:'62px',flexShrink:'0',display:'flex',justifyContent:'center',alignItems:'center'}});
+    var sym=glossSym(e.s,22,60);if(sym)symBox.appendChild(sym);
     var txt=el('span',{style:{display:'flex',flexDirection:'column',gap:'3px',minWidth:'0',flex:'1'}});
     txt.appendChild(el('span',{style:{fontSize:'0.85rem',fontWeight:'700'}},e.t));
     txt.appendChild(el('span',{style:{fontSize:'0.74rem',color:'var(--sub)',lineHeight:'1.35'}},e.m));
@@ -5834,10 +5845,32 @@ function buildGlossaryPage(){
   sInp.addEventListener('keydown',function(e){if(e.key==='Enter')sInp.blur();});
   sClr.addEventListener('click',function(e){e.preventDefault();sInp.value='';setQuery('');});
 
+  // "Set Metro": go to the Metro tab, and remember where you were so the back button brings you
+  // straight back to the same group or search with the same card open.
   function goMetro(bpm){
+    var saved={group:view.group,q:view.q,entry:open?open.c._entry:null};
     var b=UI.tabBtns&&UI.tabBtns.metro&&UI.tabBtns.metro[0];
     if(b&&S.tab!=='metro')b.click(); // leaving this tab resets the glossary (UI.glossLeave)
     if(UI.setMetroBpm)UI.setMetroBpm(bpm);
+    var backStep=function(){
+      if(UI.glossBackStep===backStep)UI.glossBackStep=null;
+      popModalHistory(backStep);
+      glossAfterPop(function(){
+        var gb=UI.tabBtns&&UI.tabBtns.gloss&&UI.tabBtns.gloss[0];
+        if(gb&&S.tab!=='gloss')gb.click();
+        if(saved.group){view.group=saved.group;pushModalHistory(groupStep);}
+        else if(saved.q.trim()){view.q=saved.q;sInp.value=saved.q;pushModalHistory(searchStep);}
+        render();toTop();
+        if(saved.entry){
+          var cs=content.querySelectorAll('.gloss-card');
+          for(var i=0;i<cs.length;i++)if(cs[i]._entry===saved.entry){cs[i]._expand();cs[i].scrollIntoView({block:'center'});break;}
+        }
+      });
+    };
+    glossAfterPop(function(){
+      if(S.tab!=='metro')return;
+      UI.glossBackStep=backStep;pushModalHistory(backStep);
+    });
   }
   // Called when you switch to another tab: drop this page's back steps and go back to the first screen.
   UI.glossLeave=function(){
@@ -7103,6 +7136,8 @@ function buildUI(){
           if(stStat)stStat.style.display='none';
         }
         if(S.tab==='gloss'&&t.id!=='gloss'&&UI.glossLeave)UI.glossLeave();
+        // Choosing a tab yourself drops the "back to the glossary" step left by its Set Metro button
+        if(UI.glossBackStep){var _gbs=UI.glossBackStep;UI.glossBackStep=null;popModalHistory(_gbs);}
         S.tab=t.id;update();
       }},t.label);
       if(!UI.tabBtns[t.id])UI.tabBtns[t.id]=[];
