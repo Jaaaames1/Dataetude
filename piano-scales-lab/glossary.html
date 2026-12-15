@@ -358,8 +358,12 @@ html{scroll-behavior:smooth;}
   var pills=[].slice.call(document.querySelectorAll('#pills a')),secs=pills.map(function(a){return document.getElementById(a.dataset.sec);});
   var bar=document.getElementById('secbar'),top=document.getElementById('totop'),barTop=bar.getBoundingClientRect().top+window.scrollY;
   function setOn(id){pills.forEach(function(a){var on=a.dataset.sec===id;a.classList.toggle('on',on);
-    if(on){var p=a.parentNode,l=a.offsetLeft-p.offsetLeft,r=l+a.offsetWidth;if(l<p.scrollLeft+8||r>p.scrollLeft+p.clientWidth-8)p.scrollTo({left:l-p.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}});}
+    if(on){var p=a.parentNode,l=a.offsetLeft-p.offsetLeft,r=l+a.offsetWidth;if(l<p.scrollLeft+8||r>p.scrollLeft+p.clientWidth-8)p.scrollLeft=l-p.clientWidth/2+a.offsetWidth/2;}});}
+  // While the page is gliding to a section you tapped, keep that button lit instead of stepping through the ones in between.
+  var lock=null,lockT=0;
+  pills.forEach(function(a){a.addEventListener('click',function(){lock=a.dataset.sec;setOn(lock);clearTimeout(lockT);lockT=setTimeout(function(){lock=null;},1500);});});
   function onScroll(){
+    if(lock){clearTimeout(lockT);lockT=setTimeout(function(){lock=null;onScroll();},150);top.classList.toggle('show',window.scrollY>barTop+200);return;}
     var y=bar.getBoundingClientRect().bottom+40,cur=null;
     secs.forEach(function(s){if(s.style.display!=='none'&&s.getBoundingClientRect().top<=y)cur=s.id;});
     if(!cur){var f=secs.filter(function(s){return s.style.display!=='none';})[0];cur=f&&f.getBoundingClientRect().top<window.innerHeight?f.id:null;}
