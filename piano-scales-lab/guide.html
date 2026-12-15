@@ -118,11 +118,11 @@ footer a:hover{color:#666;}
     <li><strong>Chromatic</strong> — all 12 semitones, over 1, 2 or 4 octaves</li>
   </ul>
   <h3>Octaves</h3>
-  <p>The Octaves switch sits between Contrary Motion and Scroll Sync. Tap it to step through <strong>1</strong>, <strong>2</strong> and <strong>4</strong> octaves — it glows green when set to 2 or 4. It works for Major, Nat Min, Harm Min, Melodic, Maj Arp, Min Arp, Dim 7 Arp and Chromatic. Pentatonic scales are always one octave, so the switch is hidden for them.</p>
-  <p>At four octaves the keyboards widen and scroll sideways, with the hands an octave apart. The fingering is the two-octave pattern carried on, as exam books print it, so any fingering you change in the Fingering tab carries through. Four octaves isn't available with Contrary Motion: with Contrary Motion on, the switch goes between 1 and 2, and turning Contrary Motion on at four octaves drops back to two.</p>
+  <p>The Octaves switch sits between the Contrary and Sync switches. Tap it to step through <strong>1</strong>, <strong>2</strong> and <strong>4</strong> octaves — it glows green when set to 2 or 4. It works for Major, Nat Min, Harm Min, Melodic, Maj Arp, Min Arp, Dim 7 Arp and Chromatic. Pentatonic scales are always one octave, so the switch is hidden for them.</p>
+  <p>At four octaves the keyboards widen and scroll sideways, with the hands an octave apart. The fingering is the two-octave pattern carried on, as exam books print it, so any fingering you change in the fingering editor carries through. Four octaves isn't available with Contrary Motion: with Contrary Motion on, the switch goes between 1 and 2, and turning Contrary Motion on at four octaves drops back to two.</p>
   <p>One-octave mode plays and shows the scale up and back down over a single octave, with the standard fingering for that shorter run. If you change Octaves while a scale is looping, the change waits until the end of the current scale and the switch shows a subtle amber waiting state — exactly like a key change. Your choice is remembered between sessions.</p>
   <h3>Contrary Motion</h3>
-  <p>Switch on Contrary Motion to play the hands in opposite directions: both hands start on the same note and move away from each other — the right hand goes up while the left hand goes down. Switch it off for normal parallel motion. Changing it mid-loop waits for the end of the scale.</p>
+  <p>Switch on <strong>Contrary</strong> (contrary motion) to play the hands in opposite directions: both hands start on the same note and move away from each other — the right hand goes up while the left hand goes down. Switch it off for normal parallel motion. Changing it mid-loop waits for the end of the scale.</p>
   <h3>Key Names and Spellings</h3>
   <p>Each key button shows both names of a black-key pair, for example C&#9839;/D&#9837;, and the app names and spells every scale the way it is normally written. Major scales use D&#9837;, E&#9837;, F&#9839;, A&#9837; and B&#9837;; minor scales use C&#9839;, E&#9837;, F&#9839;, G&#9839; and B&#9837;. So the key shown as D&#9839;/E&#9837; is named E&#9837; Major or E&#9837; Minor, and A&#9839;/B&#9837; becomes B&#9837; Major or B&#9837; Minor. Notes are always spelled with each letter name once (G&#9839; harmonic minor correctly contains F double-sharp). The chromatic scale uses flats for F and the flat keys, and sharps for the others.</p>
   <h3>Relative and Parallel</h3>
@@ -146,7 +146,8 @@ footer a:hover{color:#666;}
     <li>Choose Both, RH or LH to hear one or both hands</li>
     <li>Tap the BPM number to type a specific tempo</li>
     <li>Press the −10, −5, +5, +10 buttons to nudge the tempo</li>
-    <li>Scroll Sync — Bound keeps both keyboards scrolled together; tap to switch to Unbound to scroll them independently</li>
+    <li>Sync — Bound keeps both keyboards scrolled together; tap to switch to Unbound to scroll them independently</li>
+    <li><strong>✏ Edit</strong> — opens the fingering editor for the current scale</li>
   </ul>
   <div class="tip"><p>Tap any highlighted key on the keyboard to hear that individual note.</p></div>
   <h3>Tempo Trainer</h3>
@@ -223,12 +224,13 @@ footer a:hover{color:#666;}
 </div>
 <div class="section" id="fingering">
   <div class="section-head"><span class="icon">✏️</span><h2>Fingering Editor</h2></div>
-  <p>Shows recommended fingering for the current scale and lets you customise it to suit your own technique.</p>
+  <div class="highlight"><p>In the web app now, and coming to the Android app in the next update (1.3.0). Until then the Android app keeps the editor on its own Fingering tab.</p></div>
+  <p>Shows recommended fingering for the current scale and lets you customise it to suit your own technique. Open it with the <strong>✏ Edit</strong> button under the keyboards on the Scales page. It opens full screen, with the scale type and key buttons at the top so you can move between scales while you edit.</p>
   <h3>Editing</h3>
   <ul class="guide">
     <li><strong>Tap a key</strong> — cycles the finger number 1 through 5</li>
     <li><strong>Input boxes</strong> — type directly into the numbered boxes below each keyboard</li>
-    <li>Choose the scale and key with the same buttons as the Scales page — the editor shows the same selection</li>
+    <li>Choose the scale and key with the buttons at the top — they're the same ones as on the Scales page, so the editor opens on the scale you were practising</li>
   </ul>
   <p>The editor shows the two-octave fingering. One-octave and four-octave fingering follow from it, so a change you make here carries through to every octave setting.</p>
   <h3>Saving and Restoring</h3>
@@ -236,13 +238,14 @@ footer a:hover{color:#666;}
     <li>Press Save to store your changes — they persist between sessions</li>
     <li>Restore this scale — resets just the current scale to its built-in default</li>
     <li>Restore ALL scales — resets every scale back to defaults</li>
+    <li>Close with ✕ or the back button. If you have unsaved changes, you're asked whether to Save, Discard or Keep editing</li>
   </ul>
   <div class="tip"><p>For Melodic Minor, switch between Asc and Desc to edit ascending and descending fingerings separately.</p></div>
 </div>
 <div class="section" id="glossary">
   <div class="section-head"><span class="icon">📚</span><h2>Glossary</h2></div>
   <div class="highlight"><p>New in the web app, and coming to the Android app in the next update (1.3.0).</p></div>
-  <p>A glossary of about 140 music terms and symbols, from <strong>pp</strong> and <strong>rit.</strong> to <strong>cantabile</strong>. Open the <strong>Info</strong> page and tap <strong>Glossary of terms &amp; symbols</strong>.</p>
+  <p>A glossary of about 140 music terms and symbols, from <strong>pp</strong> and <strong>rit.</strong> to <strong>cantabile</strong>. Tap the <strong>Glossary</strong> tab.</p>
   <ul class="guide">
     <li><strong>Browse</strong> one of nine groups: Dynamics, Tempo, Tempo changes, Character, Linking words, Articulation, Ornaments, Pedal &amp; hands and Notation</li>
     <li><strong>Tap a card</strong> to see how to say it, a fuller explanation and related terms</li>

@@ -3881,7 +3881,7 @@ function buildEditorPanel(){
   FE.title=el("div",{style:{fontFamily:JF,fontSize:"0.92rem",fontWeight:"700",lineHeight:"1.3",marginBottom:"8px",color:"var(--text)"}},"");
   wrap.appendChild(FE.title);
   wrap.appendChild(el('p',{style:{fontSize:'0.62rem',color:'#666',fontFamily:JF,letterSpacing:'0.04em',marginBottom:'10px',lineHeight:'1.6'}},
-    'Select a scale. Tap any highlighted key to cycle its finger number (1\u21922\u21923\u21924\u21925\u21921). One and four octaves follow the fingering you set here.'));
+    'Choose a scale type and key above. Tap any highlighted key to cycle its finger number (1\u21922\u21923\u21924\u21925\u21921). One and four octaves follow the fingering you set here.'));
 
   FE.rhKb=mkKb("RIGHT HAND",RS,RE);
   FE.lhKb=mkKb("LEFT HAND",LS,LE);
@@ -4790,7 +4790,8 @@ function showUpdatePopup(availableVersionCode){
 // android/app/build.gradle; bump it, and rewrite items, with every release that
 // should show the popup. Order items New, then Improved, then Fixed, always. SETTINGS.whatsNewSeen remembers the last build shown.
 var WHATS_NEW={build:36,version:'1.3.0',items:[
-  {tag:'New',text:'Glossary of terms and symbols: find it on the Info page. Look up any marking, from pp and rit. to cantabile, or type a whole phrase like \u201cmoderato e cantabile\u201d to read it word by word. Tempo terms can set the metronome for you.'}
+  {tag:'New',text:'Glossary tab: look up any marking, from pp and rit. to cantabile, or type a whole phrase like \u201cmoderato e cantabile\u201d to read it word by word. Tempo terms can set the metronome for you.'},
+  {tag:'Improved',text:'The fingering editor now opens from the \u270F Edit button under the keyboards on the Scales page, and asks before closing if you have unsaved changes.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
@@ -5620,22 +5621,19 @@ function glossAfterPop(cb){
   window.addEventListener('popstate',h2);
   setTimeout(h,400);
 }
-function showGlossary(){
-  if(UI.glossOpen)return;
-  UI.glossOpen=true;
-  var overlay=el('div',{style:{position:'fixed',inset:'0',zIndex:'9999',background:'var(--main-bg)',display:'flex',flexDirection:'column',
-    transform:'translateX(100%)',transition:'transform .28s cubic-bezier(.2,.8,.2,1)',willChange:'transform',fontFamily:JF,color:'var(--text)'}});
-  overlay.className='gloss-overlay';
+// The Glossary tab's page. Built once; UI.glossLeave() puts it back to its first screen when you switch tabs.
+function buildGlossaryPage(){
+  var overlay=el('div',{cls:'gloss-page',style:{display:'flex',flexDirection:'column',fontFamily:JF,color:'var(--text)'}});
+  function toTop(){var m=document.getElementById('main');if(m)m.scrollTop=0;var p=overlay.getBoundingClientRect();if(p.top<0)window.scrollBy(0,p.top-8);}
   var hdr=el('div',{style:{flexShrink:'0',display:'flex',alignItems:'center',gap:'10px',
-    padding:'calc(10px + env(safe-area-inset-top)) 14px 8px',borderBottom:'1px solid var(--border)'}});
+    padding:'0 0 10px',marginBottom:'2px',borderBottom:'1px solid var(--border)'}});
   var hbtn={background:'transparent',border:'1px solid var(--border)',color:'var(--sub)',borderRadius:'8px',width:'32px',height:'32px',
     fontSize:'1rem',cursor:'pointer',lineHeight:'1',flexShrink:'0',fontFamily:JF};
   var backBtn=el('button',{'aria-label':'Back to groups',style:Object.assign({},hbtn,{display:'none',color:'var(--text)',fontSize:'1.2rem'})},'‹');
   var title=el('div',{style:{fontFamily:JF,fontSize:'0.85rem',fontWeight:'700',color:'var(--text)',letterSpacing:'0.04em',flex:'1',minWidth:'0'}},'Glossary');
   var hint=el('div',{style:{fontFamily:JF,fontSize:'0.62rem',color:'var(--sub)',whiteSpace:'nowrap'}},'');
-  var xBtn=el('button',{'aria-label':'Close glossary',style:hbtn},'✕');
-  hdr.appendChild(backBtn);hdr.appendChild(title);hdr.appendChild(hint);hdr.appendChild(xBtn);overlay.appendChild(hdr);
-  var body=el('div',{style:{flex:'1',overflowY:'auto',padding:'14px 14px calc(24px + env(safe-area-inset-bottom))'}});
+  hdr.appendChild(backBtn);hdr.appendChild(title);hdr.appendChild(hint);overlay.appendChild(hdr);
+  var body=el('div',{style:{padding:'0 0 24px'}});
   var inner=el('div',{style:{maxWidth:'560px',margin:'0 auto',display:'flex',flexDirection:'column',gap:'10px'}});
   body.appendChild(inner);overlay.appendChild(body);
 
@@ -5656,7 +5654,7 @@ function showGlossary(){
   var closing=false;
   function stepOn(fn){return _modalCloseStack.lastIndexOf(fn)!==-1;}
   var cardStep=function(){shutCard();popModalHistory(cardStep);};
-  var groupStep=function(){view.group=null;popModalHistory(groupStep);render();body.scrollTop=0;};
+  var groupStep=function(){view.group=null;popModalHistory(groupStep);render();toTop();};
   var searchStep=function(){view.q='';sInp.value='';popModalHistory(searchStep);render();};
 
   function lbl(t){return el('div',{style:{fontSize:'0.58rem',letterSpacing:'0.12em',color:'var(--sub)',padding:'6px 2px 0'}},t);}
@@ -5735,7 +5733,7 @@ function showGlossary(){
     var mine=[];if(stepOn(cardStep))mine.push(cardStep);if(view.group&&stepOn(groupStep))mine.push(groupStep);
     shutCard();view.group=null;
     popModalHistoryMany(mine);
-    glossAfterPop(function(){sInp.value=o.t;setQuery(o.t);body.scrollTop=0;});
+    glossAfterPop(function(){sInp.value=o.t;setQuery(o.t);toTop();});
   }
 
   function renderHome(){
@@ -5759,7 +5757,7 @@ function showGlossary(){
       var rb=el('div',{style:{background:'var(--faint)',border:'1px solid var(--border)',borderRadius:'12px',padding:'12px',display:'flex',flexDirection:'column',gap:'8px',marginTop:'4px'}});
       rb.appendChild(el('div',{style:{fontSize:'0.58rem',letterSpacing:'0.12em',color:'var(--sub)'}},'RECENTLY LOOKED UP'));
       var rw=el('div',{style:{display:'flex',flexWrap:'wrap',gap:'6px'}});
-      rec.forEach(function(t){rw.appendChild(pill(t,function(){sInp.value=t;setQuery(t);body.scrollTop=0;}));});
+      rec.forEach(function(t){rw.appendChild(pill(t,function(){sInp.value=t;setQuery(t);toTop();}));});
       rb.appendChild(rw);content.appendChild(rb);
     }
   }
@@ -5807,7 +5805,7 @@ function showGlossary(){
     open=null; // cards are rebuilt; any card step is dealt with by the caller
     var inSearch=!!view.q.trim();
     var g=view.group?groupOf(view.group):null;
-    backBtn.style.display=g?'':'none';
+    hdr.style.display=g?'flex':'none';backBtn.style.display=g?'':'none';
     title.textContent=g?g.name:'Glossary';
     hint.textContent=g&&g.hint?g.hint:'';
     while(inner.firstChild)inner.removeChild(inner.firstChild);
@@ -5818,11 +5816,11 @@ function showGlossary(){
   }
   function openGroup(id){
     view.group=id;pushModalHistory(groupStep);
-    render();body.scrollTop=0;
+    render();toTop();
   }
   backBtn.addEventListener('click',function(){
     var mine=[];if(stepOn(cardStep))mine.push(cardStep);if(stepOn(groupStep))mine.push(groupStep);
-    shutCard();view.group=null;popModalHistoryMany(mine);render();body.scrollTop=0;
+    shutCard();view.group=null;popModalHistoryMany(mine);render();toTop();
   });
   function setQuery(q){
     var had=stepOn(searchStep),has=!!q.trim();
@@ -5836,21 +5834,98 @@ function showGlossary(){
   sInp.addEventListener('keydown',function(e){if(e.key==='Enter')sInp.blur();});
   sClr.addEventListener('click',function(e){e.preventDefault();sInp.value='';setQuery('');});
 
-  var closeFn=function(){
-    if(closing)return;closing=true;UI.glossOpen=false;
-    var mine=[cardStep,searchStep,groupStep,closeFn].filter(stepOn);
-    popModalHistoryMany(mine);
-    if(document.activeElement===sInp)sInp.blur();
-    overlay.style.transform='translateX(100%)';setTimeout(function(){overlay.remove();},290);
-  };
   function goMetro(bpm){
-    closeFn();
     var b=UI.tabBtns&&UI.tabBtns.metro&&UI.tabBtns.metro[0];
-    if(b&&S.tab!=='metro')b.click();
+    if(b&&S.tab!=='metro')b.click(); // leaving this tab resets the glossary (UI.glossLeave)
     if(UI.setMetroBpm)UI.setMetroBpm(bpm);
   }
-  xBtn.addEventListener('click',closeFn);
+  // Called when you switch to another tab: drop this page's back steps and go back to the first screen.
+  UI.glossLeave=function(){
+    var mine=[cardStep,searchStep,groupStep].filter(stepOn);
+    if(document.activeElement===sInp)sInp.blur();
+    open=null;view.group=null;view.q='';sInp.value='';
+    popModalHistoryMany(mine);
+    render();
+  };
   render();
+  return overlay;
+}
+// ── FINGERING EDITOR WINDOW ──────────────────────────────────────────────────
+// Opens full screen from the ✏ Edit button under the Scales page keyboards. The real scale-type and key
+// selectors are moved in here (not copied) so you can switch scales while editing; they go back on close.
+// Closing with unsaved changes asks first: Save, Discard or Keep editing.
+function openFingeringEditor(){
+  if(UI.feOpen||!UI.feWrap)return;
+  UI.feOpen=true;
+  if(UI.stopAllPlayback)UI.stopAllPlayback();
+  var overlay=el('div',{cls:'fe-overlay',style:{position:'fixed',inset:'0',zIndex:'9999',background:'var(--main-bg)',display:'flex',flexDirection:'column',
+    transform:'translateX(100%)',transition:'transform .28s cubic-bezier(.2,.8,.2,1)',willChange:'transform'}});
+  var hdr=el('div',{style:{flexShrink:'0',display:'flex',alignItems:'center',justifyContent:'space-between',
+    padding:'calc(10px + env(safe-area-inset-top)) 14px 8px',borderBottom:'1px solid var(--border)'}});
+  hdr.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.85rem',fontWeight:'700',color:'var(--text)',letterSpacing:'0.04em'}},'Fingering editor'));
+  var xBtn=el('button',{'aria-label':'Close fingering editor',style:{background:'transparent',border:'1px solid var(--border)',color:'var(--sub)',
+    borderRadius:'8px',width:'32px',height:'32px',fontSize:'1rem',cursor:'pointer',lineHeight:'1'}},'✕');
+  hdr.appendChild(xBtn);overlay.appendChild(hdr);
+  var body=el('div',{style:{flex:'1',overflowY:'auto',padding:'0 0 calc(24px + env(safe-area-inset-bottom))'}});
+  var inner=el('div',{style:{maxWidth:'900px',margin:'0 auto'}});
+  body.appendChild(inner);overlay.appendChild(body);
+  var moved=[];
+  function adopt(node,into){
+    if(!node||!node.parentNode)return;
+    var ph=document.createComment('fe');node.parentNode.insertBefore(ph,node);
+    into.appendChild(node);moved.push({node:node,ph:ph});
+  }
+  adopt(UI.scaleTypeBlock,inner);adopt(UI.melWrap,inner);adopt(UI.keyBlock,inner);
+  var edHold=el('div',{style:{padding:'14px 14px 0'}});inner.appendChild(edHold);
+  edHold.appendChild(UI.feWrap);
+  var cofDisp=UI.cofBtn?UI.cofBtn.style.display:'';
+  if(UI.cofBtn)UI.cofBtn.style.display='none'; // the circle of fifths stays on the Scales page
+  var ek=fkey(S.tonic,S.scaleType,S.melodicDir);if(ek)loadEditorScale(ek,true);
+  if(FE.rhKb)FE.rhKb.cv.scrollLeft=0;if(FE.lhKb)FE.lhKb.cv.scrollLeft=0;
+
+  // "Save your changes?" box
+  var dlg=null;
+  var dlgStep=function(){hideDlg();popModalHistory(dlgStep);}; // back button = keep editing
+  function hideDlg(){if(dlg){dlg.remove();dlg=null;}}
+  function showDlg(){
+    if(dlg)return;
+    dlg=el('div',{style:{position:'absolute',inset:'0',background:'rgba(0,0,0,0.55)',display:'flex',alignItems:'center',justifyContent:'center',padding:'20px',zIndex:'2'}});
+    var box=el('div',{cls:'fe-save-dlg',style:{background:'var(--main-bg)',border:'1px solid var(--border)',borderRadius:'14px',padding:'18px',maxWidth:'320px',width:'100%',fontFamily:JF,color:'var(--text)'}});
+    box.appendChild(el('div',{style:{fontSize:'0.9rem',fontWeight:'700',marginBottom:'6px'}},'Save your changes?'));
+    box.appendChild(el('div',{style:{fontSize:'0.74rem',color:'var(--sub)',lineHeight:'1.5',marginBottom:'14px'}},'You’ve changed the fingering for '+(FE.title?FE.title.textContent:'this scale')+' without saving.'));
+    var row=el('div',{style:{display:'flex',gap:'8px',flexWrap:'wrap',justifyContent:'flex-end'}});
+    function b(t,main){return el('button',{style:{padding:'9px 14px',borderRadius:'10px',fontFamily:JF,fontSize:'0.74rem',fontWeight:'700',cursor:'pointer',
+      background:main?'var(--active-color)':'transparent',color:main?'var(--main-bg)':'var(--text)',border:main?'none':'1px solid var(--border)'}},t);}
+    var keep=b('Keep editing'),disc=b('Discard'),save=b('Save',true);
+    keep.onclick=function(){hideDlg();popModalHistory(dlgStep);};
+    disc.onclick=function(){if(FE.key)loadEditorScale(FE.key,true);finish();};
+    save.onclick=function(){if(FE.saveBtn)FE.saveBtn.onclick();finish();};
+    row.appendChild(keep);row.appendChild(disc);row.appendChild(save);box.appendChild(row);
+    dlg.appendChild(box);overlay.appendChild(dlg);
+    pushModalHistory(dlgStep);
+  }
+  var done=false;
+  var closeFn=function(){
+    if(done)return;
+    if(FE.dirty){
+      // Back button or ✕ with unsaved changes: stay open and ask. (A browser back has already used up this
+      // window's history step, so put it back first.)
+      if(_modalCloseStack.lastIndexOf(closeFn)===-1)pushModalHistory(closeFn);
+      showDlg();return;
+    }
+    finish();
+  };
+  function finish(){
+    if(done)return;done=true;UI.feOpen=false;
+    hideDlg();
+    popModalHistoryMany([dlgStep,closeFn]);
+    moved.slice().reverse().forEach(function(m){if(m.ph.parentNode)m.ph.parentNode.insertBefore(m.node,m.ph);m.ph.remove();});
+    if(UI.feWrap.parentNode)UI.feWrap.parentNode.removeChild(UI.feWrap);
+    if(UI.cofBtn)UI.cofBtn.style.display=cofDisp;
+    update();
+    overlay.style.transform='translateX(100%)';setTimeout(function(){overlay.remove();},290);
+  }
+  xBtn.addEventListener('click',closeFn);
   document.body.appendChild(overlay);pushModalHistory(closeFn);
   overlay.getBoundingClientRect();
   overlay.style.transform='translateX(0)';
@@ -6845,7 +6920,7 @@ function buildUI(){
     UI.chordModeBtns[m.id]=b;
     pp.appendChild(b);
   });
-  UI.sbScaleContent.appendChild(pw);
+  UI.sbScaleContent.appendChild(pw);UI.scaleTypeBlock=pw;
 
   UI.melWrap=el('div',{style:{padding:'6px 14px 0',display:(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none',gap:'6px'}});
   UI.melBtns={};
@@ -6897,7 +6972,7 @@ function buildUI(){
     }},r.label);
     UI.tonicBtns[r.label]=b;tg.appendChild(b);
   });
-  tw.appendChild(tg);UI.sbScaleContent.appendChild(tw);
+  tw.appendChild(tg);UI.sbScaleContent.appendChild(tw);UI.keyBlock=tw;
 
   var rp=el('div',{style:{padding:'10px 14px 0',display:'flex',gap:'6px'}});
   UI.relBtn=el('button',{style:{flex:'2',padding:'7px 4px',borderRadius:'8px',background:'rgba(240,196,60,.07)',border:'1px solid var(--rel-border)',color:'#c8a840',fontFamily:JF,fontSize:'0.62rem',letterSpacing:'0.04em',textAlign:'center',lineHeight:'1.3'},onclick:function(){
@@ -7004,7 +7079,7 @@ function buildUI(){
     {id:'scales', label:'\uD83C\uDFB9 Scales'},
     {id:'chords', label:'\uD83C\uDFB6 Chords'},
     {id:'info',   label:'\uD83D\uDCD6 Info'},
-    {id:'editor', label:'\u270F Fingering'},
+    {id:'gloss',  label:'\uD83D\uDCDA Glossary'},
     {id:'metro',  label:'\uD83E\uDD41 Metro'},
   ];
 
@@ -7027,6 +7102,7 @@ function buildUI(){
           var stStat=document.querySelector('.st-status');
           if(stStat)stStat.style.display='none';
         }
+        if(S.tab==='gloss'&&t.id!=='gloss'&&UI.glossLeave)UI.glossLeave();
         S.tab=t.id;update();
       }},t.label);
       if(!UI.tabBtns[t.id])UI.tabBtns[t.id]=[];
@@ -7058,7 +7134,7 @@ function buildUI(){
   function placeScaleContent(){
     if(!UI.sbScaleContent)return;
     // On metro or pads tab: hide entirely regardless of orientation
-    if(S.tab==='metro'){
+    if(S.tab==='metro'||S.tab==='gloss'){
       UI.sbScaleContent.style.display='none';
       return;
     }
@@ -7087,7 +7163,7 @@ function buildUI(){
     overflow:'hidden'     // parent does NOT scroll; child section does
   }});
   UI.iP=el('div',{style:{padding:'12px 14px 0',display:S.tab==='info'?'block':'none'}});
-  UI.eP=el('div',{style:{padding:'12px 14px 4px',display:S.tab==='editor'?'block':'none'}});
+  UI.gP=el('div',{style:{padding:'12px 14px 4px',display:S.tab==='gloss'?'block':'none'}});
   UI.mP=el('div',{style:{padding:'0',display:S.tab==='metro'?'block':'none',overflowY:'auto'}});
 
   // ── SCALES TAB ──
@@ -7182,7 +7258,7 @@ function buildUI(){
   var syncRow=el('div',{style:{display:'flex',justifyContent:'space-between',padding:'4px 0 2px',alignItems:'center',gap:'6px'}});
 
   var contraryGroup=el('div',{style:{display:'flex',alignItems:'center',gap:'6px'}});
-  contraryGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'CONTRARY MOTION'));
+  contraryGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'CONTRARY'));
   var contraryTogWrap=el('label',{cls:'tog-wrap-sm'});
   var contraryInp=el('input',{type:'checkbox'});
   var contraryTogSlider=el('span',{cls:'tog-slider-sm'});
@@ -7291,7 +7367,7 @@ function buildUI(){
   syncRow.appendChild(octGroup);
 
   var syncGroup=el('div',{style:{display:'flex',alignItems:'center',gap:'6px'}});
-  syncGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'SCROLL SYNC'));
+  syncGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'SYNC'));
   UI.syncBtn=el('button',{cls:'kb-sync-btn'+(KBS.sync?' active':'')},KBS.sync?'Bound':'Unbound');
   UI.syncBtn.onclick=function(){
     KBS.sync=!KBS.sync;
@@ -7306,6 +7382,9 @@ function buildUI(){
   };
   syncGroup.appendChild(UI.syncBtn);
   syncRow.appendChild(syncGroup);
+  UI.feOpenBtn=el('button',{cls:'kb-sync-btn','aria-label':'Edit fingering',style:{whiteSpace:'nowrap'}},'\u270F Edit');
+  UI.feOpenBtn.onclick=function(){openFingeringEditor();};
+  syncRow.appendChild(UI.feOpenBtn);
   UI.kP.appendChild(syncRow);
 
 
@@ -8815,18 +8894,6 @@ function buildUI(){
   };
   UI.cofRefresh();
   ibox.appendChild(cofBox);
-  // Glossary of terms and symbols: opens full screen
-  var glossCard=el('button',{cls:'gloss-entry',style:{display:'flex',alignItems:'center',gap:'12px',width:'100%',textAlign:'left',cursor:'pointer',
-    background:'var(--active-bg)',border:'1px solid var(--active-border)',borderRadius:'12px',padding:'14px',color:'var(--text)',fontFamily:JF}});
-  var gcSym=el('span',{style:{width:'44px',height:'44px',flexShrink:'0',borderRadius:'10px',background:'var(--main-bg)',display:'flex',alignItems:'center',justifyContent:'center'}});
-  gcSym.appendChild(glossSym('d:mf',20));
-  var gcTxt=el('span',{style:{display:'flex',flexDirection:'column',gap:'4px',flex:'1',minWidth:'0'}});
-  gcTxt.appendChild(el('span',{style:{fontSize:'0.85rem',fontWeight:'700'}},'Glossary of terms & symbols'));
-  gcTxt.appendChild(el('span',{style:{fontSize:'0.72rem',color:'var(--sub)',lineHeight:'1.4'}},'What does pp, rit. or cantabile mean? Look up any marking.'));
-  glossCard.appendChild(gcSym);glossCard.appendChild(gcTxt);
-  glossCard.appendChild(el('span',{style:{color:'var(--active-color)',fontSize:'1.2rem',flexShrink:'0'}},'\u203A'));
-  glossCard.addEventListener('click',showGlossary);
-  ibox.appendChild(glossCard);
   ibox.appendChild(abt);
   ibox.appendChild(fbox);
   UI.iP.appendChild(ibox);
@@ -8834,9 +8901,15 @@ function buildUI(){
   main.appendChild(UI.iP);
 
   // ── EDITOR TAB ──
-  UI.eP.appendChild(buildEditorPanel());
-  UI.eP.appendChild(mkGuideLink('fingering'));
-  main.appendChild(UI.eP);
+  // ── GLOSSARY TAB ──
+  UI.gP.appendChild(buildGlossaryPage());
+  UI.gP.appendChild(mkGuideLink('glossary'));
+  main.appendChild(UI.gP);
+
+  // ── FINGERING EDITOR ── (built once; opens full screen from the ✏ Edit button on the Scales page)
+  UI.feWrap=el('div',{});
+  UI.feWrap.appendChild(buildEditorPanel());
+  UI.feWrap.appendChild(mkGuideLink('fingering'));
 
   // ── METRO TAB ──
   UI.mP.appendChild(buildMetroPage());
@@ -8940,7 +9013,7 @@ function update(){
   }
   syncOctaveBtn();
   if(UI.scaleTypeLabel)UI.scaleTypeLabel.textContent=S.tab==='chords'?'Chord Type':'Scale Type';
-  if(UI.cofBtn)UI.cofBtn.style.display=(S.tab==='scales')?'':'none';
+  if(UI.cofBtn)UI.cofBtn.style.display=(S.tab==='scales'&&!UI.feOpen)?'':'none';
   var CHORD_STYPES=['Major','Natural Minor'];
   if(UI.typeBtns)STYPES.forEach(function(t){
     var b=UI.typeBtns[t],a=S.scaleType===t;
@@ -8984,18 +9057,18 @@ function update(){
   if(UI.parTxt){UI.parTxt.textContent=_noRelPar?'\u2014':par;UI.parBtn._v=_noRelPar?'':par;}
   _updateWakeBtn(); // keep wake lock button state consistent across all tabs
 
-  var validTabs=['scales','chords','info','editor','metro'];
+  var validTabs=['scales','chords','info','gloss','metro'];
   if(validTabs.indexOf(S.tab)<0)S.tab='scales';
   var shellEl=document.getElementById('shell');
   var mainEl=document.getElementById('main');
   if(mainEl)mainEl.classList.toggle('metro-tab',S.tab==='metro');
-  if(mainEl)mainEl.classList.toggle('editor-tab',S.tab==='editor');
-  var isMetro=S.tab==='metro';
-  if(UI.title)UI.title.style.visibility=isMetro?'hidden':'visible';
-  if(UI.notes)UI.notes.style.visibility=isMetro?'hidden':'visible';
+  if(mainEl)mainEl.classList.toggle('gloss-tab',S.tab==='gloss');
+  var isMetro=S.tab==='metro',isGloss=S.tab==='gloss';
+  if(UI.title)UI.title.style.visibility=(isMetro||isGloss)?'hidden':'visible';
+  if(UI.notes)UI.notes.style.visibility=(isMetro||isGloss)?'hidden':'visible';
   if(UI.metroTitle){
-    UI.metroTitle.style.visibility=isMetro?'visible':'hidden';
-    UI.metroTitle.textContent='Metronome';
+    UI.metroTitle.style.visibility=(isMetro||isGloss)?'visible':'hidden';
+    UI.metroTitle.textContent=isGloss?'Glossary':'Metronome';
   }
   if(UI.placeMetroControls)UI.placeMetroControls();
   if(S.tab!=='metro'&&!MT.persist)mtStop();
@@ -9012,9 +9085,9 @@ function update(){
   if(UI.kP)UI.kP.style.display=S.tab==='scales'?'block':'none';
   if(UI.cP)UI.cP.style.display=S.tab==='chords'?'flex':'none';
   if(UI.iP)UI.iP.style.display=S.tab==='info'?'block':'none';
-  if(UI.eP)UI.eP.style.display=S.tab==='editor'?'block':'none';
+  if(UI.gP)UI.gP.style.display=S.tab==='gloss'?'block':'none';
   if(UI.mP)UI.mP.style.display=S.tab==='metro'?'block':'none';
-  if(UI.sbScaleContent)UI.sbScaleContent.style.display=isMetro?'none':'';
+  if(UI.sbScaleContent)UI.sbScaleContent.style.display=(isMetro||isGloss)?'none':'';
   if(UI.placeScaleContent)UI.placeScaleContent();
 
   // Keyboard highlighting
@@ -9214,7 +9287,8 @@ IDB.load(function(saved){
       if(s.scaleType&&STYPES.indexOf(s.scaleType)>=0)S.scaleType=s.scaleType;
       if(s.melodicDir==='ASC'||s.melodicDir==='DESC')S.melodicDir=s.melodicDir;
       if(s.octaves===1||s.octaves===2||s.octaves===4)S.octaves=s.octaves;
-      if(s.tab&&['scales','chords','info','editor','metro'].indexOf(s.tab)>=0)S.tab=s.tab;
+      if(s.tab==='editor')s.tab='scales'; // the Fingering tab became the ✏ Edit window in 1.3.0
+      if(s.tab&&['scales','chords','info','gloss','metro'].indexOf(s.tab)>=0)S.tab=s.tab;
       if(typeof s.lhContrary==='boolean')S.lhContrary=s.lhContrary;
       if(S.lhContrary&&S.octaves===4)S.octaves=2; // four octaves is parallel motion only
     }
