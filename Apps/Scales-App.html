@@ -2716,6 +2716,7 @@ function buildMetroPage(){
     if(UI.mtrBpmSlider)UI.mtrBpmSlider.value=v;
     if(UI.mtrBpmVal)UI.mtrBpmVal.textContent=v+' BPM';
   }
+  UI.setMetroBpm=syncBpm; // used by the glossary's \u201cSet Metro\u201d buttons
   // First press snaps to nearest multiple of |step| in the direction of step,
   // then repeats add step normally
   function snapNudgeBpm(current,step,isFirst){
@@ -4566,7 +4567,7 @@ function buildSettingsSheet(){
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.9rem',fontWeight:'700',
       color:'var(--text)',letterSpacing:'0.06em',marginBottom:'4px'}},'Piano Scales Lab'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.6rem',
-      color:'var(--sub)',marginBottom:'4px'}},'Version 1.2.0'));
+      color:'var(--sub)',marginBottom:'4px'}},'Version 1.3.0'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.62rem',
       color:'var(--sub)',marginBottom:'20px',lineHeight:'1.5'}},'Piano scales, arpeggios and practice tools for every level'));
 
@@ -4788,13 +4789,8 @@ function showUpdatePopup(availableVersionCode){
 // again any time from Settings > About. build must match versionCode in
 // android/app/build.gradle; bump it, and rewrite items, with every release that
 // should show the popup. Order items New, then Improved, then Fixed, always. SETTINGS.whatsNewSeen remembers the last build shown.
-var WHATS_NEW={build:35,version:'1.2.0',items:[
-  {tag:'New',text:'Four octaves: tap the Octaves button to go 1, 2, 4. Scales, arpeggios and diminished sevenths play over four octaves with the fingering carried on, and the keyboards widen and scroll.'},
-  {tag:'New',text:'Scale Cycle slots: fill up to 12 slots with any scale type and key, such as C Major, C Nat Min, C Harm Min, and the Tempo Trainer cycles through them in order, with 0 to 4 clicks between them.'},
-  {tag:'New',text:'Do Re Mi note names: switch them on in Settings, under Display, to see Do Re Mi Fa Sol La Si instead of letters everywhere in the app.'},
-  {tag:'Improved',text:'Keys now press down when a chord progression plays, as they do for scales and single chords.'},
-  {tag:'Fixed',text:'Fingering corrections: F\u266f and G\u266f minor scales, B\u266d arpeggios, and diminished sevenths starting on black keys (thumbs now on white keys). Any fingering you edited yourself is kept.'},
-  {tag:'Fixed',text:'Swiping up or down from the keyboard now keeps scrolling smoothly, like anywhere else on the page.'}
+var WHATS_NEW={build:36,version:'1.3.0',items:[
+  {tag:'New',text:'Glossary of terms and symbols: find it on the Info page. Look up any marking, from pp and rit. to cantabile, or type a whole phrase like \u201cmoderato e cantabile\u201d to read it word by word. Tempo terms can set the metronome for you.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
@@ -5309,6 +5305,555 @@ function mkHelpLink(path){
   a.addEventListener('touchstart',function(){a.style.opacity='1';});
   a.addEventListener('touchend',function(){setTimeout(function(){a.style.opacity='0.6';},200);});
   wrap.appendChild(a);return wrap;
+}
+// ── GLOSSARY OF TERMS AND SYMBOLS ─────────────────────────────────────────────
+// Opened from the card on the Info page. Full screen, like the circle of fifths.
+// Levels, each its own back-button step: glossary → group → open card; search results → open card.
+// Symbol kinds: d: dynamic (serif bold italic, as printed), i: italic word, w: plain word,
+// u: serif glyph, v: drawn symbol (GLOSS_SVG), m: music-font glyph (shown only if the phone's fonts have it).
+var GLOSS_GROUPS=[
+  {id:'dyn',name:'Dynamics',s:'d:mf',hint:'soft \u2192 loud'},
+  {id:'tempo',name:'Tempo',s:'w:Allegro',hint:'slow \u2192 fast'},
+  {id:'chg',name:'Tempo changes',s:'i:rit.'},
+  {id:'char',name:'Character',s:'i:dolce'},
+  {id:'link',name:'Linking words',s:'i:poco'},
+  {id:'art',name:'Articulation',s:'v:accent'},
+  {id:'orn',name:'Ornaments',s:'d:tr'},
+  {id:'ped',name:'Pedal & hands',s:'d:Ped.'},
+  {id:'not',name:'Notation',s:'u:\u266F\u266D'}
+];
+var GLOSS=[
+  // Dynamics, soft to loud, then accents and changes
+  {g:'dyn',t:'pianississimo',s:'d:ppp',m:'As soft as possible',gl:'as softly as possible',say:'pyah-nee-SEES-see-moh'},
+  {g:'dyn',t:'pianissimo',s:'d:pp',m:'Very soft',gl:'very softly',say:'pyah-NEES-see-moh'},
+  {g:'dyn',t:'piano',s:'d:p',m:'Soft',gl:'softly',say:'PYAH-noh',x:'The piano gets its name from this. Its full name, pianoforte, means it can play both soft and loud.'},
+  {g:'dyn',t:'mezzo-piano',s:'d:mp',m:'Moderately soft',gl:'moderately softly',say:'MET-so PYAH-noh',x:'A little louder than p and quieter than mf.'},
+  {g:'dyn',t:'mezzo-forte',s:'d:mf',m:'Moderately loud',gl:'moderately loudly',say:'MET-so FOR-tay',x:'A little louder than mp and quieter than f. Often the everyday playing level in a piece.'},
+  {g:'dyn',t:'forte',s:'d:f',m:'Loud',gl:'loudly',say:'FOR-tay'},
+  {g:'dyn',t:'fortissimo',s:'d:ff',m:'Very loud',gl:'very loudly',say:'for-TEES-see-moh'},
+  {g:'dyn',t:'fortississimo',s:'d:fff',m:'As loud as possible',gl:'as loudly as possible',say:'for-tees-SEES-see-moh'},
+  {g:'dyn',t:'sforzando',s:'d:sfz',k:['sf','sfz'],m:'A sudden strong accent',gl:'with a sudden strong accent',say:'sfort-SAHN-doh',x:'Applies to the one note or chord it is written under. Also written sf.'},
+  {g:'dyn',t:'forzando',s:'d:fz',m:'Forced: a strong accent',gl:'with a strong accent',say:'fort-SAHN-doh'},
+  {g:'dyn',t:'forte-piano',s:'d:fp',m:'Loud, then soft straight away',gl:'loud then immediately soft',say:'FOR-tay PYAH-noh',x:'Play the note loudly and drop to soft at once.'},
+  {g:'dyn',t:'rinforzando',s:'d:rfz',k:['rf','rfz','rinf'],m:'Reinforced: suddenly louder for a few notes',gl:'with sudden extra weight',say:'rin-fort-SAHN-doh'},
+  {g:'dyn',t:'crescendo',s:'v:cresc',k:['cresc','hairpin','cresc.'],m:'Gradually louder',gl:'louder',say:'kreh-SHEN-doh',x:'Written as cresc. or as an opening hairpin.'},
+  {g:'dyn',t:'diminuendo',s:'v:dim',k:['dim','decresc','decrescendo','dim.','decresc.'],m:'Gradually softer',gl:'softer',say:'dee-mee-noo-EN-doh',x:'Written as dim., decresc. (decrescendo, which means the same) or as a closing hairpin.'},
+  // Tempo, slow to fast. BPM ranges are rough guides: sources differ, and the music decides.
+  {g:'tempo',t:'Grave',m:'Very slow and solemn',gl:'very slowly and solemnly',bpm:[30,45],say:'GRAH-vay'},
+  {g:'tempo',t:'Largo',m:'Slow and broad',gl:'slowly and broadly',bpm:[40,60],say:'LAR-goh'},
+  {g:'tempo',t:'Lento',m:'Slow',gl:'slowly',bpm:[45,60],say:'LEN-toh'},
+  {g:'tempo',t:'Larghetto',m:'Fairly slow and broad',gl:'fairly slowly and broadly',bpm:[60,66],say:'lar-GET-toh',x:'A little faster than largo.'},
+  {g:'tempo',t:'Adagio',m:'Slow, at ease',gl:'slowly',bpm:[66,76],say:'ah-DAH-joh'},
+  {g:'tempo',t:'Andante',m:'At a walking pace',gl:'at a walking pace',bpm:[76,108],say:'an-DAN-tay'},
+  {g:'tempo',t:'Andantino',m:'A little faster than andante',gl:'a little faster than walking pace',bpm:[80,108],say:'an-dan-TEE-noh',x:'Older music sometimes uses it to mean a little slower than andante.'},
+  {g:'tempo',t:'Moderato',m:'At a moderate speed',gl:'at a moderate speed',bpm:[108,120],say:'mod-eh-RAH-toh'},
+  {g:'tempo',t:'Allegretto',m:'Fairly fast',gl:'fairly quickly',bpm:[112,120],say:'al-leh-GRET-toh',x:'Lighter and a little slower than allegro.'},
+  {g:'tempo',t:'Allegro',m:'Fast and lively',gl:'fast',bpm:[120,156],say:'al-LEG-roh'},
+  {g:'tempo',t:'Vivace',m:'Lively and fast',gl:'lively and fast',bpm:[156,176],say:'vee-VAH-chay'},
+  {g:'tempo',t:'Presto',m:'Very fast',gl:'very fast',bpm:[168,200],say:'PRESS-toh'},
+  {g:'tempo',t:'Prestissimo',m:'As fast as possible',gl:'as fast as possible',bpm:[200,240],say:'press-TEES-see-moh'},
+  // Tempo changes
+  {g:'chg',t:'accelerando',s:'i:accel.',k:['accel'],m:'Gradually faster',gl:'faster',say:'ak-chel-eh-RAN-doh'},
+  {g:'chg',t:'rallentando',s:'i:rall.',k:['rall'],m:'Gradually slower',gl:'slower',say:'ral-len-TAN-doh'},
+  {g:'chg',t:'ritardando',s:'i:rit.',k:['rit','ritard','ritard.'],m:'Gradually slower',gl:'slower',say:'ree-tar-DAN-doh',x:'Means the same as rallentando.'},
+  {g:'chg',t:'ritenuto',s:'i:riten.',k:['riten'],m:'Held back: slower straight away',gl:'held back',say:'ree-teh-NOO-toh',x:'Unlike rit., the slowing is immediate rather than gradual.'},
+  {g:'chg',t:'a tempo',m:'Back to the speed before',gl:'back to the previous speed',say:'ah TEM-poh',x:'Usually follows a rit., rall. or accel.'},
+  {g:'chg',t:'tempo primo',s:'w:Tempo I',k:['tempo i','tempo 1','tempo primo'],m:'Back to the speed at the start',gl:'back to the opening speed',say:'TEM-poh PREE-moh'},
+  {g:'chg',t:'rubato',k:['tempo rubato'],m:'Flexible speed for expression',gl:'with flexible timing',say:'roo-BAH-toh',x:'"Robbed time": push on and hold back within the phrase, keeping the overall pulse.'},
+  {g:'chg',t:'allargando',s:'i:allarg.',k:['allarg'],m:'Broadening: slower and usually louder',gl:'broadening',say:'al-lar-GAN-doh'},
+  {g:'chg',t:'stringendo',s:'i:string.',k:['string'],m:'Pressing on: getting faster',gl:'pressing forward',say:'strin-JEN-doh'},
+  {g:'chg',t:'più mosso',m:'More movement: faster',gl:'faster',say:'pyoo MOSS-oh'},
+  {g:'chg',t:'meno mosso',m:'Less movement: slower',gl:'slower',say:'MAY-noh MOSS-oh'},
+  {g:'chg',t:'l\u2019istesso tempo',k:["l'istesso tempo",'listesso tempo','istesso'],m:'The same speed',gl:'at the same speed',say:'lee-STESS-oh TEM-poh',x:'Keeps the beat the same speed when the time signature changes.'},
+  {g:'chg',t:'calando',m:'Getting softer and slower',gl:'softer and slower',say:'kah-LAN-doh'},
+  {g:'chg',t:'morendo',m:'Dying away',gl:'dying away',say:'moh-REN-doh'},
+  {g:'chg',t:'smorzando',s:'i:smorz.',k:['smorz'],m:'Dying away',gl:'dying away',say:'smort-SAN-doh'},
+  // Character and style
+  {g:'char',t:'cantabile',m:'In a singing style',gl:'in a singing style',say:'kan-TAH-bee-lay',x:'Smooth and connected, with the melody brought out.'},
+  {g:'char',t:'cantando',m:'Singing',gl:'singingly',say:'kan-TAN-doh'},
+  {g:'char',t:'dolce',m:'Sweetly',gl:'sweetly',say:'DOLL-chay',x:'Usually soft and gentle as well.'},
+  {g:'char',t:'espressivo',s:'i:espress.',k:['espress','espr'],m:'Expressively',gl:'expressively',say:'ess-press-EE-voh'},
+  {g:'char',t:'legato',m:'Smoothly, notes joined',gl:'smoothly',say:'leh-GAH-toh',x:'No gaps between the notes. A slur over the notes means the same.'},
+  {g:'char',t:'leggiero',k:['leggero'],m:'Lightly',gl:'lightly',say:'leh-JAIR-oh'},
+  {g:'char',t:'maestoso',m:'Majestically',gl:'majestically',say:'my-STOH-soh'},
+  {g:'char',t:'grazioso',m:'Gracefully',gl:'gracefully',say:'grats-YOH-soh'},
+  {g:'char',t:'animato',m:'Animated, lively',gl:'in a lively way',say:'ah-nee-MAH-toh'},
+  {g:'char',t:'agitato',m:'Agitated, restless',gl:'restlessly',say:'ah-jee-TAH-toh'},
+  {g:'char',t:'appassionato',m:'With passion',gl:'passionately',say:'ap-pass-yoh-NAH-toh'},
+  {g:'char',t:'brio',m:'Vigour, spirit',gl:'spirit',say:'BREE-oh',x:'Usually seen as con brio: with spirit.'},
+  {g:'char',t:'moto',m:'Movement',gl:'movement',say:'MOH-toh',x:'Usually seen as con moto: with movement, moving on.'},
+  {g:'char',t:'sostenuto',s:'i:sost.',k:['sost'],m:'Sustained',gl:'sustained',say:'soss-teh-NOO-toh',x:'Hold the notes their full length, often a little slower.'},
+  {g:'char',t:'tranquillo',m:'Calmly',gl:'calmly',say:'tran-KWEE-loh'},
+  {g:'char',t:'giocoso',m:'Playfully, merrily',gl:'playfully',say:'joh-KOH-soh'},
+  {g:'char',t:'scherzando',m:'Playfully, jokingly',gl:'jokingly',say:'skairt-SAN-doh'},
+  {g:'char',t:'pesante',m:'Heavily',gl:'heavily',say:'peh-SAN-tay'},
+  {g:'char',t:'sotto voce',m:'In an undertone, very quietly',gl:'very quietly',say:'SOT-toh VOH-chay'},
+  {g:'char',t:'marcato',s:'i:marc.',k:['marc'],m:'Marked: each note stressed',gl:'with each note stressed',say:'mar-KAH-toh'},
+  {g:'char',t:'semplice',m:'Simply',gl:'simply',say:'SEM-plee-chay'},
+  {g:'char',t:'misterioso',m:'Mysteriously',gl:'mysteriously',say:'mee-steh-ree-OH-soh'},
+  {g:'char',t:'lamentoso',m:'Sadly, mournfully',gl:'mournfully',say:'lah-men-TOH-soh'},
+  // Linking words: these join the others, as in poco a poco cresc. or allegro ma non troppo
+  {g:'link',t:'e',k:['ed'],m:'And (ed before a vowel)',gl:'and',say:'ay'},
+  {g:'link',t:'ma',m:'But',gl:'but',say:'mah'},
+  {g:'link',t:'con',m:'With',gl:'with',say:'kon',x:'As in con brio (with spirit) or con moto (with movement).'},
+  {g:'link',t:'senza',m:'Without',gl:'without',say:'SENT-sah',x:'As in senza Ped.: without the sustain pedal.'},
+  {g:'link',t:'molto',m:'Very, much',gl:'very',say:'MOLL-toh'},
+  {g:'link',t:'poco',m:'A little',gl:'a little',say:'POH-koh'},
+  {g:'link',t:'poco a poco',m:'Little by little',gl:'little by little',say:'POH-koh ah POH-koh'},
+  {g:'link',t:'più',k:['piu'],m:'More',gl:'more',say:'pyoo'},
+  {g:'link',t:'meno',m:'Less',gl:'less',say:'MAY-noh'},
+  {g:'link',t:'assai',m:'Very',gl:'very',say:'ass-EYE',x:'As in allegro assai: very fast.'},
+  {g:'link',t:'non troppo',m:'Not too much',gl:'not too much',say:'non TROP-poh',x:'As in allegro ma non troppo: fast, but not too fast.'},
+  {g:'link',t:'sempre',m:'Always, still',gl:'always',say:'SEM-pray'},
+  {g:'link',t:'subito',m:'Suddenly',gl:'suddenly',say:'SOO-bee-toh',x:'As in subito p: suddenly soft.'},
+  {g:'link',t:'quasi',m:'Almost, as if',gl:'almost',say:'KWAH-zee'},
+  {g:'link',t:'simile',s:'i:sim.',k:['sim'],m:'Carry on in the same way',gl:'in the same way',say:'SEE-mee-lay',x:'Keep using the same pedalling, articulation or pattern.'},
+  {g:'link',t:'alla',k:['al'],m:'In the style of, to the',gl:'in the style of',say:'AL-lah',x:'As in alla marcia (in the style of a march). See also al Fine and al Coda under Notation.'},
+  {g:'link',t:'ben',k:['bene'],m:'Well',gl:'well',say:'ben',x:'As in ben legato: very smoothly.'},
+  {g:'link',t:'mezzo',m:'Half, moderately',gl:'moderately',say:'MET-soh'},
+  // Articulation
+  {g:'art',t:'Staccato',s:'v:stacc',k:['stacc'],m:'Short and detached',gl:'short and detached',say:'stak-KAH-toh',x:'A dot above or below the note. Play it shorter than written.'},
+  {g:'art',t:'Staccatissimo',s:'v:wedge',m:'Very short and detached',gl:'very short',say:'stak-kah-TEES-see-moh',x:'A small wedge above or below the note.'},
+  {g:'art',t:'Tenuto',s:'v:ten',k:['ten'],m:'Held for its full length',gl:'held',say:'teh-NOO-toh',x:'A short line above or below the note. Hold it fully, often with slight weight.'},
+  {g:'art',t:'Accent',s:'v:accent',m:'Emphasise the note',gl:'accented',x:'Play the note louder than those around it.'},
+  {g:'art',t:'Strong accent',s:'v:marc',k:['marcato accent','housetop'],m:'A heavy, strong accent',x:'Stronger than an ordinary accent.'},
+  {g:'art',t:'Fermata',s:'v:fermata',k:['pause','pause mark','bird\u2019s eye'],m:'Pause: hold the note longer',say:'fair-MAH-tah',x:'How long is up to the player.'},
+  {g:'art',t:'Slur',s:'v:slur',m:'Play the notes smoothly (legato)',x:'A curved line over or under notes of different pitches.'},
+  {g:'art',t:'Tie',s:'v:tie',m:'Join two notes of the same pitch',x:'Play the first note and hold it for both lengths added together. Don\u2019t play the second.'},
+  {g:'art',t:'Mezzo-staccato',s:'v:portato',k:['portato'],m:'Slightly detached',say:'MET-so stak-KAH-toh',x:'Dots under a slur: between legato and staccato.'},
+  // Ornaments
+  {g:'orn',t:'Trill',s:'d:tr',k:['tr','trillo'],m:'Rapid alternation with the note above',x:'Often followed by a wavy line showing how long to keep it going.'},
+  {g:'orn',t:'Upper mordent',s:'v:mordent',k:['mordent'],m:'Note, note above, note: quickly',say:'MOR-dent'},
+  {g:'orn',t:'Lower mordent',s:'v:lmordent',m:'Note, note below, note: quickly',say:'MOR-dent'},
+  {g:'orn',t:'Turn',s:'v:turn',k:['gruppetto'],m:'Note above, the note, note below, the note',x:'Played on or after the note, depending on where the sign sits.'},
+  {g:'orn',t:'Acciaccatura',s:'v:accia',k:['crushed note','grace note'],m:'A crushed note, played as fast as possible',say:'atch-ack-ah-TOO-rah',x:'A small note with a slash through its stem, squeezed in just before the main note.'},
+  {g:'orn',t:'Appoggiatura',s:'v:appog',k:['leaning note','grace note'],m:'A leaning note that takes time from the main note',say:'ap-poj-ah-TOO-rah',x:'A small note without a slash. It usually takes half the length of the note it leans on.'},
+  {g:'orn',t:'Spread chord',s:'v:arp',k:['arpeggiando','rolled chord','arpeggiated chord'],m:'Roll the chord from the bottom up',x:'A wavy vertical line beside the chord.'},
+  {g:'orn',t:'Glissando',s:'i:gliss.',k:['gliss'],m:'Slide quickly between two notes',say:'gliss-AN-doh',x:'On the piano, slide a finger or nail across the keys.'},
+  // Pedal and hands
+  {g:'ped',t:'Sustain pedal',s:'d:Ped.',k:['ped','pedal','damper pedal'],m:'Press the right pedal',x:'The notes keep sounding after you lift your fingers.'},
+  {g:'ped',t:'Pedal release',s:'u:\u2731',k:['*','release'],m:'Lift the sustain pedal'},
+  {g:'ped',t:'Pedal line',s:'v:pedline',k:['pedal bracket'],m:'Pedal down for the length of the line',x:'Each notch in the line means lift and press again quickly.'},
+  {g:'ped',t:'una corda',s:'i:u.c.',k:['u.c.','uc','soft pedal'],m:'Press the left (soft) pedal',gl:'with the soft pedal',say:'OO-nah KOR-dah',x:'"One string": the soft pedal shifts the hammers so fewer strings are struck.'},
+  {g:'ped',t:'tre corde',s:'i:t.c.',k:['t.c.','tc','tutte le corde'],m:'Release the soft pedal',gl:'without the soft pedal',say:'tray KOR-day'},
+  {g:'ped',t:'mano destra',s:'w:m.d.',k:['m.d.','md','r.h.','rh','right hand','main droite','m.d'],m:'Right hand',say:'MAH-noh DESS-trah',x:'Also written r.h.'},
+  {g:'ped',t:'mano sinistra',s:'w:m.s.',k:['m.s.','ms','l.h.','lh','left hand','main gauche','m.g.'],m:'Left hand',say:'MAH-noh see-NEESS-trah',x:'Also written l.h.'},
+  {g:'ped',t:'Ottava',s:'d:8va',k:['8va','8ve','ottava alta','octave higher'],m:'Play an octave higher',say:'ot-TAH-vah',x:'For the notes under the dotted line.'},
+  {g:'ped',t:'Ottava bassa',s:'d:8vb',k:['8vb','8va bassa','octave lower'],m:'Play an octave lower',x:'For the notes over the dotted line.'},
+  {g:'ped',t:'Quindicesima',s:'d:15ma',k:['15ma','two octaves'],m:'Play two octaves higher',say:'kween-dee-CHAY-zee-mah'},
+  {g:'ped',t:'loco',m:'Back to the written pitch',gl:'at written pitch',say:'LOH-koh',x:'Cancels an 8va or 8vb.'},
+  {g:'ped',t:'Finger numbers',s:'w:1\u20135',k:['fingering','fingers'],m:'1 thumb, 2 index, 3 middle, 4 ring, 5 little finger',x:'The same numbers for both hands.'},
+  // Notation
+  {g:'not',t:'Sharp',s:'u:\u266F',m:'Raise the note by a semitone'},
+  {g:'not',t:'Flat',s:'u:\u266D',m:'Lower the note by a semitone'},
+  {g:'not',t:'Natural',s:'u:\u266E',m:'Cancel a sharp or flat'},
+  {g:'not',t:'Double sharp',s:'v:dsharp',m:'Raise the note by two semitones',x:'F double sharp sounds the same as G.'},
+  {g:'not',t:'Double flat',s:'u:\u266D\u266D',m:'Lower the note by two semitones',x:'B double flat sounds the same as A.'},
+  {g:'not',t:'Accidental',s:'u:\u266F\u266D\u266E',m:'A sharp, flat or natural added before a note',x:'It lasts until the end of the bar.'},
+  {g:'not',t:'Key signature',s:'u:\u266F\u266F',m:'The sharps or flats at the start of each line',x:'They apply to every note of that name for the whole piece, unless cancelled.'},
+  {g:'not',t:'Treble clef',s:'m:\uD834\uDD1E',k:['g clef'],m:'The upper stave, usually the right hand',x:'Its curl wraps round the line for the G above middle C.'},
+  {g:'not',t:'Bass clef',s:'m:\uD834\uDD22',k:['f clef'],m:'The lower stave, usually the left hand',x:'Its two dots sit either side of the line for the F below middle C.'},
+  {g:'not',t:'Time signature',s:'v:tsig',m:'How many beats are in a bar, and what kind',x:'Top number: beats in a bar. Bottom number: the beat\u2019s note value (4 = crotchet).'},
+  {g:'not',t:'Common time',s:'v:ctime',m:'4/4 time'},
+  {g:'not',t:'Cut time',s:'v:cuttime',k:['alla breve','cut common time'],m:'2/2 time: two minim beats in a bar',x:'Also called alla breve.'},
+  {g:'not',t:'Semibreve',s:'v:semibreve',k:['whole note'],m:'4 crotchet beats (US: whole note)'},
+  {g:'not',t:'Minim',s:'v:minim',k:['half note'],m:'2 crotchet beats (US: half note)'},
+  {g:'not',t:'Crotchet',s:'v:crotchet',k:['quarter note'],m:'1 beat in 4/4 (US: quarter note)'},
+  {g:'not',t:'Quaver',s:'v:quaver',k:['eighth note'],m:'Half a crotchet (US: eighth note)'},
+  {g:'not',t:'Semiquaver',s:'v:semiquaver',k:['sixteenth note'],m:'A quarter of a crotchet (US: sixteenth note)'},
+  {g:'not',t:'Dotted note',s:'v:dotted',k:['dot'],m:'Adds half its value again',x:'A dotted minim lasts 3 crotchet beats.'},
+  {g:'not',t:'Triplet',s:'v:triplet',m:'Three notes in the time of two'},
+  {g:'not',t:'Rest',s:'v:rest',k:['rests'],m:'A silence of a set length',x:'Each note value has a matching rest.'},
+  {g:'not',t:'Ledger lines',s:'v:ledger',m:'Short extra lines above or below the stave',x:'Middle C sits on one ledger line between the two staves.'},
+  {g:'not',t:'Bar line',s:'v:barline',k:['bar','measure'],m:'Divides the music into bars (US: measures)'},
+  {g:'not',t:'Double bar line',s:'v:dblbar',k:['final bar line'],m:'The end of a section, or with a thick line, the end of the piece'},
+  {g:'not',t:'Repeat signs',s:'v:repeat',k:['repeat'],m:'Play the music between the signs again',x:'With only an end sign, go back to the beginning.'},
+  {g:'not',t:'First and second time bars',s:'v:volta',k:['1st time','2nd time','volta','first time bar','second time bar','prima volta','seconda volta'],m:'Play the 1. bar first time, then skip to the 2. bar on the repeat'},
+  {g:'not',t:'Da capo',s:'w:D.C.',k:['d.c.','dc'],m:'Go back to the beginning',gl:'from the beginning',say:'dah KAH-poh'},
+  {g:'not',t:'Dal segno',s:'w:D.S.',k:['d.s.','ds'],m:'Go back to the sign',gl:'from the sign',say:'dahl SEN-yoh'},
+  {g:'not',t:'al Fine',k:['al fine'],m:'Then play to the word Fine',gl:'to the end',say:'ahl FEE-nay',x:'As in D.C. al Fine: from the beginning to Fine.'},
+  {g:'not',t:'Fine',m:'The end',gl:'the end',say:'FEE-nay'},
+  {g:'not',t:'al Coda',k:['al coda'],m:'Then play to the coda sign and jump to the coda',gl:'to the coda',say:'ahl KOH-dah'},
+  {g:'not',t:'Segno',s:'v:segno',k:['sign'],m:'The sign that D.S. sends you back to',say:'SEN-yoh'},
+  {g:'not',t:'Coda',s:'v:coda',m:'The ending section; also the sign that marks it',say:'KOH-dah'}
+];
+// Drawn symbols: 40×40, in the text colour.
+var GLOSS_SVG=(function(){
+  var S='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  var F='fill="currentColor"';
+  function nh(x,y,open){return '<ellipse cx="'+x+'" cy="'+y+'" rx="5" ry="3.6" transform="rotate(-20 '+x+' '+y+')" '+(open?'fill="none" stroke="currentColor" stroke-width="2"':F)+'/>';}
+  return {
+    cresc:'<path '+S+' d="M6 20 L34 12 M6 20 L34 28"/>',
+    dim:'<path '+S+' d="M6 12 L34 20 L6 28"/>',
+    stacc:nh(20,28)+'<circle cx="20" cy="15" r="2.6" '+F+'/>',
+    wedge:nh(20,30)+'<path d="M17 9 L23 9 L20 21 Z" '+F+'/>',
+    ten:nh(20,28)+'<path '+S+' d="M12 16 H28"/>',
+    accent:'<path '+S+' d="M10 13 L30 20 L10 27"/>',
+    marc:'<path '+S+' d="M12 28 L20 11 L28 28"/>',
+    fermata:'<path '+S+' d="M7 28 A13 13 0 0 1 33 28"/><circle cx="20" cy="25" r="2.6" '+F+'/>',
+    slur:'<path '+S+' d="M6 28 Q20 8 34 28"/>',
+    tie:nh(10,30)+nh(30,30)+'<path '+S+' d="M11 24 Q20 15 29 24"/>',
+    portato:'<path '+S+' d="M6 18 Q20 4 34 18"/><circle cx="12" cy="26" r="2.4" '+F+'/><circle cx="20" cy="26" r="2.4" '+F+'/><circle cx="28" cy="26" r="2.4" '+F+'/>',
+    mordent:'<path '+S+' d="M4 24 L10 15 L15 24 L21 15 L26 24 L32 15 L36 21"/>',
+    lmordent:'<path '+S+' d="M4 24 L10 15 L15 24 L21 15 L26 24 L32 15 L36 21 M18 9 V31"/>',
+    turn:'<path '+S+' d="M5 22 C5 13 13 12 17 18 L23 24 C27 30 35 28 35 19 M5 22 C5 26 10 27 12 25 M35 19 C35 15 30 14 28 16"/>',
+    accia:nh(16,30)+'<path '+S+' d="M21 29 V8 Q26 12 28 16 M13 24 L29 13"/>',
+    appog:nh(16,30)+'<path '+S+' d="M21 29 V8 Q26 12 28 16"/>',
+    arp:'<path '+S+' d="M20 4 q6 3 0 6 q-6 3 0 6 q6 3 0 6 q-6 3 0 6 q6 3 0 6"/>',
+    pedline:'<path '+S+' d="M5 12 V28 H18 L21 22 L24 28 H35 V12"/>',
+    dsharp:'<path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M12 12 L28 28 M28 12 L12 28"/>',
+    tsig:'<text x="20" y="18" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" '+F+'>4</text><text x="20" y="35" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" '+F+'>4</text>',
+    ctime:'<text x="20" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" '+F+'>C</text>',
+    cuttime:'<text x="20" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" '+F+'>C</text><path '+S+' d="M20 5 V35"/>',
+    semibreve:'<ellipse cx="20" cy="22" rx="7" ry="4.8" fill="none" stroke="currentColor" stroke-width="2.6"/>',
+    minim:nh(17,30,true)+'<path '+S+' d="M22 29 V6"/>',
+    crotchet:nh(17,30)+'<path '+S+' d="M22 29 V6"/>',
+    quaver:nh(15,30)+'<path '+S+' d="M20 29 V6 Q26 11 29 18"/>',
+    semiquaver:nh(15,30)+'<path '+S+' d="M20 29 V6 Q26 10 29 15 M20 13 Q26 17 29 23"/>',
+    dotted:nh(15,30,true)+'<path '+S+' d="M20 29 V6"/><circle cx="27" cy="30" r="2.4" '+F+'/>',
+    triplet:'<text x="20" y="10" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="11" '+F+'>3</text><path '+S+' d="M11 32 V15 H31 V32 M21 32 V15"/>'+nh(7,32)+nh(17,32)+nh(27,32),
+    rest:'<path '+S+' d="M6 16 H34"/><rect x="14" y="16" width="12" height="6" '+F+'/>',
+    ledger:'<path stroke="currentColor" stroke-width="1.4" d="M4 8 H36 M4 14 H36 M14 26 H26 M14 32 H26"/>'+nh(20,32),
+    barline:'<path stroke="currentColor" stroke-width="1.4" d="M4 8 H36 M4 14 H36 M4 20 H36 M4 26 H36 M4 32 H36"/><path stroke="currentColor" stroke-width="2.2" d="M20 8 V32"/>',
+    dblbar:'<path stroke="currentColor" stroke-width="1.4" d="M4 8 H30 M4 14 H30 M4 20 H30 M4 26 H30 M4 32 H30"/><path stroke="currentColor" stroke-width="2" d="M24 8 V32"/><rect x="29" y="8" width="5" height="24" '+F+'/>',
+    repeat:'<rect x="7" y="8" width="5" height="24" '+F+'/><path stroke="currentColor" stroke-width="2" d="M16 8 V32"/><circle cx="23" cy="16" r="2.4" '+F+'/><circle cx="23" cy="24" r="2.4" '+F+'/>',
+    volta:'<path '+S+' d="M5 32 V8 H35"/><text x="10" y="22" font-family="Georgia,serif" font-weight="700" font-size="12" '+F+'>1.</text>',
+    segno:'<path '+S+' d="M27 12 C27 7 14 6 14 13 C14 20 27 19 27 27 C27 34 13 33 13 28 M10 33 L30 7"/><circle cx="12" cy="21" r="2.2" '+F+'/><circle cx="28" cy="19" r="2.2" '+F+'/>',
+    coda:'<circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path stroke="currentColor" stroke-width="2.2" d="M20 4 V36 M4 20 H36"/>'
+  };
+})();
+// Can this phone's fonts draw a music-font glyph (e.g. the treble clef)? If not, those symbols are left out.
+var _glossMusOk=null;
+function glossMusOk(){
+  if(_glossMusOk!==null)return _glossMusOk;
+  try{
+    var c=document.createElement('canvas').getContext('2d');
+    c.font='32px serif';
+    var a=c.measureText('\uD834\uDD1E').width,b=c.measureText('\uD834\uDD22').width,z=c.measureText('\uDB80\uDC00').width;
+    _glossMusOk=a>4&&(a!==z||b!==z)&&Math.abs(a-b)>0.01;
+  }catch(e){_glossMusOk=false;}
+  return _glossMusOk;
+}
+// Build the symbol for an entry (or a group tile). size = font size in px; returns null when there is nothing to show.
+function glossSym(spec,size){
+  if(!spec)return null;
+  var kind=spec.charAt(0),v=spec.slice(2);
+  var base={color:'var(--active-color)',lineHeight:'1',whiteSpace:'nowrap'};
+  if(kind==='v'){
+    var px=Math.round(size*1.5);
+    var w=el('span',{style:Object.assign({display:'inline-flex',width:px+'px',height:px+'px'},base)});
+    w.innerHTML='<svg viewBox="0 0 40 40" width="'+px+'" height="'+px+'" aria-hidden="true">'+(GLOSS_SVG[v]||'')+'</svg>';
+    return w;
+  }
+  if(kind==='m'){
+    if(!glossMusOk())return null;
+    return el('span',{style:Object.assign({fontFamily:"'Noto Music','Noto Sans Symbols 2','Segoe UI Symbol',serif",fontSize:Math.round(size*1.5)+'px'},base)},v);
+  }
+  var st={fontSize:size+'px'};
+  if(kind==='d'){st.fontFamily="'Noto Serif',Georgia,'Times New Roman',serif";st.fontStyle='italic';st.fontWeight='700';}
+  else if(kind==='u'){st.fontFamily="'Noto Serif',Georgia,serif";st.fontSize=Math.round(size*1.15)+'px';}
+  else if(kind==='i'){st.fontFamily=JF;st.fontStyle='italic';st.fontWeight='600';st.fontSize=Math.round(size*0.72)+'px';}
+  else {st.fontFamily=JF;st.fontWeight='600';st.fontSize=Math.round(size*0.66)+'px';}
+  return el('span',{style:Object.assign(st,base)},v);
+}
+// Search keys: lower case, no accents, no full stops, curly apostrophes straightened.
+function glossNorm(s){
+  s=String(s||'').toLowerCase().replace(/[\u2019\u2018]/g,"'");
+  if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return s.replace(/\./g,' ').replace(/[,;:!?()]/g,' ').replace(/\s+/g,' ').trim();
+}
+var GLOSS_KEYS=null; // normalised key → [entries]
+function glossKeys(){
+  if(GLOSS_KEYS)return GLOSS_KEYS;
+  GLOSS_KEYS={};
+  GLOSS.forEach(function(e){
+    var ks=[e.t].concat(e.k||[]);
+    if(e.s&&'dwi'.indexOf(e.s.charAt(0))>=0)ks.push(e.s.slice(2));
+    ks.forEach(function(k){var n=glossNorm(k);if(!n)return;(GLOSS_KEYS[n]=GLOSS_KEYS[n]||[]);if(GLOSS_KEYS[n].indexOf(e)<0)GLOSS_KEYS[n].push(e);});
+  });
+  return GLOSS_KEYS;
+}
+// Read a whole marking word by word, longest match first ("poco a poco cresc." → poco a poco + crescendo).
+// Returns {parts:[{word,entry|null}], all:true when every word was found}.
+function glossDecode(q){
+  var keys=glossKeys(),w=glossNorm(q).split(' ').filter(Boolean),parts=[],i=0,all=true;
+  while(i<w.length){
+    var hit=null,len=0;
+    for(var n=Math.min(4,w.length-i);n>=1;n--){
+      var k=w.slice(i,i+n).join(' ');
+      if(keys[k]){hit=keys[k][0];len=n;break;}
+    }
+    if(hit){parts.push({word:w.slice(i,i+len).join(' '),entry:hit});i+=len;}
+    else{parts.push({word:w[i],entry:null});all=false;i++;}
+  }
+  return {parts:parts,all:all};
+}
+// Ordinary search: term or other names starting with the text first, then containing it, then the meaning.
+function glossSearch(q){
+  var n=glossNorm(q);if(!n)return[];
+  var a=[],b=[],c=[];
+  GLOSS.forEach(function(e){
+    var names=[e.t].concat(e.k||[]);if(e.s&&'dwi'.indexOf(e.s.charAt(0))>=0)names.push(e.s.slice(2));
+    names=names.map(glossNorm);
+    if(names.some(function(x){return x===n||x.indexOf(n)===0;}))a.push(e);
+    else if(names.some(function(x){return x.indexOf(n)>=0;}))b.push(e);
+    else if(n.length>=3&&(' '+glossNorm(e.m+' '+(e.x||''))).indexOf(' '+n)>=0)c.push(e);
+  });
+  return a.concat(b,c);
+}
+function glossRecentGet(){try{var r=JSON.parse(localStorage.getItem('psl_gloss_recent')||'[]');return Array.isArray(r)?r:[];}catch(e){return[];}}
+function glossRecentAdd(t){
+  try{var r=glossRecentGet().filter(function(x){return x!==t;});r.unshift(t);localStorage.setItem('psl_gloss_recent',JSON.stringify(r.slice(0,6)));}catch(e){}
+}
+// Close several of this page's history steps at once (the ✕ button): one history jump, so popstate fires once.
+function popModalHistoryMany(fns){
+  var n=0;
+  fns.forEach(function(fn){var i=_modalCloseStack.lastIndexOf(fn);if(i!==-1){_modalCloseStack.splice(i,1);n++;}});
+  if(n>0){_programmaticModalPop=true;history.go(-n);}
+}
+// Run cb once any history jump this page started has landed, so a new step is never pushed before it.
+function glossAfterPop(cb){
+  if(!_programmaticModalPop){cb();return;}
+  var done=false;
+  var h=function(){if(done)return;done=true;window.removeEventListener('popstate',h2);setTimeout(cb,0);};
+  var h2=function(){h();};
+  window.addEventListener('popstate',h2);
+  setTimeout(h,400);
+}
+function showGlossary(){
+  if(UI.glossOpen)return;
+  UI.glossOpen=true;
+  var overlay=el('div',{style:{position:'fixed',inset:'0',zIndex:'9999',background:'var(--main-bg)',display:'flex',flexDirection:'column',
+    transform:'translateX(100%)',transition:'transform .28s cubic-bezier(.2,.8,.2,1)',willChange:'transform',fontFamily:JF,color:'var(--text)'}});
+  overlay.className='gloss-overlay';
+  var hdr=el('div',{style:{flexShrink:'0',display:'flex',alignItems:'center',gap:'10px',
+    padding:'calc(10px + env(safe-area-inset-top)) 14px 8px',borderBottom:'1px solid var(--border)'}});
+  var hbtn={background:'transparent',border:'1px solid var(--border)',color:'var(--sub)',borderRadius:'8px',width:'32px',height:'32px',
+    fontSize:'1rem',cursor:'pointer',lineHeight:'1',flexShrink:'0',fontFamily:JF};
+  var backBtn=el('button',{'aria-label':'Back to groups',style:Object.assign({},hbtn,{display:'none',color:'var(--text)',fontSize:'1.2rem'})},'‹');
+  var title=el('div',{style:{fontFamily:JF,fontSize:'0.85rem',fontWeight:'700',color:'var(--text)',letterSpacing:'0.04em',flex:'1',minWidth:'0'}},'Glossary');
+  var hint=el('div',{style:{fontFamily:JF,fontSize:'0.62rem',color:'var(--sub)',whiteSpace:'nowrap'}},'');
+  var xBtn=el('button',{'aria-label':'Close glossary',style:hbtn},'✕');
+  hdr.appendChild(backBtn);hdr.appendChild(title);hdr.appendChild(hint);hdr.appendChild(xBtn);overlay.appendChild(hdr);
+  var body=el('div',{style:{flex:'1',overflowY:'auto',padding:'14px 14px calc(24px + env(safe-area-inset-bottom))'}});
+  var inner=el('div',{style:{maxWidth:'560px',margin:'0 auto',display:'flex',flexDirection:'column',gap:'10px'}});
+  body.appendChild(inner);overlay.appendChild(body);
+
+  var sWrap=el('label',{style:{display:'flex',alignItems:'center',gap:'8px',background:'var(--faint)',border:'1px solid var(--border)',
+    borderRadius:'12px',padding:'0 6px 0 12px',height:'44px',flexShrink:'0'}});
+  var sIcon=el('span',{style:{display:'inline-flex',color:'var(--sub)'}});
+  sIcon.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+  var sInp=el('input',{type:'text',placeholder:'Search a term or a whole marking','aria-label':'Search the glossary',autocomplete:'off',autocapitalize:'off',spellcheck:'false',
+    style:{flex:'1',minWidth:'0',background:'transparent',border:'none',outline:'none',color:'var(--text)',fontFamily:JF,fontSize:'0.85rem',height:'100%'}});
+  var sClr=el('button',{'aria-label':'Clear search',style:{display:'none',background:'transparent',border:'none',color:'var(--sub)',fontSize:'0.9rem',cursor:'pointer',padding:'8px'}},'✕');
+  sWrap.appendChild(sIcon);sWrap.appendChild(sInp);sWrap.appendChild(sClr);
+  var sTip=el('div',{style:{fontSize:'0.62rem',color:'var(--sub)',padding:'0 4px',marginTop:'-4px'}},'Try “moderato e cantabile” or “poco rit.”');
+  var content=el('div',{style:{display:'flex',flexDirection:'column',gap:'8px'}});
+
+  // State. Each level is one back-button step: group, search, open card.
+  var view={group:null,q:''};
+  var open=null;     // the open card: {c, det}
+  var closing=false;
+  function stepOn(fn){return _modalCloseStack.lastIndexOf(fn)!==-1;}
+  var cardStep=function(){shutCard();popModalHistory(cardStep);};
+  var groupStep=function(){view.group=null;popModalHistory(groupStep);render();body.scrollTop=0;};
+  var searchStep=function(){view.q='';sInp.value='';popModalHistory(searchStep);render();};
+
+  function lbl(t){return el('div',{style:{fontSize:'0.58rem',letterSpacing:'0.12em',color:'var(--sub)',padding:'6px 2px 0'}},t);}
+  function pill(t,on,dyn){
+    var p=el('button',{style:{background:'transparent',border:'1px solid var(--border)',color:'var(--text)',borderRadius:'16px',padding:'7px 12px',
+      fontFamily:dyn?"'Noto Serif',Georgia,serif":JF,fontStyle:dyn?'italic':'normal',fontWeight:dyn?'700':'400',fontSize:'0.72rem',cursor:'pointer'}},t);
+    p.addEventListener('click',on);return p;
+  }
+  function groupOf(id){for(var i=0;i<GLOSS_GROUPS.length;i++)if(GLOSS_GROUPS[i].id===id)return GLOSS_GROUPS[i];return null;}
+  function inGroup(id){return GLOSS.filter(function(e){return e.g===id;});}
+  function shutCard(){
+    if(!open)return;
+    if(open.det.parentNode)open.det.remove();
+    open.c.style.borderColor='var(--border)';open.c.style.background='var(--faint)';
+    open=null;
+  }
+
+  function card(e,showGroup){
+    var c=el('div',{cls:'gloss-card',style:{background:'var(--faint)',border:'1px solid var(--border)',borderRadius:'12px',overflow:'hidden',flexShrink:'0'}});
+    var row=el('button',{style:{width:'100%',display:'flex',alignItems:'center',gap:'12px',background:'transparent',border:'none',
+      padding:'10px 12px',minHeight:'54px',cursor:'pointer',textAlign:'left',color:'var(--text)',fontFamily:JF}});
+    var symBox=el('span',{style:{width:'54px',flexShrink:'0',display:'flex',justifyContent:'center',alignItems:'center'}});
+    var sym=glossSym(e.s,22);if(sym)symBox.appendChild(sym);
+    var txt=el('span',{style:{display:'flex',flexDirection:'column',gap:'3px',minWidth:'0',flex:'1'}});
+    txt.appendChild(el('span',{style:{fontSize:'0.85rem',fontWeight:'700'}},e.t));
+    txt.appendChild(el('span',{style:{fontSize:'0.74rem',color:'var(--sub)',lineHeight:'1.35'}},e.m));
+    if(sym)row.appendChild(symBox);else row.style.paddingLeft='16px';row.appendChild(txt);
+    if(showGroup){var g=groupOf(e.g);row.appendChild(el('span',{style:{fontSize:'0.52rem',letterSpacing:'0.08em',color:'var(--sub)',flexShrink:'0',alignSelf:'flex-start',paddingTop:'3px'}},g?g.name.toUpperCase():''));}
+    c.appendChild(row);
+    function expand(){
+      var had=!!open;
+      shutCard();
+      c.style.borderColor='var(--active-color)';c.style.background='var(--active-bg)';
+      var det=el('div',{style:{padding:'0 14px 14px',display:'flex',flexDirection:'column',gap:'10px',fontSize:'0.76rem',lineHeight:'1.5'}});
+      if(e.say)det.appendChild(el('div',{style:{color:'var(--sub)'}},['Say it: ',el('span',{style:{color:'var(--text)'}},e.say)]));
+      if(e.x)det.appendChild(el('div',{},e.x));
+      if(e.bpm){
+        det.appendChild(el('div',{style:{color:'var(--sub)'}},'Roughly '+e.bpm[0]+'–'+e.bpm[1]+' BPM. A guide only: sources differ, and the music decides.'));
+        var mid=Math.round((e.bpm[0]+e.bpm[1])/2);
+        var mb=el('button',{cls:'gloss-metro',style:{alignSelf:'flex-start',background:'var(--active-color)',color:'var(--main-bg)',border:'none',borderRadius:'10px',
+          padding:'10px 14px',fontFamily:JF,fontSize:'0.74rem',fontWeight:'700',cursor:'pointer'}},'Set Metro to '+mid+' BPM');
+        mb.addEventListener('click',function(ev){ev.stopPropagation();goMetro(mid);});
+        det.appendChild(mb);
+      }
+      var rel;
+      if(e.g==='dyn'&&GLOSS.indexOf(e)<GLOSS.indexOf(GLOSS.filter(function(o){return o.g==='dyn';})[8])){
+        var order=GLOSS.filter(function(o){return o.g==='dyn';}).slice(0,8),j=order.indexOf(e);
+        rel=[];if(j>0)rel.push(order[j-1]);if(j<7)rel.push(order[j+1]);
+      }else rel=GLOSS.filter(function(o){return o!==e&&o.g===e.g&&o.m===e.m;});
+      if(rel.length){
+        var rr=el('div',{style:{display:'flex',flexWrap:'wrap',gap:'6px',alignItems:'center'}});
+        rr.appendChild(el('span',{style:{fontSize:'0.62rem',color:'var(--sub)'}},'Related'));
+        rel.forEach(function(o){
+          var dyn=o.s&&o.s.charAt(0)==='d';
+          rr.appendChild(pill(dyn?o.s.slice(2):o.t,function(ev){ev.stopPropagation();jumpTo(o);},dyn));
+        });
+        det.appendChild(rr);
+      }
+      c.appendChild(det);
+      open={c:c,det:det};
+      if(!had||!stepOn(cardStep))pushModalHistory(cardStep);
+      glossRecentAdd(e.t);
+    }
+    row.addEventListener('click',function(){
+      if(open&&open.c===c){shutCard();popModalHistory(cardStep);}
+      else expand();
+    });
+    c._expand=expand;c._entry=e;
+    return c;
+  }
+  // A related term: open it in place if it's on this screen, otherwise search for it.
+  function jumpTo(o){
+    var cs=content.querySelectorAll('.gloss-card');
+    for(var i=0;i<cs.length;i++){if(cs[i]._entry===o){cs[i]._expand();cs[i].scrollIntoView({block:'nearest',behavior:'smooth'});return;}}
+    // Not here: leave the group (if any) and the open card in one history jump, then search.
+    var mine=[];if(stepOn(cardStep))mine.push(cardStep);if(view.group&&stepOn(groupStep))mine.push(groupStep);
+    shutCard();view.group=null;
+    popModalHistoryMany(mine);
+    glossAfterPop(function(){sInp.value=o.t;setQuery(o.t);body.scrollTop=0;});
+  }
+
+  function renderHome(){
+    content.innerHTML='';
+    content.appendChild(lbl('BROWSE BY GROUP'));
+    var grid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:'8px'}});
+    GLOSS_GROUPS.forEach(function(g){
+      var n=inGroup(g.id).length;
+      var t=el('button',{cls:'gloss-tile',style:{background:'var(--faint)',border:'1px solid var(--border)',borderRadius:'12px',padding:'12px 4px',minHeight:'96px',
+        display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'6px',cursor:'pointer',color:'var(--text)',fontFamily:JF}});
+      var symH=el('span',{style:{height:'30px',display:'flex',alignItems:'center'}});var sy=glossSym(g.s,24);if(sy)symH.appendChild(sy);
+      t.appendChild(symH);
+      t.appendChild(el('span',{style:{fontSize:'0.68rem',fontWeight:'700',textAlign:'center',lineHeight:'1.2'}},g.name));
+      t.appendChild(el('span',{style:{fontSize:'0.58rem',color:'var(--sub)'}},n+' terms'));
+      t.addEventListener('click',function(){openGroup(g.id);});
+      grid.appendChild(t);
+    });
+    content.appendChild(grid);
+    var rec=glossRecentGet().filter(function(t){return GLOSS.some(function(e){return e.t===t;});});
+    if(rec.length){
+      var rb=el('div',{style:{background:'var(--faint)',border:'1px solid var(--border)',borderRadius:'12px',padding:'12px',display:'flex',flexDirection:'column',gap:'8px',marginTop:'4px'}});
+      rb.appendChild(el('div',{style:{fontSize:'0.58rem',letterSpacing:'0.12em',color:'var(--sub)'}},'RECENTLY LOOKED UP'));
+      var rw=el('div',{style:{display:'flex',flexWrap:'wrap',gap:'6px'}});
+      rec.forEach(function(t){rw.appendChild(pill(t,function(){sInp.value=t;setQuery(t);body.scrollTop=0;}));});
+      rb.appendChild(rw);content.appendChild(rb);
+    }
+  }
+  function renderGroup(id){
+    content.innerHTML='';
+    var list=inGroup(id),cards;
+    if(id==='dyn'){ // soft-to-loud ladder: tap a step to open it
+      var lad=el('div',{style:{display:'flex',alignItems:'flex-end',gap:'5px',padding:'4px 2px 6px'}});
+      list.slice(0,8).forEach(function(e,i){
+        var b=el('button',{'aria-label':e.t,style:{flex:'1',display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',background:'transparent',border:'none',cursor:'pointer',padding:'0'}});
+        b.appendChild(el('span',{style:{width:'100%',height:(6+i*5)+'px',borderRadius:'3px',background:'var(--active-color)',opacity:String(0.25+i*0.1)}}));
+        var s=glossSym(e.s,13);s.style.color='var(--text)';b.appendChild(s);
+        b.addEventListener('click',function(){var c=cards[i];if(c&&!(open&&open.c===c)){c._expand();c.scrollIntoView({block:'nearest',behavior:'smooth'});}});
+        lad.appendChild(b);
+      });
+      content.appendChild(lad);
+    }
+    cards=list.map(function(e){var c=card(e,false);content.appendChild(c);return c;});
+  }
+  function renderSearch(q){
+    content.innerHTML='';
+    var d=glossDecode(q),found=d.parts.filter(function(p){return p.entry;});
+    if(d.parts.length>1&&found.length>=2){
+      var gl=d.parts.map(function(p){return p.entry?(p.entry.gl||p.entry.m.toLowerCase()):'…';}).join(' ');
+      gl=gl.charAt(0).toUpperCase()+gl.slice(1);
+      var box=el('div',{cls:'gloss-reads',style:{background:'var(--active-bg)',border:'1px solid var(--active-color)',borderRadius:'12px',padding:'14px',display:'flex',flexDirection:'column',gap:'6px',flexShrink:'0'}});
+      box.appendChild(el('div',{style:{fontSize:'0.58rem',letterSpacing:'0.12em',color:'var(--sub)'}},'READS ROUGHLY AS'));
+      box.appendChild(el('div',{style:{fontSize:'0.95rem',fontWeight:'700',lineHeight:'1.4'}},gl));
+      if(!d.all)box.appendChild(el('div',{style:{fontSize:'0.66rem',color:'var(--sub)'}},'… marks a word that isn’t in the glossary.'));
+      content.appendChild(box);
+      content.appendChild(lbl('WORD BY WORD'));
+      d.parts.forEach(function(p){
+        if(p.entry)content.appendChild(card(p.entry,true));
+        else content.appendChild(el('div',{style:{fontSize:'0.74rem',color:'var(--sub)',padding:'10px 12px',border:'1px dashed var(--border)',borderRadius:'12px'}},'“'+p.word+'” isn’t in the glossary'));
+      });
+      return;
+    }
+    var res=glossSearch(q);
+    if(!res.length){content.appendChild(el('div',{style:{fontSize:'0.78rem',color:'var(--sub)',padding:'20px 4px',textAlign:'center'}},'Nothing found for “'+q.trim()+'”'));return;}
+    content.appendChild(lbl(res.length+(res.length===1?' RESULT':' RESULTS')));
+    res.forEach(function(e){content.appendChild(card(e,true));});
+  }
+
+  function render(){
+    open=null; // cards are rebuilt; any card step is dealt with by the caller
+    var inSearch=!!view.q.trim();
+    var g=view.group?groupOf(view.group):null;
+    backBtn.style.display=g?'':'none';
+    title.textContent=g?g.name:'Glossary';
+    hint.textContent=g&&g.hint?g.hint:'';
+    while(inner.firstChild)inner.removeChild(inner.firstChild);
+    if(!g){inner.appendChild(sWrap);if(!inSearch)inner.appendChild(sTip);}
+    inner.appendChild(content);
+    if(g)renderGroup(g.id);else if(inSearch)renderSearch(view.q);else renderHome();
+    sClr.style.display=view.q?'':'none';
+  }
+  function openGroup(id){
+    view.group=id;pushModalHistory(groupStep);
+    render();body.scrollTop=0;
+  }
+  backBtn.addEventListener('click',function(){
+    var mine=[];if(stepOn(cardStep))mine.push(cardStep);if(stepOn(groupStep))mine.push(groupStep);
+    shutCard();view.group=null;popModalHistoryMany(mine);render();body.scrollTop=0;
+  });
+  function setQuery(q){
+    var had=stepOn(searchStep),has=!!q.trim();
+    if(stepOn(cardStep)){shutCard();popModalHistory(cardStep);} // typing closes the open card
+    view.q=q;
+    if(has&&!had){glossAfterPop(function(){if(view.q.trim()&&!stepOn(searchStep))pushModalHistory(searchStep);});}
+    else if(!has&&had)glossAfterPop(function(){popModalHistory(searchStep);});
+    render();
+  }
+  sInp.addEventListener('input',function(){setQuery(sInp.value);});
+  sInp.addEventListener('keydown',function(e){if(e.key==='Enter')sInp.blur();});
+  sClr.addEventListener('click',function(e){e.preventDefault();sInp.value='';setQuery('');});
+
+  var closeFn=function(){
+    if(closing)return;closing=true;UI.glossOpen=false;
+    var mine=[cardStep,searchStep,groupStep,closeFn].filter(stepOn);
+    popModalHistoryMany(mine);
+    if(document.activeElement===sInp)sInp.blur();
+    overlay.style.transform='translateX(100%)';setTimeout(function(){overlay.remove();},290);
+  };
+  function goMetro(bpm){
+    closeFn();
+    var b=UI.tabBtns&&UI.tabBtns.metro&&UI.tabBtns.metro[0];
+    if(b&&S.tab!=='metro')b.click();
+    if(UI.setMetroBpm)UI.setMetroBpm(bpm);
+  }
+  xBtn.addEventListener('click',closeFn);
+  render();
+  document.body.appendChild(overlay);pushModalHistory(closeFn);
+  overlay.getBoundingClientRect();
+  overlay.style.transform='translateX(0)';
 }
 function showCircleOverlay(){
   if(UI.cofOverlayRefresh)return; // already open (e.g. double tap)
@@ -8270,6 +8815,18 @@ function buildUI(){
   };
   UI.cofRefresh();
   ibox.appendChild(cofBox);
+  // Glossary of terms and symbols: opens full screen
+  var glossCard=el('button',{cls:'gloss-entry',style:{display:'flex',alignItems:'center',gap:'12px',width:'100%',textAlign:'left',cursor:'pointer',
+    background:'var(--active-bg)',border:'1px solid var(--active-border)',borderRadius:'12px',padding:'14px',color:'var(--text)',fontFamily:JF}});
+  var gcSym=el('span',{style:{width:'44px',height:'44px',flexShrink:'0',borderRadius:'10px',background:'var(--main-bg)',display:'flex',alignItems:'center',justifyContent:'center'}});
+  gcSym.appendChild(glossSym('d:mf',20));
+  var gcTxt=el('span',{style:{display:'flex',flexDirection:'column',gap:'4px',flex:'1',minWidth:'0'}});
+  gcTxt.appendChild(el('span',{style:{fontSize:'0.85rem',fontWeight:'700'}},'Glossary of terms & symbols'));
+  gcTxt.appendChild(el('span',{style:{fontSize:'0.72rem',color:'var(--sub)',lineHeight:'1.4'}},'What does pp, rit. or cantabile mean? Look up any marking.'));
+  glossCard.appendChild(gcSym);glossCard.appendChild(gcTxt);
+  glossCard.appendChild(el('span',{style:{color:'var(--active-color)',fontSize:'1.2rem',flexShrink:'0'}},'\u203A'));
+  glossCard.addEventListener('click',showGlossary);
+  ibox.appendChild(glossCard);
   ibox.appendChild(abt);
   ibox.appendChild(fbox);
   UI.iP.appendChild(ibox);

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossary of Music Terms &amp; Symbols – Piano Scales Lab</title>
+  <meta name="description" content="What do p, mf, rit., cantabile and other piano markings mean? A plain-English glossary of dynamics, tempo terms, articulation, ornaments, pedal marks and notation.">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:#000;color:#e8e8e8;min-height:100vh;line-height:1.6;}
+nav{background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,0.06);
+  padding:13px 24px;display:flex;justify-content:space-between;align-items:center;}
+nav .logo{font-size:0.88rem;font-weight:700;color:rgba(232,232,232,0.65);
+  letter-spacing:0.06em;text-decoration:none;}
+nav a.back{font-size:0.8rem;color:#a78bfa;text-decoration:none;}
+nav a.back:hover{color:#c4b5fd;}
+.page-header{max-width:720px;margin:0 auto;padding:48px 24px 36px;}
+.page-header .eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:0.16em;
+  text-transform:uppercase;color:#a78bfa;margin-bottom:14px;}
+.page-header h1{font-size:1.9rem;font-weight:800;line-height:1.15;
+  background:linear-gradient(135deg,#a78bfa,#60a5fa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:10px;}
+.page-header p{font-size:0.9rem;color:#555;line-height:1.65;}
+.divider{border:none;border-top:1px solid rgba(255,255,255,0.06);}
+main{max-width:720px;margin:0 auto;padding:40px 24px 80px;}
+h2{font-size:1rem;font-weight:700;color:#e8e8e8;margin:32px 0 10px;
+  padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06);}
+h3{font-size:0.92rem;font-weight:600;color:#e8e8e8;margin:22px 0 8px;}
+h4{font-size:0.85rem;font-weight:600;color:#555;margin:16px 0 6px;letter-spacing:0.02em;}
+p{font-size:0.88rem;color:rgba(232,232,232,0.5);line-height:1.75;margin-bottom:14px;}
+ul.guide{list-style:none;margin-bottom:18px;}
+ul.guide li{font-size:0.86rem;color:rgba(232,232,232,0.45);
+  padding:7px 0 7px 18px;border-bottom:1px solid rgba(255,255,255,0.04);
+  position:relative;line-height:1.6;}
+ul.guide li:before{content:'→';position:absolute;left:0;color:#a78bfa;}
+ul.guide li strong{color:rgba(232,232,232,0.75);font-weight:600;}
+.tip{background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.18);
+  border-radius:10px;padding:14px 16px;margin:18px 0;}
+.tip p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
+.tip p::before{content:'💡  ';}
+.highlight{background:rgba(90,170,130,0.06);border:1px solid rgba(90,170,130,0.18);
+  border-radius:10px;padding:14px 16px;margin:18px 0;}
+.highlight p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
+.highlight p::before{content:'⚡  ';}
+.toc{background:#0a0a0a;border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px;padding:22px;margin-bottom:44px;}
+.toc .toc-label{font-size:0.66rem;font-weight:700;letter-spacing:0.14em;
+  text-transform:uppercase;color:#333;margin-bottom:14px;}
+.toc a{display:block;color:rgba(167,139,250,0.8);text-decoration:none;
+  font-size:0.87rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.toc a:last-child{border-bottom:none;}
+.toc a:hover{color:#a78bfa;}
+.section{margin-bottom:56px;}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.section-head .icon{font-size:1.5rem;}
+.section-head h2{font-size:1.25rem;font-weight:700;border:none;
+  margin:0;padding:0;color:#e8e8e8;}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:0.84rem;}
+th{text-align:left;color:#333;font-weight:600;font-size:0.7rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:7px 12px;border-bottom:1px solid rgba(255,255,255,0.06);}
+td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);
+  color:rgba(232,232,232,0.45);}
+td:first-child{color:rgba(232,232,232,0.7);font-weight:500;}
+.nav-links{display:flex;justify-content:space-between;margin-top:56px;
+  padding-top:22px;border-top:1px solid rgba(255,255,255,0.06);}
+.nav-links a{color:#a78bfa;text-decoration:none;font-size:0.84rem;}
+.nav-links a:hover{color:#c4b5fd;}
+footer{text-align:center;padding:28px 24px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  color:#333;font-size:0.78rem;}
+footer a{color:#444;text-decoration:none;}
+footer a:hover{color:#666;}
+
+
+  
+.key-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
+.key-pill{background:#0a0a0a;border:1px solid rgba(255,255,255,0.07);border-radius:8px;
+  padding:10px 6px;text-align:center;font-size:0.82rem;color:#e8e8e8;font-weight:500;}
+.key-pill span{display:block;font-size:0.6rem;color:#444;margin-top:2px;}
+.interval-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.interval{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);
+  border-radius:6px;padding:4px 10px;font-size:0.75rem;color:#a78bfa;}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.legend-item{font-size:0.78rem;color:rgba(232,232,232,0.45);display:flex;align-items:center;gap:6px;}
+.legend-key{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);
+  border-radius:4px;padding:2px 8px;font-size:0.72rem;color:#a78bfa;font-weight:700;}
+  
+td.sym{width:64px;text-align:center;color:#5aaa82;vertical-align:middle;}
+td{vertical-align:top;}
+.dyn{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:1.15rem;}
+.itw{font-style:italic;font-weight:600;}
+.wd{font-weight:600;}
+.gly{font-family:Georgia,serif;font-size:1.2rem;}
+.mus{font-family:'Noto Music','Segoe UI Symbol','Apple Symbols',serif;font-size:1.6rem;}
+.gs{color:#5aaa82;display:inline-block;vertical-align:middle;}
+.say{font-size:0.74rem;color:rgba(232,232,232,0.35);font-weight:400;}
+.ex{font-size:0.78rem;color:rgba(232,232,232,0.35);}
+.bpm{font-size:0.74rem;color:#5aaa82;white-space:nowrap;}
+.soon{background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.3);border-radius:10px;padding:14px 16px;margin:0 0 28px;}
+.soon p{margin:0;color:rgba(232,232,232,0.7);font-size:0.86rem;}
+.soon strong{color:#c4b5fd;}
+@media (max-width:520px){th:first-child,td.sym{width:48px;padding-left:4px;padding-right:4px;}td,th{padding-left:8px;padding-right:8px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo">Data Etude Studios</a>
+  <a href="/piano-scales-lab" class="back">&#8592; Piano Scales Lab</a>
+</nav>
+<hr class="divider">
+<div class="page-header">
+  <div class="eyebrow">Piano Scales Lab</div>
+  <h1>Glossary of Terms &amp; Symbols</h1>
+  <p>What does mf, rit. or cantabile mean? Every common marking in plain English.</p>
+</div>
+<main>
+<div class="soon"><p><strong>Coming soon to the Android app.</strong> The glossary is in the <a href="/Apps/Scales-App.html" style="color:#a78bfa">web app</a> now, and arrives in the Android app with the next update (version 1.3.0).</p></div>
+
+<div class="section" id="using">
+  <h2>Using the glossary in the app</h2>
+  <ul class="guide">
+    <li>Open the <strong>Info</strong> page and tap <strong>Glossary of terms &amp; symbols</strong></li>
+    <li><strong>Browse</strong> by tapping one of the nine groups, such as Dynamics, Tempo or Ornaments</li>
+    <li><strong>Tap any card</strong> to open it: how to say it, a fuller explanation and related terms</li>
+    <li><strong>Search</strong> for a single term, an abbreviation (rit., cresc., 8va) or a symbol name</li>
+    <li><strong>Type a whole marking</strong>, such as <em>moderato e cantabile</em> or <em>poco a poco cresc.</em>, to read it word by word with a rough meaning of the whole</li>
+    <li>On a tempo term, tap <strong>Set Metro</strong> to set the metronome to that speed</li>
+    <li>The <strong>back button</strong> steps back one level at a time: open card, then group or search, then out of the glossary</li>
+  </ul>
+  <div class="tip"><p>Your last few look-ups are kept under Recently looked up, so terms from the piece you're learning are one tap away.</p></div>
+</div>
+
+<div class="toc">
+  <div class="toc-label">Contents</div>
+  <a href="#dyn">Dynamics</a>
+  <a href="#tempo">Tempo</a>
+  <a href="#chg">Tempo changes</a>
+  <a href="#char">Character</a>
+  <a href="#link">Linking words</a>
+  <a href="#art">Articulation</a>
+  <a href="#orn">Ornaments</a>
+  <a href="#ped">Pedal &amp; hands</a>
+  <a href="#not">Notation</a>
+</div>
+
+<div class="section" id="dyn">
+  <h2>Dynamics</h2>
+<p>Listed softest to loudest, then accents and gradual changes.</p>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"><span class="dyn">ppp</span></td><td>pianississimo<br><span class="say">pyah-nee-SEES-see-moh</span></td><td>As soft as possible</td></tr>
+  <tr><td class="sym"><span class="dyn">pp</span></td><td>pianissimo<br><span class="say">pyah-NEES-see-moh</span></td><td>Very soft</td></tr>
+  <tr><td class="sym"><span class="dyn">p</span></td><td>piano<br><span class="say">PYAH-noh</span></td><td>Soft<br><span class="ex">The piano gets its name from this. Its full name, pianoforte, means it can play both soft and loud.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">mp</span></td><td>mezzo-piano<br><span class="say">MET-so PYAH-noh</span></td><td>Moderately soft<br><span class="ex">A little louder than p and quieter than mf.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">mf</span></td><td>mezzo-forte<br><span class="say">MET-so FOR-tay</span></td><td>Moderately loud<br><span class="ex">A little louder than mp and quieter than f. Often the everyday playing level in a piece.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">f</span></td><td>forte<br><span class="say">FOR-tay</span></td><td>Loud</td></tr>
+  <tr><td class="sym"><span class="dyn">ff</span></td><td>fortissimo<br><span class="say">for-TEES-see-moh</span></td><td>Very loud</td></tr>
+  <tr><td class="sym"><span class="dyn">fff</span></td><td>fortississimo<br><span class="say">for-tees-SEES-see-moh</span></td><td>As loud as possible</td></tr>
+  <tr><td class="sym"><span class="dyn">sfz</span></td><td>sforzando<br><span class="say">sfort-SAHN-doh</span></td><td>A sudden strong accent<br><span class="ex">Applies to the one note or chord it is written under. Also written sf.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">fz</span></td><td>forzando<br><span class="say">fort-SAHN-doh</span></td><td>Forced: a strong accent</td></tr>
+  <tr><td class="sym"><span class="dyn">fp</span></td><td>forte-piano<br><span class="say">FOR-tay PYAH-noh</span></td><td>Loud, then soft straight away<br><span class="ex">Play the note loudly and drop to soft at once.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">rfz</span></td><td>rinforzando<br><span class="say">rin-fort-SAHN-doh</span></td><td>Reinforced: suddenly louder for a few notes</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 20 L34 12 M6 20 L34 28"/></svg></td><td>crescendo<br><span class="say">kreh-SHEN-doh</span></td><td>Gradually louder<br><span class="ex">Written as cresc. or as an opening hairpin.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 12 L34 20 L6 28"/></svg></td><td>diminuendo<br><span class="say">dee-mee-noo-EN-doh</span></td><td>Gradually softer<br><span class="ex">Written as dim., decresc. (decrescendo, which means the same) or as a closing hairpin.</span></td></tr>
+  </table>
+</div>
+<div class="section" id="tempo">
+  <h2>Tempo</h2>
+<p>Tempo terms are listed slowest first. The BPM figures are rough guides only: sources differ, and the music decides. In the app, open a tempo term and tap <strong>Set Metro</strong> to send it to the metronome.</p>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"></td><td>Grave<br><span class="say">GRAH-vay</span></td><td>Very slow and solemn <span class="bpm">about 30&ndash;45 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Largo<br><span class="say">LAR-goh</span></td><td>Slow and broad <span class="bpm">about 40&ndash;60 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Lento<br><span class="say">LEN-toh</span></td><td>Slow <span class="bpm">about 45&ndash;60 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Larghetto<br><span class="say">lar-GET-toh</span></td><td>Fairly slow and broad <span class="bpm">about 60&ndash;66 BPM</span><br><span class="ex">A little faster than largo.</span></td></tr>
+  <tr><td class="sym"></td><td>Adagio<br><span class="say">ah-DAH-joh</span></td><td>Slow, at ease <span class="bpm">about 66&ndash;76 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Andante<br><span class="say">an-DAN-tay</span></td><td>At a walking pace <span class="bpm">about 76&ndash;108 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Andantino<br><span class="say">an-dan-TEE-noh</span></td><td>A little faster than andante <span class="bpm">about 80&ndash;108 BPM</span><br><span class="ex">Older music sometimes uses it to mean a little slower than andante.</span></td></tr>
+  <tr><td class="sym"></td><td>Moderato<br><span class="say">mod-eh-RAH-toh</span></td><td>At a moderate speed <span class="bpm">about 108&ndash;120 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Allegretto<br><span class="say">al-leh-GRET-toh</span></td><td>Fairly fast <span class="bpm">about 112&ndash;120 BPM</span><br><span class="ex">Lighter and a little slower than allegro.</span></td></tr>
+  <tr><td class="sym"></td><td>Allegro<br><span class="say">al-LEG-roh</span></td><td>Fast and lively <span class="bpm">about 120&ndash;156 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Vivace<br><span class="say">vee-VAH-chay</span></td><td>Lively and fast <span class="bpm">about 156&ndash;176 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Presto<br><span class="say">PRESS-toh</span></td><td>Very fast <span class="bpm">about 168&ndash;200 BPM</span></td></tr>
+  <tr><td class="sym"></td><td>Prestissimo<br><span class="say">press-TEES-see-moh</span></td><td>As fast as possible <span class="bpm">about 200&ndash;240 BPM</span></td></tr>
+  </table>
+</div>
+<div class="section" id="chg">
+  <h2>Tempo changes</h2>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"><span class="itw">accel.</span></td><td>accelerando<br><span class="say">ak-chel-eh-RAN-doh</span></td><td>Gradually faster</td></tr>
+  <tr><td class="sym"><span class="itw">rall.</span></td><td>rallentando<br><span class="say">ral-len-TAN-doh</span></td><td>Gradually slower</td></tr>
+  <tr><td class="sym"><span class="itw">rit.</span></td><td>ritardando<br><span class="say">ree-tar-DAN-doh</span></td><td>Gradually slower<br><span class="ex">Means the same as rallentando.</span></td></tr>
+  <tr><td class="sym"><span class="itw">riten.</span></td><td>ritenuto<br><span class="say">ree-teh-NOO-toh</span></td><td>Held back: slower straight away<br><span class="ex">Unlike rit., the slowing is immediate rather than gradual.</span></td></tr>
+  <tr><td class="sym"></td><td>a tempo<br><span class="say">ah TEM-poh</span></td><td>Back to the speed before<br><span class="ex">Usually follows a rit., rall. or accel.</span></td></tr>
+  <tr><td class="sym"><span class="wd">Tempo I</span></td><td>tempo primo<br><span class="say">TEM-poh PREE-moh</span></td><td>Back to the speed at the start</td></tr>
+  <tr><td class="sym"></td><td>rubato<br><span class="say">roo-BAH-toh</span></td><td>Flexible speed for expression<br><span class="ex">"Robbed time": push on and hold back within the phrase, keeping the overall pulse.</span></td></tr>
+  <tr><td class="sym"><span class="itw">allarg.</span></td><td>allargando<br><span class="say">al-lar-GAN-doh</span></td><td>Broadening: slower and usually louder</td></tr>
+  <tr><td class="sym"><span class="itw">string.</span></td><td>stringendo<br><span class="say">strin-JEN-doh</span></td><td>Pressing on: getting faster</td></tr>
+  <tr><td class="sym"></td><td>più mosso<br><span class="say">pyoo MOSS-oh</span></td><td>More movement: faster</td></tr>
+  <tr><td class="sym"></td><td>meno mosso<br><span class="say">MAY-noh MOSS-oh</span></td><td>Less movement: slower</td></tr>
+  <tr><td class="sym"></td><td>l’istesso tempo<br><span class="say">lee-STESS-oh TEM-poh</span></td><td>The same speed<br><span class="ex">Keeps the beat the same speed when the time signature changes.</span></td></tr>
+  <tr><td class="sym"></td><td>calando<br><span class="say">kah-LAN-doh</span></td><td>Getting softer and slower</td></tr>
+  <tr><td class="sym"></td><td>morendo<br><span class="say">moh-REN-doh</span></td><td>Dying away</td></tr>
+  <tr><td class="sym"><span class="itw">smorz.</span></td><td>smorzando<br><span class="say">smort-SAN-doh</span></td><td>Dying away</td></tr>
+  </table>
+</div>
+<div class="section" id="char">
+  <h2>Character</h2>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"></td><td>cantabile<br><span class="say">kan-TAH-bee-lay</span></td><td>In a singing style<br><span class="ex">Smooth and connected, with the melody brought out.</span></td></tr>
+  <tr><td class="sym"></td><td>cantando<br><span class="say">kan-TAN-doh</span></td><td>Singing</td></tr>
+  <tr><td class="sym"></td><td>dolce<br><span class="say">DOLL-chay</span></td><td>Sweetly<br><span class="ex">Usually soft and gentle as well.</span></td></tr>
+  <tr><td class="sym"><span class="itw">espress.</span></td><td>espressivo<br><span class="say">ess-press-EE-voh</span></td><td>Expressively</td></tr>
+  <tr><td class="sym"></td><td>legato<br><span class="say">leh-GAH-toh</span></td><td>Smoothly, notes joined<br><span class="ex">No gaps between the notes. A slur over the notes means the same.</span></td></tr>
+  <tr><td class="sym"></td><td>leggiero<br><span class="say">leh-JAIR-oh</span></td><td>Lightly</td></tr>
+  <tr><td class="sym"></td><td>maestoso<br><span class="say">my-STOH-soh</span></td><td>Majestically</td></tr>
+  <tr><td class="sym"></td><td>grazioso<br><span class="say">grats-YOH-soh</span></td><td>Gracefully</td></tr>
+  <tr><td class="sym"></td><td>animato<br><span class="say">ah-nee-MAH-toh</span></td><td>Animated, lively</td></tr>
+  <tr><td class="sym"></td><td>agitato<br><span class="say">ah-jee-TAH-toh</span></td><td>Agitated, restless</td></tr>
+  <tr><td class="sym"></td><td>appassionato<br><span class="say">ap-pass-yoh-NAH-toh</span></td><td>With passion</td></tr>
+  <tr><td class="sym"></td><td>brio<br><span class="say">BREE-oh</span></td><td>Vigour, spirit<br><span class="ex">Usually seen as con brio: with spirit.</span></td></tr>
+  <tr><td class="sym"></td><td>moto<br><span class="say">MOH-toh</span></td><td>Movement<br><span class="ex">Usually seen as con moto: with movement, moving on.</span></td></tr>
+  <tr><td class="sym"><span class="itw">sost.</span></td><td>sostenuto<br><span class="say">soss-teh-NOO-toh</span></td><td>Sustained<br><span class="ex">Hold the notes their full length, often a little slower.</span></td></tr>
+  <tr><td class="sym"></td><td>tranquillo<br><span class="say">tran-KWEE-loh</span></td><td>Calmly</td></tr>
+  <tr><td class="sym"></td><td>giocoso<br><span class="say">joh-KOH-soh</span></td><td>Playfully, merrily</td></tr>
+  <tr><td class="sym"></td><td>scherzando<br><span class="say">skairt-SAN-doh</span></td><td>Playfully, jokingly</td></tr>
+  <tr><td class="sym"></td><td>pesante<br><span class="say">peh-SAN-tay</span></td><td>Heavily</td></tr>
+  <tr><td class="sym"></td><td>sotto voce<br><span class="say">SOT-toh VOH-chay</span></td><td>In an undertone, very quietly</td></tr>
+  <tr><td class="sym"><span class="itw">marc.</span></td><td>marcato<br><span class="say">mar-KAH-toh</span></td><td>Marked: each note stressed</td></tr>
+  <tr><td class="sym"></td><td>semplice<br><span class="say">SEM-plee-chay</span></td><td>Simply</td></tr>
+  <tr><td class="sym"></td><td>misterioso<br><span class="say">mee-steh-ree-OH-soh</span></td><td>Mysteriously</td></tr>
+  <tr><td class="sym"></td><td>lamentoso<br><span class="say">lah-men-TOH-soh</span></td><td>Sadly, mournfully</td></tr>
+  </table>
+</div>
+<div class="section" id="link">
+  <h2>Linking words</h2>
+<p>Small words that join other markings together, as in <em>poco a poco cresc.</em> or <em>allegro ma non troppo</em>.</p>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"></td><td>e<br><span class="say">ay</span></td><td>And (ed before a vowel)</td></tr>
+  <tr><td class="sym"></td><td>ma<br><span class="say">mah</span></td><td>But</td></tr>
+  <tr><td class="sym"></td><td>con<br><span class="say">kon</span></td><td>With<br><span class="ex">As in con brio (with spirit) or con moto (with movement).</span></td></tr>
+  <tr><td class="sym"></td><td>senza<br><span class="say">SENT-sah</span></td><td>Without<br><span class="ex">As in senza Ped.: without the sustain pedal.</span></td></tr>
+  <tr><td class="sym"></td><td>molto<br><span class="say">MOLL-toh</span></td><td>Very, much</td></tr>
+  <tr><td class="sym"></td><td>poco<br><span class="say">POH-koh</span></td><td>A little</td></tr>
+  <tr><td class="sym"></td><td>poco a poco<br><span class="say">POH-koh ah POH-koh</span></td><td>Little by little</td></tr>
+  <tr><td class="sym"></td><td>più<br><span class="say">pyoo</span></td><td>More</td></tr>
+  <tr><td class="sym"></td><td>meno<br><span class="say">MAY-noh</span></td><td>Less</td></tr>
+  <tr><td class="sym"></td><td>assai<br><span class="say">ass-EYE</span></td><td>Very<br><span class="ex">As in allegro assai: very fast.</span></td></tr>
+  <tr><td class="sym"></td><td>non troppo<br><span class="say">non TROP-poh</span></td><td>Not too much<br><span class="ex">As in allegro ma non troppo: fast, but not too fast.</span></td></tr>
+  <tr><td class="sym"></td><td>sempre<br><span class="say">SEM-pray</span></td><td>Always, still</td></tr>
+  <tr><td class="sym"></td><td>subito<br><span class="say">SOO-bee-toh</span></td><td>Suddenly<br><span class="ex">As in subito p: suddenly soft.</span></td></tr>
+  <tr><td class="sym"></td><td>quasi<br><span class="say">KWAH-zee</span></td><td>Almost, as if</td></tr>
+  <tr><td class="sym"><span class="itw">sim.</span></td><td>simile<br><span class="say">SEE-mee-lay</span></td><td>Carry on in the same way<br><span class="ex">Keep using the same pedalling, articulation or pattern.</span></td></tr>
+  <tr><td class="sym"></td><td>alla<br><span class="say">AL-lah</span></td><td>In the style of, to the<br><span class="ex">As in alla marcia (in the style of a march). See also al Fine and al Coda under Notation.</span></td></tr>
+  <tr><td class="sym"></td><td>ben<br><span class="say">ben</span></td><td>Well<br><span class="ex">As in ben legato: very smoothly.</span></td></tr>
+  <tr><td class="sym"></td><td>mezzo<br><span class="say">MET-soh</span></td><td>Half, moderately</td></tr>
+  </table>
+</div>
+<div class="section" id="art">
+  <h2>Articulation</h2>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="20" cy="28" rx="5" ry="3.6" transform="rotate(-20 20 28)" fill="currentColor"/><circle cx="20" cy="15" r="2.6" fill="currentColor"/></svg></td><td>Staccato<br><span class="say">stak-KAH-toh</span></td><td>Short and detached<br><span class="ex">A dot above or below the note. Play it shorter than written.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="20" cy="30" rx="5" ry="3.6" transform="rotate(-20 20 30)" fill="currentColor"/><path d="M17 9 L23 9 L20 21 Z" fill="currentColor"/></svg></td><td>Staccatissimo<br><span class="say">stak-kah-TEES-see-moh</span></td><td>Very short and detached<br><span class="ex">A small wedge above or below the note.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="20" cy="28" rx="5" ry="3.6" transform="rotate(-20 20 28)" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 16 H28"/></svg></td><td>Tenuto<br><span class="say">teh-NOO-toh</span></td><td>Held for its full length<br><span class="ex">A short line above or below the note. Hold it fully, often with slight weight.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M10 13 L30 20 L10 27"/></svg></td><td>Accent</td><td>Emphasise the note<br><span class="ex">Play the note louder than those around it.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 28 L20 11 L28 28"/></svg></td><td>Strong accent</td><td>A heavy, strong accent<br><span class="ex">Stronger than an ordinary accent.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 28 A13 13 0 0 1 33 28"/><circle cx="20" cy="25" r="2.6" fill="currentColor"/></svg></td><td>Fermata<br><span class="say">fair-MAH-tah</span></td><td>Pause: hold the note longer<br><span class="ex">How long is up to the player.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 28 Q20 8 34 28"/></svg></td><td>Slur</td><td>Play the notes smoothly (legato)<br><span class="ex">A curved line over or under notes of different pitches.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="10" cy="30" rx="5" ry="3.6" transform="rotate(-20 10 30)" fill="currentColor"/><ellipse cx="30" cy="30" rx="5" ry="3.6" transform="rotate(-20 30 30)" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M11 24 Q20 15 29 24"/></svg></td><td>Tie</td><td>Join two notes of the same pitch<br><span class="ex">Play the first note and hold it for both lengths added together. Don’t play the second.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 18 Q20 4 34 18"/><circle cx="12" cy="26" r="2.4" fill="currentColor"/><circle cx="20" cy="26" r="2.4" fill="currentColor"/><circle cx="28" cy="26" r="2.4" fill="currentColor"/></svg></td><td>Mezzo-staccato<br><span class="say">MET-so stak-KAH-toh</span></td><td>Slightly detached<br><span class="ex">Dots under a slur: between legato and staccato.</span></td></tr>
+  </table>
+</div>
+<div class="section" id="orn">
+  <h2>Ornaments</h2>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"><span class="dyn">tr</span></td><td>Trill</td><td>Rapid alternation with the note above<br><span class="ex">Often followed by a wavy line showing how long to keep it going.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 24 L10 15 L15 24 L21 15 L26 24 L32 15 L36 21"/></svg></td><td>Upper mordent<br><span class="say">MOR-dent</span></td><td>Note, note above, note: quickly</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 24 L10 15 L15 24 L21 15 L26 24 L32 15 L36 21 M18 9 V31"/></svg></td><td>Lower mordent<br><span class="say">MOR-dent</span></td><td>Note, note below, note: quickly</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 22 C5 13 13 12 17 18 L23 24 C27 30 35 28 35 19 M5 22 C5 26 10 27 12 25 M35 19 C35 15 30 14 28 16"/></svg></td><td>Turn</td><td>Note above, the note, note below, the note<br><span class="ex">Played on or after the note, depending on where the sign sits.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="16" cy="30" rx="5" ry="3.6" transform="rotate(-20 16 30)" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M21 29 V8 Q26 12 28 16 M13 24 L29 13"/></svg></td><td>Acciaccatura<br><span class="say">atch-ack-ah-TOO-rah</span></td><td>A crushed note, played as fast as possible<br><span class="ex">A small note with a slash through its stem, squeezed in just before the main note.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="16" cy="30" rx="5" ry="3.6" transform="rotate(-20 16 30)" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M21 29 V8 Q26 12 28 16"/></svg></td><td>Appoggiatura<br><span class="say">ap-poj-ah-TOO-rah</span></td><td>A leaning note that takes time from the main note<br><span class="ex">A small note without a slash. It usually takes half the length of the note it leans on.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 4 q6 3 0 6 q-6 3 0 6 q6 3 0 6 q-6 3 0 6 q6 3 0 6"/></svg></td><td>Spread chord</td><td>Roll the chord from the bottom up<br><span class="ex">A wavy vertical line beside the chord.</span></td></tr>
+  <tr><td class="sym"><span class="itw">gliss.</span></td><td>Glissando<br><span class="say">gliss-AN-doh</span></td><td>Slide quickly between two notes<br><span class="ex">On the piano, slide a finger or nail across the keys.</span></td></tr>
+  </table>
+</div>
+<div class="section" id="ped">
+  <h2>Pedal &amp; hands</h2>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"><span class="dyn">Ped.</span></td><td>Sustain pedal</td><td>Press the right pedal<br><span class="ex">The notes keep sounding after you lift your fingers.</span></td></tr>
+  <tr><td class="sym"><span class="gly">✱</span></td><td>Pedal release</td><td>Lift the sustain pedal</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12 V28 H18 L21 22 L24 28 H35 V12"/></svg></td><td>Pedal line</td><td>Pedal down for the length of the line<br><span class="ex">Each notch in the line means lift and press again quickly.</span></td></tr>
+  <tr><td class="sym"><span class="itw">u.c.</span></td><td>una corda<br><span class="say">OO-nah KOR-dah</span></td><td>Press the left (soft) pedal<br><span class="ex">"One string": the soft pedal shifts the hammers so fewer strings are struck.</span></td></tr>
+  <tr><td class="sym"><span class="itw">t.c.</span></td><td>tre corde<br><span class="say">tray KOR-day</span></td><td>Release the soft pedal</td></tr>
+  <tr><td class="sym"><span class="wd">m.d.</span></td><td>mano destra<br><span class="say">MAH-noh DESS-trah</span></td><td>Right hand<br><span class="ex">Also written r.h.</span></td></tr>
+  <tr><td class="sym"><span class="wd">m.s.</span></td><td>mano sinistra<br><span class="say">MAH-noh see-NEESS-trah</span></td><td>Left hand<br><span class="ex">Also written l.h.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">8va</span></td><td>Ottava<br><span class="say">ot-TAH-vah</span></td><td>Play an octave higher<br><span class="ex">For the notes under the dotted line.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">8vb</span></td><td>Ottava bassa</td><td>Play an octave lower<br><span class="ex">For the notes over the dotted line.</span></td></tr>
+  <tr><td class="sym"><span class="dyn">15ma</span></td><td>Quindicesima<br><span class="say">kween-dee-CHAY-zee-mah</span></td><td>Play two octaves higher</td></tr>
+  <tr><td class="sym"></td><td>loco<br><span class="say">LOH-koh</span></td><td>Back to the written pitch<br><span class="ex">Cancels an 8va or 8vb.</span></td></tr>
+  <tr><td class="sym"><span class="wd">1–5</span></td><td>Finger numbers</td><td>1 thumb, 2 index, 3 middle, 4 ring, 5 little finger<br><span class="ex">The same numbers for both hands.</span></td></tr>
+  </table>
+</div>
+<div class="section" id="not">
+  <h2>Notation</h2>
+  <table><tr><th>Symbol</th><th>Term</th><th>Meaning</th></tr>
+  <tr><td class="sym"><span class="gly">♯</span></td><td>Sharp</td><td>Raise the note by a semitone</td></tr>
+  <tr><td class="sym"><span class="gly">♭</span></td><td>Flat</td><td>Lower the note by a semitone</td></tr>
+  <tr><td class="sym"><span class="gly">♮</span></td><td>Natural</td><td>Cancel a sharp or flat</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M12 12 L28 28 M28 12 L12 28"/></svg></td><td>Double sharp</td><td>Raise the note by two semitones<br><span class="ex">F double sharp sounds the same as G.</span></td></tr>
+  <tr><td class="sym"><span class="gly">♭♭</span></td><td>Double flat</td><td>Lower the note by two semitones<br><span class="ex">B double flat sounds the same as A.</span></td></tr>
+  <tr><td class="sym"><span class="gly">♯♭♮</span></td><td>Accidental</td><td>A sharp, flat or natural added before a note<br><span class="ex">It lasts until the end of the bar.</span></td></tr>
+  <tr><td class="sym"><span class="gly">♯♯</span></td><td>Key signature</td><td>The sharps or flats at the start of each line<br><span class="ex">They apply to every note of that name for the whole piece, unless cancelled.</span></td></tr>
+  <tr><td class="sym"><span class="mus">𝄞</span></td><td>Treble clef</td><td>The upper stave, usually the right hand<br><span class="ex">Its curl wraps round the line for the G above middle C.</span></td></tr>
+  <tr><td class="sym"><span class="mus">𝄢</span></td><td>Bass clef</td><td>The lower stave, usually the left hand<br><span class="ex">Its two dots sit either side of the line for the F below middle C.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><text x="20" y="18" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="currentColor">4</text><text x="20" y="35" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="currentColor">4</text></svg></td><td>Time signature</td><td>How many beats are in a bar, and what kind<br><span class="ex">Top number: beats in a bar. Bottom number: the beat’s note value (4 = crotchet).</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><text x="20" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="currentColor">C</text></svg></td><td>Common time</td><td>4/4 time</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><text x="20" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="currentColor">C</text><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 5 V35"/></svg></td><td>Cut time</td><td>2/2 time: two minim beats in a bar<br><span class="ex">Also called alla breve.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="20" cy="22" rx="7" ry="4.8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></td><td>Semibreve</td><td>4 crotchet beats (US: whole note)</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="17" cy="30" rx="5" ry="3.6" transform="rotate(-20 17 30)" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M22 29 V6"/></svg></td><td>Minim</td><td>2 crotchet beats (US: half note)</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="17" cy="30" rx="5" ry="3.6" transform="rotate(-20 17 30)" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M22 29 V6"/></svg></td><td>Crotchet</td><td>1 beat in 4/4 (US: quarter note)</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="15" cy="30" rx="5" ry="3.6" transform="rotate(-20 15 30)" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 29 V6 Q26 11 29 18"/></svg></td><td>Quaver</td><td>Half a crotchet (US: eighth note)</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="15" cy="30" rx="5" ry="3.6" transform="rotate(-20 15 30)" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 29 V6 Q26 10 29 15 M20 13 Q26 17 29 23"/></svg></td><td>Semiquaver</td><td>A quarter of a crotchet (US: sixteenth note)</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><ellipse cx="15" cy="30" rx="5" ry="3.6" transform="rotate(-20 15 30)" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 29 V6"/><circle cx="27" cy="30" r="2.4" fill="currentColor"/></svg></td><td>Dotted note</td><td>Adds half its value again<br><span class="ex">A dotted minim lasts 3 crotchet beats.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><text x="20" y="10" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="11" fill="currentColor">3</text><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M11 32 V15 H31 V32 M21 32 V15"/><ellipse cx="7" cy="32" rx="5" ry="3.6" transform="rotate(-20 7 32)" fill="currentColor"/><ellipse cx="17" cy="32" rx="5" ry="3.6" transform="rotate(-20 17 32)" fill="currentColor"/><ellipse cx="27" cy="32" rx="5" ry="3.6" transform="rotate(-20 27 32)" fill="currentColor"/></svg></td><td>Triplet</td><td>Three notes in the time of two</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 16 H34"/><rect x="14" y="16" width="12" height="6" fill="currentColor"/></svg></td><td>Rest</td><td>A silence of a set length<br><span class="ex">Each note value has a matching rest.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path stroke="currentColor" stroke-width="1.4" d="M4 8 H36 M4 14 H36 M14 26 H26 M14 32 H26"/><ellipse cx="20" cy="32" rx="5" ry="3.6" transform="rotate(-20 20 32)" fill="currentColor"/></svg></td><td>Ledger lines</td><td>Short extra lines above or below the stave<br><span class="ex">Middle C sits on one ledger line between the two staves.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path stroke="currentColor" stroke-width="1.4" d="M4 8 H36 M4 14 H36 M4 20 H36 M4 26 H36 M4 32 H36"/><path stroke="currentColor" stroke-width="2.2" d="M20 8 V32"/></svg></td><td>Bar line</td><td>Divides the music into bars (US: measures)</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path stroke="currentColor" stroke-width="1.4" d="M4 8 H30 M4 14 H30 M4 20 H30 M4 26 H30 M4 32 H30"/><path stroke="currentColor" stroke-width="2" d="M24 8 V32"/><rect x="29" y="8" width="5" height="24" fill="currentColor"/></svg></td><td>Double bar line</td><td>The end of a section, or with a thick line, the end of the piece</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="7" y="8" width="5" height="24" fill="currentColor"/><path stroke="currentColor" stroke-width="2" d="M16 8 V32"/><circle cx="23" cy="16" r="2.4" fill="currentColor"/><circle cx="23" cy="24" r="2.4" fill="currentColor"/></svg></td><td>Repeat signs</td><td>Play the music between the signs again<br><span class="ex">With only an end sign, go back to the beginning.</span></td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 32 V8 H35"/><text x="10" y="22" font-family="Georgia,serif" font-weight="700" font-size="12" fill="currentColor">1.</text></svg></td><td>First and second time bars</td><td>Play the 1. bar first time, then skip to the 2. bar on the repeat</td></tr>
+  <tr><td class="sym"><span class="wd">D.C.</span></td><td>Da capo<br><span class="say">dah KAH-poh</span></td><td>Go back to the beginning</td></tr>
+  <tr><td class="sym"><span class="wd">D.S.</span></td><td>Dal segno<br><span class="say">dahl SEN-yoh</span></td><td>Go back to the sign</td></tr>
+  <tr><td class="sym"></td><td>al Fine<br><span class="say">ahl FEE-nay</span></td><td>Then play to the word Fine<br><span class="ex">As in D.C. al Fine: from the beginning to Fine.</span></td></tr>
+  <tr><td class="sym"></td><td>Fine<br><span class="say">FEE-nay</span></td><td>The end</td></tr>
+  <tr><td class="sym"></td><td>al Coda<br><span class="say">ahl KOH-dah</span></td><td>Then play to the coda sign and jump to the coda</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M27 12 C27 7 14 6 14 13 C14 20 27 19 27 27 C27 34 13 33 13 28 M10 33 L30 7"/><circle cx="12" cy="21" r="2.2" fill="currentColor"/><circle cx="28" cy="19" r="2.2" fill="currentColor"/></svg></td><td>Segno<br><span class="say">SEN-yoh</span></td><td>The sign that D.S. sends you back to</td></tr>
+  <tr><td class="sym"><svg class="gs" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path stroke="currentColor" stroke-width="2.2" d="M20 4 V36 M4 20 H36"/></svg></td><td>Coda<br><span class="say">KOH-dah</span></td><td>The ending section; also the sign that marks it</td></tr>
+  </table>
+</div>
+
+<div class="nav-links"><a href="/piano-scales-lab/info">&#8592; Music Theory Reference</a><a href="/piano-scales-lab/guide">Full Guide &#8594;</a></div>
+</main>
+<footer><p>&#169; 2026 Data Etude Studios &nbsp;&#183;&nbsp; <a href="/piano-scales-lab/guide">Full Guide</a> &nbsp;&#183;&nbsp; <a href="/privacy">Privacy Policy</a></p></footer>
+</body>
+</html>
