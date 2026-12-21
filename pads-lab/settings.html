@@ -47,18 +47,25 @@ footer{text-align:center;padding:28px 24px;
 footer a{color:#444;text-decoration:none;}
 footer a:hover{color:#666;}
   </style>
+<link rel="preload" href="/assets/fonts/josefin-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/png" href="/assets/icon-192.png">
+<meta name="theme-color" content="#0C0B12">
 </head>
 <body>
-<nav>
-  <a href="/" class="logo">Data Etude Studios</a>
-  <a href="/pads-lab" class="back">← Pads Loop Lab</a>
-</nav>
-<hr class="divider">
-<div class="page-header">
+<header class="site-header"><div class="wrap">
+  <a href="/" class="site-name">Data Etude Studios</a>
+  <nav class="site-links" aria-label="Main"><a href="/#apps">Apps</a><a href="/piano-scales-lab/guide">Guides</a><a href="mailto:support@dataetude.co.uk">Support</a></nav>
+  <a class="btn-ghost" href="/Apps/Pads-App.html">Open web app</a>
+</div></header>
+<div class="page-header has-crumbs">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/pads-lab">Pads Loop Lab</a> &nbsp;/&nbsp; <span aria-current="page">Themes &amp; Settings</span></nav>
   <div class="eyebrow">Pads Loop Lab</div>
   <h1>Themes &amp; Settings</h1>
   <p>Customise the app to suit how you play</p>
 </div>
+<div class="doc-layout">
+<aside class="side"><div class="side-label">Pads Loop Lab</div><nav aria-label="Pads Loop Lab pages"><a href="/pads-lab/guide">Full guide</a><a href="/pads-lab/drums">Drums</a><a href="/pads-lab/chords">Chords</a><a href="/pads-lab/melody-loops">Melody Loops</a><a href="/pads-lab/samples">Sample Pads</a><a href="/pads-lab/settings" aria-current="page">Themes &amp; Settings</a></nav></aside>
 <main>
 <p>Open settings by tapping the gear icon in the top right corner of any page.</p>
 
@@ -85,6 +92,8 @@ footer a:hover{color:#666;}
 
 <div class="nav-links"><a href="/pads-lab/samples">← Sample Pads</a><a href="/pads-lab">Pads Loop Lab →</a></div>
 </main>
-<footer><p>© 2026 Data Etude Studios &nbsp;·&nbsp; <a href="/pads-lab/guide">Full Guide</a> &nbsp;·&nbsp; <a href="/privacy">Privacy Policy</a></p></footer>
+</div>
+<footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/pads-lab/guide">Full Guide</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
+<script>(function(){var a=document.querySelector(".side nav a[aria-current]");if(a&&window.innerWidth<=860){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2;}})();</script>
 </body>
 </html>

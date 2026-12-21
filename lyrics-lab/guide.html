@@ -76,14 +76,19 @@ footer a:hover{color:#666;}
 
 nav a.back{color:#4fc4cf;}
   </style>
+<link rel="preload" href="/assets/fonts/josefin-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/png" href="/assets/icon-192.png">
+<meta name="theme-color" content="#0C0B12">
 </head>
 <body>
-<nav>
-  <a href="/" class="logo">Data Etude Studios</a>
-  <a href="/lyrics-lab" class="back">← Lyrics Lab</a>
-</nav>
-<hr class="divider">
-<div class="page-header">
+<header class="site-header"><div class="wrap">
+  <a href="/" class="site-name">Data Etude Studios</a>
+  <nav class="site-links" aria-label="Main"><a href="/#apps">Apps</a><a href="/piano-scales-lab/guide" aria-current="page">Guides</a><a href="mailto:support@dataetude.co.uk">Support</a></nav>
+  <a class="btn-ghost" href="/Apps/Lyrics-App.html">Open web app</a>
+</div></header>
+<div class="page-header has-crumbs">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/lyrics-lab">Lyrics Lab</a> &nbsp;/&nbsp; <span aria-current="page">User Guide</span></nav>
   <div class="eyebrow">Lyrics Lab</div>
   <h1>User Guide</h1>
   <p>Everything you need to know about using Lyrics Lab</p>
@@ -163,6 +168,6 @@ nav a.back{color:#4fc4cf;}
   <div class="tip"><p>Back up regularly — deleting the app removes all local data. The backup file is the only copy outside your device.</p></div>
 </div>
 </main>
-<footer><p>© 2026 Data Etude Studios &nbsp;·&nbsp; <a href="/lyrics-lab">Lyrics Lab</a> &nbsp;·&nbsp; <a href="/privacy">Privacy Policy</a></p></footer>
+<footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/lyrics-lab">Lyrics Lab</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
 </body>
 </html>

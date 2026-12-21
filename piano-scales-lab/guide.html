@@ -76,18 +76,25 @@ footer a:hover{color:#666;}
 
 
   </style>
+<link rel="preload" href="/assets/fonts/josefin-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" type="image/png" href="/assets/icon-192.png">
+<meta name="theme-color" content="#0C0B12">
 </head>
 <body>
-<nav>
-  <a href="/" class="logo">Data Etude Studios</a>
-  <a href="/piano-scales-lab" class="back">← Piano Scales Lab</a>
-</nav>
-<hr class="divider">
-<div class="page-header">
+<header class="site-header"><div class="wrap">
+  <a href="/" class="site-name">Data Etude Studios</a>
+  <nav class="site-links" aria-label="Main"><a href="/#apps">Apps</a><a href="/piano-scales-lab/guide" aria-current="page">Guides</a><a href="mailto:support@dataetude.co.uk">Support</a></nav>
+  <a class="btn-ghost" href="/Apps/Scales-App.html">Open web app</a>
+</div></header>
+<div class="page-header has-crumbs">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/piano-scales-lab">Piano Scales Lab</a> &nbsp;/&nbsp; <span aria-current="page">User Guide</span></nav>
   <div class="eyebrow">Piano Scales Lab</div>
   <h1>User Guide</h1>
   <p>Everything you need to know</p>
 </div>
+<div class="doc-layout">
+<aside class="side"><div class="side-label">Piano Scales Lab</div><nav aria-label="Piano Scales Lab pages"><a href="/piano-scales-lab/guide" aria-current="page">Full guide</a><a href="/piano-scales-lab/scales">Scales &amp; Arpeggios</a><a href="/piano-scales-lab/chords">Chord Progressions</a><a href="/piano-scales-lab/all-chords">All Chords</a><a href="/piano-scales-lab/circle-of-fifths">Circle of Fifths</a><a href="/piano-scales-lab/fingering">Fingering Editor</a><a href="/piano-scales-lab/metro">Metronome</a><a href="/piano-scales-lab/pads">Pads</a><a href="/piano-scales-lab/synth">Synth &amp; Sound</a><a href="/piano-scales-lab/glossary">Glossary</a><a href="/piano-scales-lab/info">Music Theory</a><a href="/piano-scales-lab/settings">Themes &amp; Settings</a></nav></aside>
 <main>
 <div class="toc">
   <div class="toc-label">Contents</div>
@@ -252,7 +259,7 @@ footer a:hover{color:#666;}
     <li><strong>Search</strong> a single term or abbreviation, or type a whole marking such as <em>moderato e cantabile</em> to read it word by word</li>
     <li>On a tempo term, <strong>Set Metro</strong> sets the metronome to that speed</li>
   </ul>
-  <p><a href="/piano-scales-lab/glossary" style="color:#a78bfa;text-decoration:none">See the full glossary &rarr;</a></p>
+  <p><a href="/piano-scales-lab/glossary" style="color:#F9B0C8;text-decoration:none">See the full glossary &rarr;</a></p>
 </div>
 <div class="section" id="metro">
   <div class="section-head"><span class="icon">🥁</span><h2>Metronome</h2></div>
@@ -333,6 +340,8 @@ footer a:hover{color:#666;}
   </ul>
 </div>
 </main>
-<footer><p>© 2026 Data Etude Studios &nbsp;·&nbsp; <a href="/piano-scales-lab/guide">Full Guide</a> &nbsp;·&nbsp; <a href="/privacy">Privacy Policy</a></p></footer>
+</div>
+<footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/piano-scales-lab/guide">Full Guide</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
+<script>(function(){var a=document.querySelector(".side nav a[aria-current]");if(a&&window.innerWidth<=860){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2;}})();</script>
 </body>
 </html>
