@@ -159,3 +159,18 @@ nav.crumbs{display:block;background:none;border:none;padding:0}
 .secbar .find{background:var(--panel)!important}
 .nores{color:var(--grey)!important}
 @media (max-width:860px){.side nav{align-items:stretch}}
+/* Glossary: symbols, chips and back-to-top in the site palette */
+td.sym,.gs,.bpm{color:var(--pink)!important}
+.say,.ex{color:var(--grey)!important}
+.secbar{border-bottom-color:var(--line)!important}
+.secbar .find{border-color:var(--line)!important}
+.secbar .find:focus-within{border-color:rgba(249,176,200,.55)!important}
+.secbar .find svg,.secbar .clr{color:var(--grey)!important}
+.secbar input{color:var(--cream)!important;font-size:15px!important}
+.secbar input::placeholder{color:var(--grey)!important}
+.pills a{font-size:14px!important;color:var(--grey)!important;border-color:var(--line)!important;padding:7px 14px!important;border-radius:999px!important}
+.pills a:hover{color:var(--cream)!important;border-color:rgba(247,241,225,.3)!important}
+.pills a.on{background:rgba(249,176,200,.14)!important;border-color:rgba(249,176,200,.6)!important;color:var(--pink)!important}
+.totop{background:var(--panel)!important;border-color:rgba(249,176,200,.45)!important;color:var(--pink)!important}
+@media (min-width:861px){.pills{flex-wrap:wrap;overflow:visible!important}}
+@media (max-width:860px){.pills{padding-right:44px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}}
