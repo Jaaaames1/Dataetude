@@ -38,12 +38,18 @@
     var s=el('summary',{},g.name);d.appendChild(s);
     var ul=el('div',{'class':'menu-links'});
     var gi=g.links.map(function(l){return l[0];}).indexOf('User guide');
+    var sub=null;
     g.links.forEach(function(l,i){
       var a=el('a',{href:l[1]},l[0]);
-      if(i<gi)a.className='menu-key';
-      if(l[1].indexOf('http')!==0&&same(l[1]))a.setAttribute('aria-current','page');
-      if(i===gi&&g.links.length>gi+1)ul.appendChild(el('div',{'class':'menu-sub'},'Help'));
-      ul.appendChild(a);
+      if(i<=gi)a.className='menu-key';
+      var cur=l[1].indexOf('http')!==0&&same(l[1]);
+      if(cur)a.setAttribute('aria-current','page');
+      if(i>gi){
+        if(!sub){sub=el('details',{'class':'menu-subgroup'});sub.appendChild(el('summary',{},'Help pages'));
+          var box=el('div',{'class':'menu-sublinks'});sub.appendChild(box);ul.appendChild(sub);}
+        if(cur)sub.open=true;
+        sub.lastChild.appendChild(a);
+      } else ul.appendChild(a);
     });
     d.appendChild(ul);list.appendChild(d);
   });
