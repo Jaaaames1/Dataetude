@@ -3,7 +3,7 @@
 @font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-700-normal.woff2) format('woff2')}
-:root{
+:root{color-scheme:dark;
   --ink:#0C0B12;--panel:#18171F;--pink:#F9B0C8;--cream:#F7F1E1;--grey:#8E8B92;
   --body:#C9C4BC;--line:rgba(247,241,225,.10);--line2:rgba(247,241,225,.06);
 }

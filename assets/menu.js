@@ -61,7 +61,7 @@
 
   var isOpen=false;
   function open(){if(isOpen)return;isOpen=true;shade.hidden=false;panel.hidden=false;
-    requestAnimationFrame(function(){document.documentElement.classList.add('menu-open');});
+    void panel.offsetWidth;document.documentElement.classList.add('menu-open');
     btn.setAttribute('aria-expanded','true');
     try{history.pushState({menu:1},'');}catch(e){}
     var cur=panel.querySelector('[aria-current]')||close;cur.focus({preventScroll:false});}
