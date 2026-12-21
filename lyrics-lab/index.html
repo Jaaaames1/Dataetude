@@ -195,6 +195,8 @@ nav a.back{color:#4fc4cf;}
       lb.appendChild(lbImg);
       lb.appendChild(lbCounter);
       document.body.appendChild(lb);
+      // Phone back button closes the screenshot instead of leaving the page
+      try{history.pushState({lightbox:1},'');}catch(e){}
       lb.addEventListener('click',function(e){if(e.target===lb)close();});
       var startX=0,startY=0;
       lb.addEventListener('touchstart',function(e){
@@ -222,7 +224,11 @@ nav a.back{color:#4fc4cf;}
   }
 
   function nav(dir){current=(current+dir+imgs.length)%imgs.length;open(current);}
-  function close(){if(lb&&lb.parentNode){lb.parentNode.removeChild(lb);lb=null;}}
+  function close(fromBack){
+    if(lb&&lb.parentNode){lb.parentNode.removeChild(lb);lb=null;
+      if(!fromBack&&history.state&&history.state.lightbox){try{history.back();}catch(e){}}}
+  }
+  window.addEventListener('popstate',function(){if(lb)close(true);});
 
   imgs.forEach(function(img,i){img.addEventListener('click',function(){open(i);});});
 })();

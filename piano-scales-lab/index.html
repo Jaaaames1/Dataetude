@@ -219,6 +219,8 @@ footer a:hover{color:#666;}
       lb.appendChild(lbImg);
       lb.appendChild(lbCounter);
       document.body.appendChild(lb);
+      // Phone back button closes the screenshot instead of leaving the page
+      try{history.pushState({lightbox:1},'');}catch(e){}
 
       // Close on background tap (not on image)
       lb.addEventListener('click',function(e){if(e.target===lb)close();});
@@ -256,9 +258,11 @@ footer a:hover{color:#666;}
     open(current);
   }
 
-  function close(){
-    if(lb&&lb.parentNode){lb.parentNode.removeChild(lb);lb=null;}
+  function close(fromBack){
+    if(lb&&lb.parentNode){lb.parentNode.removeChild(lb);lb=null;
+      if(!fromBack&&history.state&&history.state.lightbox){try{history.back();}catch(e){}}}
   }
+  window.addEventListener('popstate',function(){if(lb)close(true);});
 
   imgs.forEach(function(img,i){
     img.addEventListener('click',function(){open(i);});
