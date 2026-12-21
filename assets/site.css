@@ -236,3 +236,15 @@ td.sym,.gs,.bpm{color:var(--pink)!important}
   .site-header .btn-ghost{font-size:13px;padding:8px 12px}
 }
 @media (max-width:359px){.site-name{font-size:14px;letter-spacing:0}.site-header .btn-ghost{padding:7px 10px}}
+/* Brand name: Data Etude in cream, Studios in pink */
+.brand-pk{color:var(--pink)}
+.site-name:hover{color:var(--cream);opacity:.85}
+.page-header .eyebrow,.hero .eyebrow{color:var(--cream)}
+/* Labels in normal letter case, no wide spacing */
+.page-header .eyebrow,.hero .eyebrow,.side-label,.tip:before,.highlight:before,th,.screenshots-label,.section-label,.toc .toc-label,
+.screenshots-label,.secbar *,.legend-item{text-transform:none!important;letter-spacing:.01em!important}
+.page-header .eyebrow,.hero .eyebrow{font-size:16px;font-weight:600}
+.side-label{font-size:15px;font-weight:600}
+.tip:before,.highlight:before{font-size:15px;font-weight:600}
+th{font-size:14px}
+.screenshots-label,.section-label{font-size:16px;font-weight:600;color:var(--cream)}

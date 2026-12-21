@@ -30,7 +30,7 @@
   var head=el('div',{'class':'menu-head'});
   var close=el('button',{'class':'menu-close',type:'button','aria-label':'Close menu'});
   close.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  head.appendChild(el('a',{href:'/','class':'menu-home'},'Data Etude Studios'));head.appendChild(close);panel.appendChild(head);
+  var hm=el('a',{href:'/','class':'menu-home'});hm.innerHTML='Data Etude <span class="brand-pk">Studios</span>';head.appendChild(hm);head.appendChild(close);panel.appendChild(head);
   var list=el('div',{'class':'menu-list'});panel.appendChild(list);
   GROUPS.forEach(function(g){
     var d=el('details',{'class':'menu-group'});
