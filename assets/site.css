@@ -226,3 +226,13 @@ td.sym,.gs,.bpm{color:var(--pink)!important}
 .menu-foot{display:flex;flex-direction:column;gap:12px;padding:22px;font-size:15px}
 .menu-foot a{color:var(--grey)}.menu-foot a:hover{color:var(--cream)}
 @media (prefers-reduced-motion:reduce){.menu-panel,.menu-shade{transition:none}}
+/* Header: keep the name on one line on phones */
+.site-name{white-space:nowrap}
+.btn-ghost{flex-shrink:0}
+@media (max-width:480px){
+  .site-header .wrap{gap:12px}
+  .header-lead{gap:6px}
+  .site-name{font-size:15px;letter-spacing:.02em}
+  .site-header .btn-ghost{font-size:13px;padding:8px 12px}
+}
+@media (max-width:359px){.site-name{font-size:14px;letter-spacing:0}.site-header .btn-ghost{padding:7px 10px}}
