@@ -86,19 +86,12 @@ footer a:hover{color:#666;}
 <div class="doc-layout">
 <aside class="side"><div class="side-label">Pads Loop Lab</div><nav aria-label="Pads Loop Lab pages"><a href="/pads-lab/guide" aria-current="page">Full guide</a><a href="/pads-lab/drums">Drums</a><a href="/pads-lab/chords">Chords</a><a href="/pads-lab/melody-loops">Melody Loops</a><a href="/pads-lab/samples">Sample Pads</a><a href="/pads-lab/settings">Themes &amp; Settings</a></nav></aside>
 <main>
-<div class="toc">
-  <div class="toc-label">Contents</div>
-  <a href="#melody">🎵 Melody Loops</a>
-  <a href="#chords">🎶 Chords</a>
-  <a href="#drums">🥁 Drums</a>
-  <a href="#samples">🔊 Sample Pads</a>
-  <a href="#settings">⚙️ Settings</a>
-</div>
+<div class="jumpbar" id="secbar"><div class="pills" id="pills" role="navigation" aria-label="Guide sections"><a href="#melody" data-sec="melody">Melody Loops</a><a href="#chords" data-sec="chords">Chords</a><a href="#drums" data-sec="drums">Drums</a><a href="#samples" data-sec="samples">Sample Pads</a><a href="#settings" data-sec="settings">Settings</a></div></div>
 
 <div class="highlight"><p>Melody Loops, Chords and Sample Pads all share one recording environment — the same 8 loop slots, the same Save/Library, even the same pad tone. Record a chord loop on the Chords page, switch to Melody Loops, and it's sitting right there ready to play alongside whatever you record next.</p></div>
 
 <div class="section" id="melody">
-  <div class="section-head"><span class="icon">🎵</span><h2>Melody Loops</h2></div>
+  <div class="section-head"><h2>Melody Loops</h2></div>
   <p>Chord-tone pads for improvising melodies — tap in time with a chord progression and every pad stays musically in key.</p>
   <h3>Melody Pads</h3>
   <p>The pad grid always plays notes belonging to the current chord, so anything you tap fits. Choose 8 or 12 pads for a wider range.</p>
@@ -131,7 +124,7 @@ footer a:hover{color:#666;}
 </div>
 
 <div class="section" id="chords">
-  <div class="section-head"><span class="icon">🎶</span><h2>Chords</h2></div>
+  <div class="section-head"><h2>Chords</h2></div>
   <p>Every diatonic chord of the current key across 8 or 12 pads — play them live, record your own chord loop, or loop a built-in progression.</p>
   <h3>Chord Pads</h3>
   <p>Pads 1–7 are the seven diatonic triads of the current key (I through vii°), coloured by root note. An 8th pad repeats the tonic an octave up. Switch to 12-pad mode to add the II–V chords an octave up as well.</p>
@@ -165,7 +158,7 @@ footer a:hover{color:#666;}
 </div>
 
 <div class="section" id="drums">
-  <div class="section-head"><span class="icon">🥁</span><h2>Drums</h2></div>
+  <div class="section-head"><h2>Drums</h2></div>
   <p>A full 12-pad drum kit combined with four ready-made patterns you can loop hands-free, or tap the pads yourself over the top.</p>
   <h3>Patterns</h3>
   <p>Choose from four built-in patterns — Simple, Disco, Rock and Breakdown. Tap one to start looping; tap the same one again to stop cleanly at the end of the bar. Switching patterns mid-loop queues the change to land exactly on the next bar.</p>
@@ -186,7 +179,7 @@ footer a:hover{color:#666;}
 </div>
 
 <div class="section" id="samples">
-  <div class="section-head"><span class="icon">🔊</span><h2>Sample Pads</h2></div>
+  <div class="section-head"><h2>Sample Pads</h2></div>
   <p>Start with a blank grid of 8 or 12 pads. Fill each one with your own recording, an imported audio file, or a sound from the built-in library, then perform and loop with them alongside Melody Loops and Chords.</p>
   <h3>Adding a Sound</h3>
   <p>Hold any empty pad to open Add Sound, with three ways to fill it:</p>
@@ -220,7 +213,7 @@ footer a:hover{color:#666;}
 </div>
 
 <div class="section" id="settings">
-  <div class="section-head"><span class="icon">⚙️</span><h2>Settings</h2></div>
+  <div class="section-head"><h2>Settings</h2></div>
   <p>Open settings by tapping the gear icon in the top right corner of any page.</p>
   <h3>Themes</h3>
   <ul class="guide">
@@ -243,5 +236,7 @@ footer a:hover{color:#666;}
 </div>
 <footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/pads-lab/guide">Full Guide</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
 <script>(function(){var a=document.querySelector(".side nav a[aria-current]");if(a&&window.innerWidth<=860){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2;}})();</script>
+<button class="totop" id="totop" aria-label="Back to top">&#8593;</button>
+<script src="/assets/jumpbar.js"></script>
 </body>
 </html>
