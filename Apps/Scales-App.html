@@ -5714,9 +5714,11 @@ function glossSearch(q){
     names=names.map(glossNorm);
     if(names.some(function(x){return x===n||x.indexOf(n)===0;}))a.push(e);
     else if(names.some(function(x){return x.indexOf(n)>=0;}))b.push(e);
-    else if(n.length>=3&&(' '+glossNorm(e.m+' '+(e.x||''))).indexOf(' '+n)>=0)c.push(e);
+    // Descriptions are searched at every length (word starts only), so typing another letter can only narrow the list.
+    else if((' '+glossNorm(e.m+' '+(e.x||''))).indexOf(' '+n)>=0)c.push(e);
   });
-  return a.concat(b,c);
+  var r=a.concat(b,c);r.nameHits=a.length+b.length;
+  return r;
 }
 function glossRecentGet(){try{var r=JSON.parse(localStorage.getItem('psl_gloss_recent')||'[]');return Array.isArray(r)?r:[];}catch(e){return[];}}
 function glossRecentAdd(t){
@@ -5918,7 +5920,11 @@ function buildGlossaryPage(){
     var res=glossSearch(q);
     if(!res.length){content.appendChild(el('div',{style:{fontSize:'0.78rem',color:'var(--sub)',padding:'20px 4px',textAlign:'center'}},'Nothing found for “'+q.trim()+'”'));return;}
     content.appendChild(lbl(res.length+(res.length===1?' RESULT':' RESULTS')));
-    res.forEach(function(e){content.appendChild(card(e,true));});
+    res.forEach(function(e,i){
+      // terms that only mention the search in their description come after a divider, so it's clear why they're here
+      if(i===res.nameHits)content.appendChild(lbl(i?'ALSO MENTIONED IN':'MENTIONED IN'));
+      content.appendChild(card(e,true));
+    });
   }
 
   function render(){
