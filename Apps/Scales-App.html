@@ -206,10 +206,12 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 .tr-btn.active{color:var(--active-color);background:var(--active-bg);}
 .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-0.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 /* play button in the play bar (also used on the circle of fifths screen): outline circle, icon centred */
-.tr-btn[data-role=play]{border-radius:50%;border:1.5px solid currentColor;padding:0;box-sizing:border-box;}
+/* play and loop: a matching pair of 30px circles with a little room between them */
+.tr-btn[data-role=play],.tr-btn[aria-label=Loop]{width:30px;height:30px;font-size:0.85rem;border-radius:50%;}
+.tr-btn[data-role=play]{border:1.5px solid currentColor;padding:0;box-sizing:border-box;}
 .tr-btn[data-role=play] svg{margin:0;}
 .tr-btn[data-role=play].active{background:transparent;}
-.tr-btn.loop-active{color:#e8c060;background:rgba(232,192,96,0.18);border-radius:10px;}
+.tr-btn.loop-active{color:#e8c060;background:rgba(232,192,96,0.18);border-radius:50%;}
 .tr-sep{width:1px;height:18px;background:var(--border);margin:0 3px;flex-shrink:0;}
 .bpm-wrap{display:flex;align-items:center;gap:4px;}
 .bpm-wrap input[type=range]{width:60px;accent-color:#7ec8a0;cursor:pointer;}
@@ -7746,7 +7748,7 @@ function buildUI(){
   };
 
   // Row 1: ▶ ↻ | [Both on top, RH LH below] | [slider + BPM aligned with Both]
-  var transRow1=el('div',{style:{display:'flex',alignItems:'center',gap:'2px'}});
+  var transRow1=el('div',{style:{display:'flex',alignItems:'center',gap:'8px',padding:'0 2px'}});
 
   // Play / Stop
   var tPlay=el('button',{cls:'tr-btn','data-role':'play','aria-label':'Play or stop'});tPlay.innerHTML=MT_PLAY_SVG;
