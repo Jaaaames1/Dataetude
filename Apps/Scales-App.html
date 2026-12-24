@@ -82,7 +82,7 @@ html[data-theme=light] .metro-play-btn.active{background:#124d33;border-color:#1
 html[data-theme=light] .metro-dot{background:#DDD7CC;}
 html[data-theme=light] .tr-btn{color:#625D55;}
 html[data-theme=light] .tr-btn[data-role=play]{color:#17603F;}
-html[data-theme=light] .tr-btn[data-role=play].active{color:#17603F;background:var(--active-bg);}
+html[data-theme=light] .tr-btn[data-role=play].active{color:#17603F;background:transparent;}
 html[data-theme=light] .metro-dot.beat{background:#6fa58a;}
 html[data-theme=light] .tog-slider,html[data-theme=light] .tog-slider-sm{background:#8A8378;}
 html[data-theme=light] .tog-wrap input:checked+.tog-slider,html[data-theme=light] .tog-wrap-sm input:checked+.tog-slider-sm{background:#17603F;}
@@ -205,6 +205,10 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 .tr-btn:hover{background:var(--ov-bg);color:rgba(200,220,240,0.9);}
 .tr-btn.active{color:var(--active-color);background:var(--active-bg);}
 .ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-0.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+/* play button in the play bar (also used on the circle of fifths screen): outline circle, icon centred */
+.tr-btn[data-role=play]{border-radius:50%;border:1.5px solid currentColor;padding:0;box-sizing:border-box;}
+.tr-btn[data-role=play] svg{margin:0;}
+.tr-btn[data-role=play].active{background:transparent;}
 .tr-btn.loop-active{color:#e8c060;background:rgba(232,192,96,0.18);border-radius:10px;}
 .tr-sep{width:1px;height:18px;background:var(--border);margin:0 3px;flex-shrink:0;}
 .bpm-wrap{display:flex;align-items:center;gap:4px;}
