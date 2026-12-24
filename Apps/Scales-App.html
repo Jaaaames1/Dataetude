@@ -1372,8 +1372,14 @@ var ICON_PATHS={
   bin:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>'
 };
 function icon(n,sz){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"'+(sz?' style="width:'+sz+';height:'+sz+'"':'')+'>'+ICON_PATHS[n]+'</svg>';}
+// Android app only: dark clock and battery icons on the Light theme, white on the others
+function applySystemBars(){
+  try{var SB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SystemBars;
+    if(SB&&SB.setLight){var p=SB.setLight({light:SETTINGS.theme==='light'});if(p&&p.catch)p.catch(function(){});}}catch(e){}
+}
 function applyTheme(){
   applyFont();
+  applySystemBars();
   document.documentElement.setAttribute('data-theme',SETTINGS.theme);
   setTimeout(hcGuardApply,0);
   var t=THEME_VARS[SETTINGS.theme]||THEME_VARS.dark;
