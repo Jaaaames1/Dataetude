@@ -330,3 +330,13 @@ th{font-size:14px}
 
 button,input,select,textarea{font-family:inherit}
 #cof-demo svg text{font-family:'Liberation Sans',Arial,Helvetica,sans-serif}
+
+/* Help-page headings: a hairline and short pink bar mark each section; subheadings get a pink edge */
+main.doc h2{position:relative;padding-top:20px;margin-top:52px;border-top:1px solid rgba(247,241,225,.09)}
+main.doc h2::before{content:"";position:absolute;left:0;top:-2px;width:40px;height:3px;border-radius:2px;background:var(--pink)}
+main.doc > h2:first-child,main.doc > :first-child h2{margin-top:8px}
+main.doc h3{padding-left:12px;border-left:3px solid var(--pink);line-height:1.25;margin-top:30px}
+main.doc .section-head h2{border-top:none;padding-top:0;margin-top:0}
+main.doc .section-head h2::before{display:none}
+main.doc .section-head{position:relative;margin-top:56px}
+main.doc .section-head::after{content:"";position:absolute;left:0;bottom:-2px;width:40px;height:3px;border-radius:2px;background:var(--pink)}
