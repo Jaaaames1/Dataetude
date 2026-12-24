@@ -1246,7 +1246,7 @@ var THEME_VARS={
     descBg:'rgba(200,100,100,0.25)',descColor:'#d87070',descBorder:'rgba(200,100,100,0.5)',
     relBorder:'rgba(240,196,60,.2)',parBorder:'rgba(80,140,240,.2)',kcBorder:'rgba(160,100,240,.2)',
     cycleBorder:'rgba(167,139,250,0.4)'},
-  hc:{bg:'#000000',sbBg:'#000000',mainBg:'#000000',text:'#ffff00',subText:'#ffcc00',
+  hc:{hdrTitle:'#ffff00',bg:'#000000',sbBg:'#000000',mainBg:'#000000',text:'#ffff00',subText:'#ffcc00',
     faint:'rgba(255,255,0,0.06)',border:'rgba(255,255,0,0.3)',
     ovBg:'rgba(255,255,0,0.06)',ovBorder:'rgba(255,255,0,0.25)',selRowBg:'rgba(255,255,0,0.1)',
     wKey:'linear-gradient(180deg,#ffffff 0%,#f0f0f0 100%)',wBorder:'#000',noteNum:'#000000',
@@ -1255,7 +1255,7 @@ var THEME_VARS={
     descBg:'rgba(255,120,120,0.25)',descColor:'#ff6b6b',descBorder:'rgba(255,120,120,0.6)',
     relBorder:'rgba(240,196,60,.2)',parBorder:'rgba(80,140,240,.2)',kcBorder:'rgba(160,100,240,.2)',
     cycleBorder:'rgba(167,139,250,0.4)'},
-  light:{bg:'#f0eff8',sbBg:'#e8e7f4',mainBg:'#f8f7fe',text:'#1a1820',subText:'#555',
+  light:{hdrTitle:'#3a3846',bg:'#f0eff8',sbBg:'#e8e7f4',mainBg:'#f8f7fe',text:'#1a1820',subText:'#555',
     faint:'rgba(0,0,0,0.02)',border:'rgba(0,0,0,0.22)',
     ovBg:'transparent',ovBorder:'rgba(0,0,0,0.22)',selRowBg:'rgba(0,0,0,0.06)',
     wKey:'linear-gradient(180deg,#ffffff 0%,#f0f0f0 100%)',wBorder:'#ccc',noteNum:'#999',
@@ -1265,6 +1265,9 @@ var THEME_VARS={
     relBorder:'rgba(200,150,20,.55)',parBorder:'rgba(50,100,220,.5)',kcBorder:'rgba(130,60,220,.5)',
     cycleBorder:'rgba(130,60,220,.55)'}
 };
+// Metronome play/stop drawn as shapes so they sit dead centre in the circle (text symbols sit off-centre in some fonts)
+var MT_PLAY_SVG='<svg viewBox="0 0 18 18" width="0.95em" height="0.95em" aria-hidden="true" style="display:block"><path d="M5 2.5 L15.5 9 L5 15.5 Z" fill="currentColor"/></svg>';
+var MT_STOP_SVG='<svg viewBox="0 0 18 18" width="0.8em" height="0.8em" aria-hidden="true" style="display:block"><rect x="3" y="3" width="12" height="12" rx="1.5" fill="currentColor"/></svg>';
 function applyTheme(){
   applyFont();
   var t=THEME_VARS[SETTINGS.theme]||THEME_VARS.dark;
@@ -1278,6 +1281,7 @@ function applyTheme(){
   s.setProperty('--note-num',t.noteNum);s.setProperty('--kb-bg',t.kbBg);
   s.setProperty('--hdr-bg',t.hdrBg||t.sbBg);
   s.setProperty('--hdr-label',t.hdrLabel||t.subText);
+  s.setProperty('--hdr-title',t.hdrTitle||'#aaa'); // Metronome / Glossary page titles in the header
   s.setProperty('--active-bg',t.activeBg||'var(--active-bg)');
   s.setProperty('--active-color',t.activeColor||'var(--active-color)');
   s.setProperty('--active-border',t.activeBorder||'var(--active-border)');
@@ -2616,7 +2620,7 @@ function mtToggle(){
 function mtSetUI(){
   if(UI.mtrPlayBtn){
     UI.mtrPlayBtn.className='metro-play-btn'+(MT.active?' active':'');
-    UI.mtrPlayBtn.textContent=MT.active?'\u23F9':'\u25B6';
+    UI.mtrPlayBtn.innerHTML=MT.active?MT_STOP_SVG:MT_PLAY_SVG;
   }
 }
 
@@ -2658,7 +2662,7 @@ function buildMetroPage(){
 
   // Play + tap
   var ctrlRow=el('div',{style:{display:'flex',gap:'20px',alignItems:'center',justifyContent:'center'}});
-  UI.mtrPlayBtn=el('button',{cls:'metro-play-btn'},'\u25B6');
+  UI.mtrPlayBtn=el('button',{cls:'metro-play-btn','aria-label':'Play or stop'});UI.mtrPlayBtn.innerHTML=MT_PLAY_SVG;
   UI.mtrPlayBtn.onclick=mtToggle;
   ctrlRow.appendChild(UI.mtrPlayBtn);
   var tapBtn=el('button',{cls:'metro-tap-btn'},'TAP TEMPO');
@@ -7067,7 +7071,7 @@ function buildUI(){
   var titleWrap=el('div',{style:{position:'relative'}});
   UI.title=el('div',{style:{fontFamily:JF,fontSize:'1rem',fontWeight:'700',color:color,letterSpacing:'0.03em',lineHeight:'1.2'}},sName());
   UI.notes=el('div',{style:{display:'flex',gap:'4px',flexWrap:'nowrap',marginTop:'4px',lineHeight:'1.3'}});
-  UI.metroTitle=el('div',{style:{fontFamily:JF,fontSize:'1rem',fontWeight:'700',color:'#aaa',letterSpacing:'0.03em',lineHeight:'1.2',position:'absolute',top:'0',left:'0',visibility:'hidden'}},'Metronome');
+  UI.metroTitle=el('div',{style:{fontFamily:JF,fontSize:'1rem',fontWeight:'700',color:'var(--hdr-title)',letterSpacing:'0.03em',lineHeight:'1.2',position:'absolute',top:'0',left:'0',visibility:'hidden'}},'Metronome');
   titleWrap.appendChild(UI.title);
   titleWrap.appendChild(UI.notes);
   titleWrap.appendChild(UI.metroTitle);
