@@ -291,11 +291,11 @@ th{font-size:14px}
 
 /* 4. Shimmer: one slow sweep of light across "Free forever" when it comes into view */
 @supports (-webkit-background-clip:text) or (background-clip:text){
-  .shimmer{background:linear-gradient(105deg,var(--cream) 0%,var(--cream) 42%,#FFFFFF 47%,#FFE3EC 50%,#FFFFFF 53%,var(--cream) 58%,var(--cream) 100%);
-    background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .shimmer{background:linear-gradient(100deg,var(--cream) 0%,var(--cream) 34%,#F9B0C8 44%,#FFF4F8 50%,#F9B0C8 56%,var(--cream) 66%,var(--cream) 100%);
+    background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .shimmer span{-webkit-text-fill-color:var(--pink)}
-  .shimmer.shine{animation:shine 2.4s cubic-bezier(.4,0,.2,1) 1}
-  .free-line.shimmer{background-image:linear-gradient(105deg,var(--grey) 0%,var(--grey) 42%,#F7F1E1 50%,var(--grey) 58%,var(--grey) 100%)}
+  .shimmer.shine{animation:shine 2.2s cubic-bezier(.45,0,.25,1) 1}
+  .free-line.shimmer{background-image:linear-gradient(100deg,var(--grey) 0%,var(--grey) 34%,#F9B0C8 44%,#FFF4F8 50%,#F9B0C8 56%,var(--grey) 66%,var(--grey) 100%)}
 }
 @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 
@@ -306,3 +306,17 @@ th{font-size:14px}
 }
 .big .shimmer{color:var(--cream)}.big .shimmer span{color:var(--pink)}
 .menu-panel{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;border-bottom:none!important}
+/* Screenshot viewer */
+.screenshot-item img,.shots img{cursor:zoom-in;transition:transform .25s ease,border-color .25s ease}
+.screenshot-item img:hover,.shots img:hover{transform:translateY(-3px);border-color:rgba(249,176,200,.45)}
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(5,4,9,.94);display:flex;align-items:center;justify-content:center;
+  padding:64px 16px 48px;cursor:zoom-out;animation:lbfade .2s ease both}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;cursor:default;animation:lbzoom .25s cubic-bezier(.2,.7,.2,1) both}
+.lb-close{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(247,241,225,.2);
+  background:rgba(24,23,31,.9);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb-close:hover{color:var(--pink);border-color:rgba(249,176,200,.5)}
+.lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:var(--grey);font-size:14px;pointer-events:none}
+.lb-open body{overflow:hidden}
+@keyframes lbfade{from{opacity:0}to{opacity:1}}
+@keyframes lbzoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lightbox,.lightbox img{animation:none}.screenshot-item img,.shots img{transition:none}}

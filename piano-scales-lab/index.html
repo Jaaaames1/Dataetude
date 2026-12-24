@@ -127,7 +127,7 @@ footer a:hover{color:#666;}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/josefin-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261224b">
+<link rel="stylesheet" href="/assets/site.css?v=20261224c">
 <link rel="icon" type="image/png" href="/assets/icon-192.png">
 <meta name="theme-color" content="#0C0B12">
 </head>
@@ -201,75 +201,8 @@ footer a:hover{color:#666;}
 
 <footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
 
-<script>
-(function(){
-  var imgs=Array.from(document.querySelectorAll('.screenshot-item img'));
-  var current=0;
-  var lb=null,lbImg=null,lbCounter=null;
-
-  function open(idx){
-    current=idx;
-    if(!lb){
-      lb=document.createElement('div');
-      lb.className='lightbox';
-      lbImg=document.createElement('img');
-      lbCounter=document.createElement('div');
-      lbCounter.style.cssText='position:absolute;bottom:20px;left:50%;transform:translateX(-50%);'+
-        'color:rgba(255,255,255,0.5);font-size:0.8rem;font-family:sans-serif;pointer-events:none;';
-      lb.appendChild(lbImg);
-      lb.appendChild(lbCounter);
-      document.body.appendChild(lb);
-      // Phone back button closes the screenshot instead of leaving the page
-      try{history.pushState({lightbox:1},'');}catch(e){}
-
-      // Close on background tap (not on image)
-      lb.addEventListener('click',function(e){if(e.target===lb)close();});
-
-      // Swipe handling
-      var startX=0,startY=0;
-      lb.addEventListener('touchstart',function(e){
-        startX=e.touches[0].clientX;startY=e.touches[0].clientY;
-      },{passive:true});
-      lb.addEventListener('touchend',function(e){
-        var dx=e.changedTouches[0].clientX-startX;
-        var dy=e.changedTouches[0].clientY-startY;
-        if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){
-          if(dx<0)nav(1);else nav(-1);
-        } else if(Math.abs(dy)>80&&dx<20){
-          close();
-        }
-      },{passive:true});
-
-      // Arrow keys on desktop
-      document.addEventListener('keydown',function(e){
-        if(!lb||!lb.parentNode)return;
-        if(e.key==='ArrowRight')nav(1);
-        else if(e.key==='ArrowLeft')nav(-1);
-        else if(e.key==='Escape')close();
-      });
-    }
-    lbImg.src=imgs[current].src;
-    lbImg.alt=imgs[current].alt;
-    lbCounter.textContent=(current+1)+' / '+imgs.length;
-  }
-
-  function nav(dir){
-    current=(current+dir+imgs.length)%imgs.length;
-    open(current);
-  }
-
-  function close(fromBack){
-    if(lb&&lb.parentNode){lb.parentNode.removeChild(lb);lb=null;
-      if(!fromBack&&history.state&&history.state.lightbox){try{history.back();}catch(e){}}}
-  }
-  window.addEventListener('popstate',function(){if(lb)close(true);});
-
-  imgs.forEach(function(img,i){
-    img.addEventListener('click',function(){open(i);});
-  });
-})();
-</script>
-<script src="/assets/menu.js?v=20261224b"></script>
-<script src="/assets/motion.js?v=20261224b"></script>
+<script src="/assets/lightbox.js?v=20261224c"></script>
+<script src="/assets/menu.js?v=20261224c"></script>
+<script src="/assets/motion.js?v=20261224c"></script>
 </body>
 </html> 
