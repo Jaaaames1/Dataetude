@@ -624,7 +624,7 @@ function _releaseWakeLock(){
 function _updateWakeBtn(){
   if(UI.wakeBtn){
     UI.wakeBtn.className='wake-btn'+(_wakeActive?' active':'');
-    UI.wakeBtn.title=_wakeActive?'Screen stay-on: ON — tap to disable':'Keep screen on';
+    UI.wakeBtn.title=_wakeActive?'Screen stays on. Tap to turn off':'Keep screen on';
   }
 }
 
@@ -1080,42 +1080,42 @@ function chordNotes(sem,stType,deg,q){
 }
 var PROGRESSIONS={
   'Major':[
-    {genre:'Pop / Rock — the most used progression ever',        steps:[0,4,5,3]},
-    {genre:'Modern Pop — IV I vi V, uplifting',                   steps:[3,0,5,4]},
-    {genre:'Modern Pop — vi IV I V, darker feel',            steps:[5,3,0,4]},
-    {genre:'Blues / Classical — I IV V turnaround',             steps:[0,3,4,0]},
-    {genre:'50s / Doo-wop — timeless classic pop',              steps:[0,5,3,4]},
-    {genre:'Jazz — ii V I, the fundamental jazz cadence',       steps:[1,4,0]},
-    {genre:'Canon — Pachelbel\'s descending bass line',         steps:[0,4,5,2,3,0,3,4]},
-    {genre:'Country / Folk — I IV I V',                         steps:[0,3,0,4]},
-    {genre:'Anthem — big build, stadium feel',                  steps:[0,3,5,4]},
-    {genre:'Gospel — I iii IV V',                               steps:[0,2,3,4]},
-    {genre:'Soul / R&B — I vi ii V',                            steps:[0,5,1,4]},
-    {genre:'Rock & Roll — I V IV I, vintage vibes',              steps:[0,4,3,0]},
-    {genre:'Soulful — I IV ii V',                                steps:[0,3,1,4]},
-    {genre:'Dreamy — I iii vi IV',                                steps:[0,2,5,3]},
-    {genre:'Reflective — vi I vi V',                              steps:[5,0,5,4]},
+    {genre:'Pop / Rock: the most used progression ever',        steps:[0,4,5,3]},
+    {genre:'Modern Pop: IV I vi V, uplifting',                   steps:[3,0,5,4]},
+    {genre:'Modern Pop: vi IV I V, darker feel',            steps:[5,3,0,4]},
+    {genre:'Blues / Classical: I IV V turnaround',             steps:[0,3,4,0]},
+    {genre:'50s / Doo-wop: timeless classic pop',              steps:[0,5,3,4]},
+    {genre:'Jazz: ii V I, the fundamental jazz cadence',       steps:[1,4,0]},
+    {genre:'Canon: Pachelbel\'s descending bass line',         steps:[0,4,5,2,3,0,3,4]},
+    {genre:'Country / Folk: I IV I V',                         steps:[0,3,0,4]},
+    {genre:'Anthem: big build, stadium feel',                  steps:[0,3,5,4]},
+    {genre:'Gospel: I iii IV V',                               steps:[0,2,3,4]},
+    {genre:'Soul / R&B: I vi ii V',                            steps:[0,5,1,4]},
+    {genre:'Rock & Roll: I V IV I, vintage vibes',              steps:[0,4,3,0]},
+    {genre:'Soulful: I IV ii V',                                steps:[0,3,1,4]},
+    {genre:'Dreamy: I iii vi IV',                                steps:[0,2,5,3]},
+    {genre:'Reflective: vi I vi V',                              steps:[5,0,5,4]},
   ],
   'Natural Minor':[
-    {genre:'Rock minor — i VII VI VII',                          steps:[0,6,5,6]},
-    {genre:'Classic minor vamp — i iv VII III',                 steps:[0,3,6,2]},
-    {genre:'Cinematic / Epic — i VI III VII',                   steps:[0,5,2,6]},
-    {genre:'Andalusian-style descent — i VII VI v',           steps:[0,6,5,4]},
-    {genre:'Dramatic — i VI VII i, film score tension',         steps:[0,5,6,0]},
-    {genre:'Descending minor — i III VII VI',                   steps:[0,2,6,5]},
-    {genre:'Minor pop — i VI iv VII',                           steps:[0,5,3,6]},
-    {genre:'Ballad — i III VII iv',                             steps:[0,2,6,3]},
-    {genre:'Metal build — VI VII i',                            steps:[5,6,0]},
-    {genre:'Classical minor — i iv v i, formal cadence',        steps:[0,3,4,0]},
+    {genre:'Rock minor: i VII VI VII',                          steps:[0,6,5,6]},
+    {genre:'Classic minor vamp: i iv VII III',                 steps:[0,3,6,2]},
+    {genre:'Cinematic / Epic: i VI III VII',                   steps:[0,5,2,6]},
+    {genre:'Andalusian-style descent: i VII VI v',           steps:[0,6,5,4]},
+    {genre:'Dramatic: i VI VII i, film score tension',         steps:[0,5,6,0]},
+    {genre:'Descending minor: i III VII VI',                   steps:[0,2,6,5]},
+    {genre:'Minor pop: i VI iv VII',                           steps:[0,5,3,6]},
+    {genre:'Ballad: i III VII iv',                             steps:[0,2,6,3]},
+    {genre:'Metal build: VI VII i',                            steps:[5,6,0]},
+    {genre:'Classical minor: i iv v i, formal cadence',        steps:[0,3,4,0]},
   ],
   'Harmonic Minor':[
-    {genre:'Classical drama — i iv V i (Bach, Mozart)',         steps:[0,3,4,0]},
-    {genre:'Flamenco / Spanish — i VI V i',                     steps:[0,5,4,0]},
-    {genre:'Neo-classical — i vii° V i (Baroque)',              steps:[0,6,4,0]},
-    {genre:'Gypsy / Eastern European — i V i VI',               steps:[0,4,0,5]},
-    {genre:'Hungarian minor feel — i iv vii° III+',             steps:[0,3,6,2]},
-    {genre:'Romantic — i VI III+ V',                            steps:[0,5,2,4]},
-    {genre:'Dramatic resolve — i VII° V i',                     steps:[0,6,4,0]},
+    {genre:'Classical drama: i iv V i (Bach, Mozart)',         steps:[0,3,4,0]},
+    {genre:'Flamenco / Spanish: i VI V i',                     steps:[0,5,4,0]},
+    {genre:'Neo-classical: i vii° V i (Baroque)',              steps:[0,6,4,0]},
+    {genre:'Gypsy / Eastern European: i V i VI',               steps:[0,4,0,5]},
+    {genre:'Hungarian minor feel: i iv vii° III+',             steps:[0,3,6,2]},
+    {genre:'Romantic: i VI III+ V',                            steps:[0,5,2,4]},
+    {genre:'Dramatic resolve: i VII° V i',                     steps:[0,6,4,0]},
   ],
 };
 
@@ -2686,7 +2686,7 @@ function buildMetroPage(){
   sigSec.appendChild(sigRow);
   // No Accent toggle sits naturally in the time signature section
   UI.mtrNoAccentBtn=el('button',{cls:'metro-noaccent-btn'+(MT.noAccent?' active':'')},'No Accent');
-  UI.mtrNoAccentBtn.title='Every beat sounds the same — no emphasis on beat 1';
+  UI.mtrNoAccentBtn.title='Every beat sounds the same, with no emphasis on beat 1';
   UI.mtrNoAccentBtn.onclick=function(){
     MT.noAccent=!MT.noAccent;
     UI.mtrNoAccentBtn.className='metro-noaccent-btn'+(MT.noAccent?' active':'');
@@ -2991,8 +2991,8 @@ function trStop(){
     var rm=midis(sem,S.scaleType,S.melodicDir,curRS(),curRE());
     var f=gf(S.tonic,S.scaleType,S.melodicDir);
     var lf=f?f.lh:[],rf=f?f.rh:[];
-    if(UI.lhKb){UI.lhKb.upd(lm,lf,lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+name;}
-    if(UI.rhKb){UI.rhKb.upd(rm,rf,rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+name;}
+    if(UI.lhKb){UI.lhKb.upd(lm,lf,lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+name;}
+    if(UI.rhKb){UI.rhKb.upd(rm,rf,rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+name;}
     if(UI.melBtns){
       ['ASC','DESC'].forEach(function(d){
         var b=UI.melBtns[d],on=d===S.melodicDir,asc=d==='ASC';
@@ -3035,8 +3035,8 @@ function trTick(){
       var _f=gf(S.tonic,'Melodic Minor',dir);
       var _lf=_f?_f.lh:[],_rf=_f?_f.rh:[];
       var _name=keyRoot(tRow().semitone,'Melodic Minor')+' Melodic Minor ('+(dir==='ASC'?'Asc':'Desc')+')';
-      if(UI.lhKb){UI.lhKb.upd(_lm,_lf,lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+_name;}
-      if(UI.rhKb){UI.rhKb.upd(_rm,_rf,rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+_name;}
+      if(UI.lhKb){UI.lhKb.upd(_lm,_lf,lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+_name;}
+      if(UI.rhKb){UI.rhKb.upd(_rm,_rf,rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+_name;}
       if(UI.melBtns){
         ['ASC','DESC'].forEach(function(d){
           var b=UI.melBtns[d],on=d===dir,asc2=d==='ASC';
@@ -3120,8 +3120,8 @@ function trTick(){
     if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
       UI.rebuildLhKeyboardDom();
     }
-    if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+sName();}
-    if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
+    if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+sName();}
+    if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+sName();}
     if(UI.updateScaleKcBtn)UI.updateScaleKcBtn();
     refreshScaleHeader();
     if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
@@ -3270,8 +3270,8 @@ function trTick(){
           if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
             UI.rebuildLhKeyboardDom();
           }
-          if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+sName();}
-          if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
+          if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+sName();}
+          if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+sName();}
           if(UI.updateScaleKcBtn)UI.updateScaleKcBtn();
           refreshScaleHeader();
           if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
@@ -4140,8 +4140,8 @@ function loadEditorScale(key,force){
     var dir=st==='Melodic Minor'?'ASC':(S.melodicDir||'ASC');
     FE.rhKb.upd(midis(sem,st,dir,RS,RE,2),FE.draft.rh,rhHi(),rhDk());
     FE.lhKb.upd(midis(sem,st,dir,LS,LE,2),FE.draft.lh,lhHi(),lhDk());
-    FE.rhKb.title.textContent='RIGHT HAND \u2014 '+_dispKey+' (tap key to cycle finger)';
-    FE.lhKb.title.textContent='LEFT HAND \u2014 '+_dispKey+' (tap key to cycle finger)';
+    FE.rhKb.title.textContent='RIGHT HAND \u00B7 '+_dispKey+' (tap key to cycle finger)';
+    FE.lhKb.title.textContent='LEFT HAND \u00B7 '+_dispKey+' (tap key to cycle finger)';
   }
 }
 
@@ -4227,7 +4227,7 @@ function buildSettingsSheet(){
   // Palette
   var palSec=el('div',{cls:'sett-section'});
   palSec.appendChild(el('div',{cls:'sett-label'},'Key Highlight Palette'));
-  palSec.appendChild(el('div',{style:{fontSize:'0.62rem',color:'var(--sub)',fontFamily:JF,marginBottom:'8px'}},'Left hand \u2014 Right hand colours'));
+  palSec.appendChild(el('div',{style:{fontSize:'0.62rem',color:'var(--sub)',fontFamily:JF,marginBottom:'8px'}},'Left hand and right hand colours'));
   var palGrid=el('div',{cls:'pal-grid'});
   var palBtns=[];
   PALETTES.forEach(function(p,pi){
@@ -4306,7 +4306,7 @@ function buildSettingsSheet(){
   var dkRow=el('div',{cls:'sett-row'});
   dkRow.appendChild(el('div',{},[
     el('div',{cls:'sett-name'},'Dark piano keys'),
-    el('div',{cls:'sett-note'},'Invert key colours — dark whites, bright highlights')
+    el('div',{cls:'sett-note'},'Invert key colours: dark whites, bright highlights')
   ]));
   var dkTogWrap=el('label',{cls:'tog-wrap'});
   var dkTogInp=el('input',{type:'checkbox'});
@@ -5108,7 +5108,7 @@ function showAllChordsOverlay(){
   var hdr=el('div',{style:{flexShrink:'0',display:'flex',alignItems:'center',justifyContent:'space-between',
     padding:'calc(10px + env(safe-area-inset-top)) 14px 8px',borderBottom:'1px solid var(--border)'}});
   var titleEl=el('div',{style:{fontFamily:JF,fontSize:'0.85rem',fontWeight:'700',color:'var(--text)',letterSpacing:'0.04em'}},
-    (MODE_TITLE[mode]||mode)+' chords — all 12 keys');
+    (MODE_TITLE[mode]||mode)+' chords in all 12 keys');
   hdr.appendChild(titleEl);
   var onResize=function(){layoutBody();renderRows();};
   var closing=false;
@@ -5133,7 +5133,7 @@ function showAllChordsOverlay(){
       letterSpacing:'0.04em',cursor:'pointer',whiteSpace:'nowrap'}},m.label);
     b.addEventListener('click',function(){
       mode=m.id;setModeVars();inv=Math.min(ALLC_GINV,invLabels.length-1);
-      titleEl.textContent=(MODE_TITLE[mode]||mode)+' chords \u2014 all 12 keys';
+      titleEl.textContent=(MODE_TITLE[mode]||mode)+' chords in all 12 keys';
       paintTypes();buildInvBar();renderRows();
     });
     typeBtns[m.id]=b;typeBar.appendChild(b);
@@ -6866,7 +6866,7 @@ function refreshChordPage(){
         var msgs=[];
         if(!title)msgs.push('Enter a title');
         if(missing>0)msgs.push(missing+' chord box'+(missing>1?'es':'')+' still empty');
-        saveMsg.textContent=msgs.join(' \u2014 ');
+        saveMsg.textContent=msgs.join('. ');
         saveMsg.style.display='block';
         return;
       }
@@ -7001,7 +7001,7 @@ function refreshChordPage(){
   // still correctly show the underlying scale name.
   var chordHeadingName=(CS.chordMode==='Major'||CS.chordMode==='Natural Minor')?
     (keyRoot(tRow().semitone,CS.chordMode)+' '+CS.chordMode):sName();
-  UI.chKb.title.textContent=chordHeadingName+' \u2014 Chords';
+  UI.chKb.title.textContent=chordHeadingName+' \u00B7 Chords';
   // Hide progressions for Dom7 and Dim7 — they don't have meaningful diatonic progressions
   var hideProgs=CS.chordMode==='dom7'||CS.chordMode==='dim7'||CS.chordMode==='dim'||CS.chordMode==='aug';
   if(UI.progSection)UI.progSection.style.display=hideProgs?'none':'';
@@ -7378,8 +7378,8 @@ function buildUI(){
   UI.mP=el('div',{style:{padding:'0',display:S.tab==='metro'?'block':'none',overflowY:'auto'}});
 
   // ── SCALES TAB ──
-  UI.rhKb=mkKb('RIGHT HAND \u2014 '+sName(),curRS(),curRE());
-  UI.lhKb=mkKb('LEFT HAND \u2014 '+sName(),curLS(),curLE());
+  UI.rhKb=mkKb('RIGHT HAND \u00B7 '+sName(),curRS(),curRE());
+  UI.lhKb=mkKb('LEFT HAND \u00B7 '+sName(),curLS(),curLE());
   UI.kP.appendChild(UI.rhKb.wrap);
   UI.kP.appendChild(UI.lhKb.wrap);
 
@@ -7405,7 +7405,7 @@ function buildUI(){
     var oldKb=UI.lhKb;
     var oldWrap=oldKb.wrap;
     var targetScrollLeft=KBS.sync?UI.rhKb.cv.scrollLeft:UI.lhKb.cv.scrollLeft;
-    var newKb=mkKb('LEFT HAND \\u2014 '+sName(),curLS(),curLE());
+    var newKb=mkKb('LEFT HAND \u00B7 '+sName(),curLS(),curLE());
     var row2=tRow(),sem2=row2.semitone;
     var lm2=midis(sem2,S.scaleType,S.melodicDir,curLS(),curLE());
     var f2=gf(S.tonic,S.scaleType,S.melodicDir);
@@ -7415,7 +7415,7 @@ function buildUI(){
     UI.lhKb=newKb;
     // Four octaves uses a wider right-hand range too: swap that keyboard the same way.
     if(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())){
-      var oldRh=UI.rhKb,newRh=mkKb('RIGHT HAND \u2014 '+sName(),curRS(),curRE());
+      var oldRh=UI.rhKb,newRh=mkKb('RIGHT HAND \u00B7 '+sName(),curRS(),curRE());
       var rm2=midis(sem2,S.scaleType,S.melodicDir,curRS(),curRE());
       newRh.upd(rm2,f2?f2.rh:[],rhHi(),rhDk());
       if(oldRh.wrap.parentNode)oldRh.wrap.parentNode.replaceChild(newRh.wrap,oldRh.wrap);
@@ -8379,7 +8379,7 @@ function buildUI(){
   stSlotHdr.appendChild(stSlotClear);
   stCycleSheet.appendChild(stSlotHdr);
   stCycleSheet.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.52rem',color:'var(--sub)',
-    opacity:'0.5',marginBottom:'8px'}},'played in order — tap a slot to select it, × to empty it'));
+    opacity:'0.5',marginBottom:'8px'}},'Played in order. Tap a slot to select it, or × to empty it.'));
   var stSlotGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(6,1fr)',
     gap:'5px',marginBottom:'14px'}});
   stCycleSheet.appendChild(stSlotGrid);
@@ -8458,7 +8458,7 @@ function buildUI(){
       return row;
     };
     hBox.appendChild(mkRow('Full Scale',
-      'Plays every note of the scale including the final root note, then moves to the next slot. Each scale is complete — the most natural way to practise.'));
+      'Plays every note of the scale including the final root note, then moves to the next slot. Each scale is played in full, the most natural way to practise.'));
     hBox.appendChild(mkRow('Pause Between Keys',
       'Adds 0 to 4 metronome clicks, one beat each, between slots. Gives you a moment to prepare before the next scale starts. Only available in Full Scale mode.'));
     hBox.appendChild(mkRow('Smooth Transition',
@@ -8652,8 +8652,8 @@ function buildUI(){
         if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
           UI.rebuildLhKeyboardDom();
         }
-        if(UI.lhKb){UI.lhKb.upd(midis(sem4,S.scaleType,dir4,curLS(),curLE()),f4?f4.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u2014 '+sName();}
-        if(UI.rhKb){UI.rhKb.upd(midis(sem4,S.scaleType,dir4,curRS(),curRE()),f4?f4.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u2014 '+sName();}
+        if(UI.lhKb){UI.lhKb.upd(midis(sem4,S.scaleType,dir4,curLS(),curLE()),f4?f4.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+sName();}
+        if(UI.rhKb){UI.rhKb.upd(midis(sem4,S.scaleType,dir4,curRS(),curRE()),f4?f4.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+sName();}
         refreshScaleHeader();updateTonicBtnStates();
         if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
       };
@@ -8918,7 +8918,7 @@ function buildUI(){
           else{
             confWrap.innerHTML='';
             confWrap.appendChild(el('div',{style:{fontSize:'0.78rem',color:'#f87',textAlign:'center'}},
-              '⚠ Save failed — storage may be full. Try deleting an old preset first.'));
+              '⚠ Save failed: storage may be full. Try deleting an old preset first.'));
           }
         };
         no.onclick=function(){confWrap.remove();};
@@ -8937,7 +8937,7 @@ function buildUI(){
         // preset could appear to save successfully and then simply not be
         // there on reload with no indication anything had gone wrong.
         var errEl=el('div',{style:{textAlign:'center',padding:'20px',fontFamily:JF,fontSize:'0.85rem',color:'#f87'}},
-          '⚠ Save failed — storage may be full. Try deleting an old preset first.');
+          '⚠ Save failed: storage may be full. Try deleting an old preset first.');
         m.box.appendChild(errEl);
       }
     };
@@ -9013,7 +9013,7 @@ function buildUI(){
             var newName=(inp.value||'').trim()||p.name;
             var arr=loadPresets();arr[i].name=newName;
             var ok=savePresets(arr);
-            if(!ok)alert('Rename failed — storage may be full.');
+            if(!ok)alert('Rename failed. Storage may be full.');
             renderList();
           }
           inp.addEventListener('blur',commitRename);
@@ -9043,7 +9043,7 @@ function buildUI(){
           yesD.onclick=function(){
             var arr=loadPresets();arr.splice(i,1);
             var ok=savePresets(arr);
-            if(!ok)alert('Delete failed — please try again.');
+            if(!ok)alert('Delete failed. Please try again.');
             renderList();
           };
           noD.onclick=function(){confRow.remove();card.style.border='1px solid var(--border)';};
@@ -9330,11 +9330,11 @@ function update(){
   // Keyboard highlighting
   if(UI.lhKb){
     UI.lhKb.upd(lm,lf,lhHi(),lhDk());
-    UI.lhKb.title.textContent='LEFT HAND \u2014 '+name;
+    UI.lhKb.title.textContent='LEFT HAND \u00B7 '+name;
   }
   if(UI.rhKb){
     UI.rhKb.upd(rm,rf,rhHi(),rhDk());
-    UI.rhKb.title.textContent='RIGHT HAND \u2014 '+name;
+    UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+name;
   }
 
   if(UI.gridBtns)TONICS.forEach(function(r){
@@ -9352,7 +9352,7 @@ function update(){
     'Major':              'W-W-H-W-W-W-H. Bright and uplifting.',
     'Natural Minor':      'W-H-W-W-H-W-W. Darker and melancholic.',
     'Harmonic Minor':     'W-H-W-W-H-A-H. Exotic sound via raised 7th.',
-    'Melodic Minor':      'Ascending: W-H-W-W-W-W-H — raised 6th and 7th eliminate a large interval gap, making the melody flow more naturally. Descending: W-H-W-W-H-W-W — reverts to natural minor, as this is not needed coming back down.',
+    'Melodic Minor':      'Ascending: W-H-W-W-W-W-H. The raised 6th and 7th remove a large interval gap, making the melody flow more naturally. Descending: W-H-W-W-H-W-W. It goes back to natural minor, as the raised notes aren\u2019t needed coming down.',
     'Major Arpeggio':     'Root, major 3rd, perfect 5th, over one, two or four octaves.',
     'Minor Arpeggio':     'Root, minor 3rd, perfect 5th, over one, two or four octaves.',
     'Dim 7 Arpeggio':     'Four notes, each a minor 3rd apart (root, minor 3rd, diminished 5th, diminished 7th), over one, two or four octaves. The same four notes work from any of them. Starting on a white key the fingering is the 1-2-3-4 pattern; starting on a black key the thumbs stay on white keys. Change it in the Fingering tab if your teacher\'s differs.',
@@ -9379,21 +9379,21 @@ function update(){
     UI.facts['Type'].textContent=S.scaleType;
     // Key signature — based on major key (relative minor shares the same)
     var KEY_SIG={
-      0:'C \u2014 no sharps or flats',
-      7:'G \u2014 1 sharp (F\u266f)',
-      2:'D \u2014 2 sharps (F\u266f C\u266f)',
-      9:'A \u2014 3 sharps (F\u266f C\u266f G\u266f)',
-      4:'E \u2014 4 sharps (F\u266f C\u266f G\u266f D\u266f)',
-      11:'B \u2014 5 sharps (F\u266f C\u266f G\u266f D\u266f A\u266f)',
-      1:'D\u266d \u2014 5 flats (B\u266d E\u266d A\u266d D\u266d G\u266d)',
-      8:'A\u266d \u2014 4 flats (B\u266d E\u266d A\u266d D\u266d)',
-      3:'E\u266d \u2014 3 flats (B\u266d E\u266d A\u266d)',
-      10:'B\u266d \u2014 2 flats (B\u266d E\u266d)',
-      5:'F \u2014 1 flat (B\u266d)'
+      0:'C: no sharps or flats',
+      7:'G: 1 sharp (F\u266f)',
+      2:'D: 2 sharps (F\u266f C\u266f)',
+      9:'A: 3 sharps (F\u266f C\u266f G\u266f)',
+      4:'E: 4 sharps (F\u266f C\u266f G\u266f D\u266f)',
+      11:'B: 5 sharps (F\u266f C\u266f G\u266f D\u266f A\u266f)',
+      1:'D\u266d: 5 flats (B\u266d E\u266d A\u266d D\u266d G\u266d)',
+      8:'A\u266d: 4 flats (B\u266d E\u266d A\u266d D\u266d)',
+      3:'E\u266d: 3 flats (B\u266d E\u266d A\u266d)',
+      10:'B\u266d: 2 flats (B\u266d E\u266d)',
+      5:'F: 1 flat (B\u266d)'
     };
     // Semitone 6 depends on sharp vs flat side
-    var KEY_SIG_6_SHARP='F\u266f \u2014 6 sharps (F\u266f C\u266f G\u266f D\u266f A\u266f E\u266f)';
-    var KEY_SIG_6_FLAT='G\u266d \u2014 6 flats (B\u266d E\u266d A\u266d D\u266d G\u266d C\u266d)';
+    var KEY_SIG_6_SHARP='F\u266f: 6 sharps (F\u266f C\u266f G\u266f D\u266f A\u266f E\u266f)';
+    var KEY_SIG_6_FLAT='G\u266d: 6 flats (B\u266d E\u266d A\u266d D\u266d G\u266d C\u266d)';
     // Sharp side tonics at semitone 6 context: F#, C#, G#, D#, A#
     var sharpSideLabels=['F\u266f','C\u266f','G\u266f','D\u266f','A\u266f','F\u266f/G\u266d'];
     var majorSem=sem;
@@ -9402,9 +9402,9 @@ function update(){
     }
     var keySigText;
     if(majorSem===6&&S.scaleType.indexOf('Minor')>=0){
-      keySigText='G\u266d \u2014 6 flats (B\u266d E\u266d A\u266d D\u266d G\u266d C\u266d)';
+      keySigText='G\u266d: 6 flats (B\u266d E\u266d A\u266d D\u266d G\u266d C\u266d)';
     } else if(majorSem===6){
-      keySigText='F\u266f \u2014 6 sharps (F\u266f C\u266f G\u266f D\u266f A\u266f E\u266f)';
+      keySigText='F\u266f: 6 sharps (F\u266f C\u266f G\u266f D\u266f A\u266f E\u266f)';
     } else {
       keySigText=KEY_SIG[majorSem]||'';
     }
