@@ -21,7 +21,7 @@
   function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
 
   var btn=el('button',{'class':'menu-btn',type:'button','aria-label':'Open menu','aria-expanded':'false','aria-controls':'site-menu'});
-  btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  btn.innerHTML='<svg class="burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>';
   var lead=el('div',{'class':'header-lead'});wrap.insertBefore(lead,wrap.firstChild);
   lead.appendChild(btn);lead.appendChild(wrap.querySelector('.site-name'));
 
@@ -29,8 +29,8 @@
   var panel=el('nav',{'class':'menu-panel',id:'site-menu','aria-label':'Site menu',hidden:''});
   var head=el('div',{'class':'menu-head'});
   var close=el('button',{'class':'menu-close',type:'button','aria-label':'Close menu'});
-  close.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  var hm=el('a',{href:'/','class':'menu-home'});hm.innerHTML='Data Etude <span class="brand-pk">Studios</span>';head.appendChild(hm);head.appendChild(close);panel.appendChild(head);
+  close.innerHTML='<svg class="burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>';
+  var hm=el('a',{href:'/','class':'menu-home'});hm.innerHTML='Data Etude <span class="brand-pk">Studios</span>';head.appendChild(close);head.appendChild(hm);panel.appendChild(head);
   var list=el('div',{'class':'menu-list'});panel.appendChild(list);
   GROUPS.forEach(function(g){
     var d=el('details',{'class':'menu-group'});
