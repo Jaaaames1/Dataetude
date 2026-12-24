@@ -5391,7 +5391,9 @@ function mkCircle(size,withStaff){ // withStaff: the Scales-page circle screen d
   if(withStaff){
     svg.appendChild(txt(cx,cy-38,keyName,15,'var(--text)','700'));
     svg.appendChild(mkCofStaff(cx,cy,majSem,isMin));
-    svg.appendChild(txt(cx,pend?cy+33:cy+42,relTxt,9.5,'var(--sub)','400'));
+    // the relative key is already on the Relative button below, so show what the staff shows instead
+    var staffCnt=sigTxt.indexOf('/')>=0?(isMin?'6 flats':'6 sharps'):cnt;
+    svg.appendChild(txt(cx,pend?cy+33:cy+42,staffCnt,9.5,'var(--sub)','400'));
   } else {
     svg.appendChild(txt(cx,cy-14,keyName,17,'var(--text)','700'));
     svg.appendChild(txt(cx,cy+6,cnt,9.5,'var(--sub)','400'));

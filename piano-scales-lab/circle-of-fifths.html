@@ -159,7 +159,7 @@ function circle(){
     if(type==='f'){a.setAttribute('y',yOf(step)+5);a.setAttribute('font-size','22');}else{a.setAttribute('y',yOf(step));a.setAttribute('dominant-baseline','middle');a.setAttribute('font-size','20');}
     a.textContent=glyph;g.appendChild(a);}
   svg.appendChild(g);
-  svg.appendChild(txt(cx,cy+42,isMin?'relative: '+(majSem===6?'G'+FL:nm(majSem,false).split('/')[0])+' major':'relative: '+(minSem===3?'D'+SH+'m':nm(minSem,true)),9.5,'#777'));
+  svg.appendChild(txt(cx,cy+42,count===0?'no sharps or flats':count+(type==='s'?' sharp':' flat')+(count===1?'':'s'),9.5,'#777'));
   return svg;
 }
 function buttons(){
@@ -216,7 +216,7 @@ render();
 </ul>
 
 <h2>Choosing a key</h2>
-<p>Tap any key on the circle to select it. Tapping the outer ring picks the major key; tapping the inner ring picks the minor key. If you pick a minor key while on a major scale type (or the other way round), the scale type switches to match. For example, Major becomes Natural Minor, and Major Pentatonic becomes Minor Pentatonic. The centre of the circle always shows the selected key, its signature and its relative.</p>
+<p>Tap any key on the circle to select it. Tapping the outer ring picks the major key; tapping the inner ring picks the minor key. If you pick a minor key while on a major scale type (or the other way round), the scale type switches to match. For example, Major becomes Natural Minor, and Major Pentatonic becomes Minor Pentatonic. The centre of the circle always shows the selected key and its key signature on a staff, with the number of sharps or flats underneath. On the Info page circle, the centre also shows the relative key.</p>
 
 <h2>Playing from the circle screen</h2>
 <p>The full-screen version has the same Relative, Parallel and Key +3 buttons, the right-hand keyboard and the same play bar as the Scales page.</p>
