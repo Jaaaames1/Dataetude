@@ -71,6 +71,7 @@ html{background:var(--bg);}
 body{background:var(--bg);color:var(--text);font-family:var(--uif);min-height:100vh;transition:background .25s,color .25s;}
 button{outline:none;border:none;font-family:inherit;cursor:pointer;}
 button:active{opacity:.82;transform:scale(.97);}
+.gloss-row:active{transform:none;opacity:.75;}
 input{font-family:inherit;}
 ::-webkit-scrollbar{width:3px;height:3px;}
 ::-webkit-scrollbar-thumb{background:#333;border-radius:2px;}
@@ -5783,18 +5784,18 @@ function buildGlossaryPage(){
   function shutCard(){
     if(!open)return;
     if(open.det.parentNode)open.det.remove();
-    open.c.style.borderColor='var(--border)';open.c.style.background='var(--faint)';
+    open.c.style.borderColor='var(--border)';if(open.c._name)open.c._name.style.color='';
     open=null;
   }
 
   function card(e,showGroup){
     var c=el('div',{cls:'gloss-card',style:{background:'var(--faint)',border:'1px solid var(--border)',borderRadius:'12px',overflow:'hidden',flexShrink:'0'}});
-    var row=el('button',{style:{width:'100%',display:'flex',alignItems:'center',gap:'12px',background:'transparent',border:'none',
+    var row=el('button',{cls:'gloss-row',style:{width:'100%',display:'flex',alignItems:'center',gap:'12px',background:'transparent',border:'none',
       padding:'10px 12px',minHeight:'54px',cursor:'pointer',textAlign:'left',color:'var(--text)',fontFamily:JF}});
     var symBox=el('span',{style:{width:'62px',flexShrink:'0',display:'flex',justifyContent:'center',alignItems:'center'}});
     var sym=glossSym(e.s,22,60);if(sym)symBox.appendChild(sym);
     var txt=el('span',{style:{display:'flex',flexDirection:'column',gap:'3px',minWidth:'0',flex:'1'}});
-    txt.appendChild(el('span',{style:{fontSize:'0.85rem',fontWeight:'700'}},e.t));
+    var nameEl=el('span',{style:{fontSize:'0.85rem',fontWeight:'700'}},e.t);txt.appendChild(nameEl);c._name=nameEl;
     txt.appendChild(el('span',{style:{fontSize:'0.74rem',color:'var(--sub)',lineHeight:'1.35'}},e.m));
     if(sym)row.appendChild(symBox);else row.style.paddingLeft='16px';row.appendChild(txt);
     if(showGroup){var g=groupOf(e.g);row.appendChild(el('span',{style:{fontSize:'0.52rem',letterSpacing:'0.08em',color:'var(--sub)',flexShrink:'0',alignSelf:'flex-start',paddingTop:'3px'}},g?g.name.toUpperCase():''));}
@@ -5802,7 +5803,7 @@ function buildGlossaryPage(){
     function expand(){
       var had=!!open;
       shutCard();
-      c.style.borderColor='var(--active-color)';c.style.background='var(--active-bg)';
+      c.style.borderColor='var(--active-color)';nameEl.style.color='var(--active-color)';
       var det=el('div',{style:{padding:'0 14px 14px',display:'flex',flexDirection:'column',gap:'10px',fontSize:'0.76rem',lineHeight:'1.5'}});
       if(e.say)det.appendChild(el('div',{style:{color:'var(--sub)'}},['Say it: ',el('span',{style:{color:'var(--text)'}},e.say)]));
       if(e.x)det.appendChild(el('div',{},e.x));
@@ -5834,8 +5835,12 @@ function buildGlossaryPage(){
       glossRecentAdd(e.t);
     }
     row.addEventListener('click',function(){
+      var y0=row.getBoundingClientRect().top;
       if(open&&open.c===c){shutCard();popModalHistory(cardStep);}
       else expand();
+      var d=row.getBoundingClientRect().top-y0;
+      if(Math.abs(d)>1){var m=document.getElementById('main');
+        if(m&&m.scrollHeight>m.clientHeight+1&&getComputedStyle(m).overflowY!=='visible')m.scrollTop+=d;else window.scrollBy(0,d);}
     });
     c._expand=expand;c._entry=e;
     return c;
@@ -5923,8 +5928,9 @@ function buildGlossaryPage(){
     hdr.style.display=g?'flex':'none';backBtn.style.display=g?'':'none';
     title.textContent=g?g.name:'Glossary';
     hint.textContent=g&&g.hint?g.hint:'';
-    while(inner.firstChild)inner.removeChild(inner.firstChild);
-    if(!g){inner.appendChild(sWrap);if(!inSearch)inner.appendChild(sTip);}
+    // Leave the search box in the page while typing: taking it out, even for a moment, makes Android close the keyboard.
+    Array.prototype.slice.call(inner.childNodes).forEach(function(n){if(n!==sWrap||g)inner.removeChild(n);});
+    if(!g){if(sWrap.parentNode!==inner)inner.insertBefore(sWrap,inner.firstChild);if(!inSearch)inner.appendChild(sTip);}
     inner.appendChild(content);
     if(g)renderGroup(g.id);else if(inSearch)renderSearch(view.q);else renderHome();
     sClr.style.display=view.q?'':'none';
