@@ -209,6 +209,7 @@ input{font-family:inherit;}
   cursor:pointer;transition:background .15s,color .15s,border-color .15s;float:right;margin-top:-2px;}
 .kb-sync-btn.active{background:var(--active-bg);color:var(--active-color);
   border-color:rgba(160,200,180,0.35);}
+/* Clear outlined style shared by the \u270F Edit, Circle of fifths and All 12 keys buttons */
 .fe-open-btn{color:var(--text);background:var(--ov-bg);border-color:var(--sub);
   border-color:color-mix(in srgb,var(--text) 32%,transparent);font-weight:700;}
 /* On metro tab: hide whichever tab bar is in the non-active pane to avoid duplicate */
@@ -7137,12 +7138,12 @@ function buildUI(){
   var tw=el('div',{style:{padding:'12px 14px 0'}});
   var keyHdr=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'4px'}});
   keyHdr.appendChild(el('div',{style:{fontSize:'0.48rem',fontFamily:JF,letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--sub)'}},'Key'));
-  var cofBtn=el('button',{style:{background:'var(--faint)',border:'1px solid var(--border)',color:'var(--sub)',fontFamily:JF,fontSize:'0.52rem',
+  var cofBtn=el('button',{cls:'fe-open-btn',style:{borderWidth:'1px',borderStyle:'solid',fontWeight:'700',fontFamily:JF,fontSize:'0.52rem',
     letterSpacing:'0.08em',cursor:'pointer',padding:'3px 9px',borderRadius:'999px'}},'\u25D4 Circle of fifths \u203A');
   cofBtn.addEventListener('click',showCircleOverlay);
   UI.cofBtn=cofBtn; // only shown on the Scales page
   // Chords page: the same spot opens the current chord type in all 12 keys
-  var allKeysBtn=el('button',{style:{background:'var(--faint)',border:'1px solid var(--border)',color:'var(--sub)',fontFamily:JF,fontSize:'0.52rem',
+  var allKeysBtn=el('button',{cls:'fe-open-btn',style:{borderWidth:'1px',borderStyle:'solid',fontWeight:'700',fontFamily:JF,fontSize:'0.52rem',
     letterSpacing:'0.08em',cursor:'pointer',padding:'3px 9px',borderRadius:'999px',display:'none'}},'\u229E All 12 keys \u203A');
   allKeysBtn.addEventListener('click',showAllChordsOverlay);
   UI.allKeysBtn=allKeysBtn; // only shown on the Chords page
