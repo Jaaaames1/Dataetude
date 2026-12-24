@@ -322,3 +322,8 @@ th{font-size:14px}
 @media (prefers-reduced-motion:reduce){.lightbox,.lightbox img{animation:none}.screenshot-item img,.shots img{transition:none}}
 .lightbox{touch-action:none;overflow:hidden}
 .lightbox img{will-change:transform;user-select:none;-webkit-user-drag:none}
+.lightbox.zoomed{cursor:default}
+.lightbox.zoomed img{cursor:grab}
+.lightbox.zoomed img:active{cursor:grabbing}
+.lightbox.zoomed .lb-count{opacity:0}
+.lb-count{transition:opacity .2s}
