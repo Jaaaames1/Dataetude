@@ -310,8 +310,8 @@ th{font-size:14px}
 .screenshot-item img,.shots img{cursor:zoom-in;transition:transform .25s ease,border-color .25s ease}
 .screenshot-item img:hover,.shots img:hover{transform:translateY(-3px);border-color:rgba(249,176,200,.45)}
 .lightbox{position:fixed;inset:0;z-index:9999;background:rgba(5,4,9,.94);display:flex;align-items:center;justify-content:center;
-  padding:64px 16px 48px;cursor:zoom-out;animation:lbfade .2s ease both}
-.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;cursor:default;animation:lbzoom .25s cubic-bezier(.2,.7,.2,1) both}
+  padding:64px 16px 48px;cursor:zoom-out;animation:lbfade .2s ease backwards}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;cursor:default;animation:lbzoom .25s cubic-bezier(.2,.7,.2,1) backwards}
 .lb-close{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(247,241,225,.2);
   background:rgba(24,23,31,.9);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .lb-close:hover{color:var(--pink);border-color:rgba(249,176,200,.5)}
@@ -320,3 +320,5 @@ th{font-size:14px}
 @keyframes lbfade{from{opacity:0}to{opacity:1}}
 @keyframes lbzoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lightbox,.lightbox img{animation:none}.screenshot-item img,.shots img{transition:none}}
+.lightbox{touch-action:none;overflow:hidden}
+.lightbox img{will-change:transform;user-select:none;-webkit-user-drag:none}
