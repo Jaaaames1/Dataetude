@@ -209,6 +209,8 @@ input{font-family:inherit;}
   cursor:pointer;transition:background .15s,color .15s,border-color .15s;float:right;margin-top:-2px;}
 .kb-sync-btn.active{background:var(--active-bg);color:var(--active-color);
   border-color:rgba(160,200,180,0.35);}
+.fe-open-btn{color:var(--text);background:var(--ov-bg);border-color:var(--sub);
+  border-color:color-mix(in srgb,var(--text) 32%,transparent);font-weight:700;}
 /* On metro tab: hide whichever tab bar is in the non-active pane to avoid duplicate */
 #shell.portrait-chords-not-used{} /* placeholder */
 /* In portrait, landscape tab bar must always be hidden regardless of tab */
@@ -5289,7 +5291,37 @@ function cofPick(sem,wantMinor){
   UI.tonicBtns[row.label].click();
   if(UI.cofRefresh)UI.cofRefresh();
 }
-function mkCircle(size){
+// Mini key-signature staff for the centre of the circle of fifths screen (same layout as buildKeySigStaff, half size)
+function mkCofStaff(cx,cy,majSem,isMin){
+  var NS='http://www.w3.org/2000/svg';
+  var SHARP_STEP={F:8,C:5,G:9,D:6,A:3,E:7,B:4},FLAT_STEP={B:4,E:7,A:3,D:6,G:2,C:5,F:1};
+  var SHARP_ORDER=['F','C','G','D','A','E','B'],FLAT_ORDER=['B','E','A','D','G','C','F'];
+  var MAP={0:['',0],7:['s',1],2:['s',2],9:['s',3],4:['s',4],11:['s',5],6:['s',6],1:['f',5],8:['f',4],3:['f',3],10:['f',2],5:['f',1]};
+  var ks=MAP[majSem]||['',0],type=ks[0],count=ks[1];
+  if(majSem===6&&isMin)type='f'; // E\u266d minor is written with 6 flats
+  var K=0.5,g=document.createElementNS(NS,'g');
+  g.setAttribute('transform','translate('+(cx-115*K)+','+(cy+3-56*K)+') scale('+K+')');
+  g.style.pointerEvents='none';
+  function yOf(n){return 88-n*8;}
+  [0,2,4,6,8].forEach(function(n){
+    var l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',10);l.setAttribute('x2',220);l.setAttribute('y1',yOf(n));l.setAttribute('y2',yOf(n));
+    l.setAttribute('stroke','var(--sub)');l.setAttribute('stroke-width','1.6');g.appendChild(l);
+  });
+  var cl=document.createElementNS(NS,'text');
+  cl.setAttribute('x',22);cl.setAttribute('y',yOf(4)+18);cl.setAttribute('font-size','48');cl.setAttribute('fill','var(--text)');
+  cl.textContent='\u{1D11E}';g.appendChild(cl);
+  var order=type==='s'?SHARP_ORDER:FLAT_ORDER,map=type==='s'?SHARP_STEP:FLAT_STEP,glyph=type==='s'?'\u266f':'\u266d';
+  for(var i=0;i<count;i++){
+    var step=map[order[i]],a=document.createElementNS(NS,'text');
+    a.setAttribute('x',70+i*15);a.setAttribute('text-anchor','middle');a.setAttribute('fill','var(--text)');
+    if(type==='f'){a.setAttribute('y',yOf(step)+5);a.setAttribute('font-size','22');}
+    else{a.setAttribute('y',yOf(step));a.setAttribute('dominant-baseline','middle');a.setAttribute('font-size','20');}
+    a.textContent=glyph;g.appendChild(a);
+  }
+  return g;
+}
+function mkCircle(size,withStaff){ // withStaff: the Scales-page circle screen draws the key signature on a mini staff in the centre
   var NS='http://www.w3.org/2000/svg';
   var svg=document.createElementNS(NS,'svg');
   svg.setAttribute('viewBox','0 0 300 300');
@@ -5356,11 +5388,18 @@ function mkCircle(size){
     svg.appendChild(txt(cx,cy+6,'no key signature',9.5,'var(--sub)','400'));
     svg.appendChild(txt(cx,cy+22,'tap to pick the root',9.5,'var(--sub)','400'));
   } else {
-  svg.appendChild(txt(cx,cy-14,keyName,17,'var(--text)','700'));
-  svg.appendChild(txt(cx,cy+6,cnt,9.5,'var(--sub)','400'));
-  svg.appendChild(txt(cx,cy+22,(isMin?'relative: '+(majSem===6?'G'+FL:cofKeyName(majSem,false).split('/')[0])+' major':'relative: '+(minSem===3?'D'+SH+'m':cofKeyName(minSem,true))),9.5,'var(--sub)','400'));
+  var relTxt=(isMin?'relative: '+(majSem===6?'G'+FL:cofKeyName(majSem,false).split('/')[0])+' major':'relative: '+(minSem===3?'D'+SH+'m':cofKeyName(minSem,true)));
+  if(withStaff){
+    svg.appendChild(txt(cx,cy-38,keyName,15,'var(--text)','700'));
+    svg.appendChild(mkCofStaff(cx,cy,majSem,isMin));
+    svg.appendChild(txt(cx,pend?cy+33:cy+42,relTxt,9.5,'var(--sub)','400'));
+  } else {
+    svg.appendChild(txt(cx,cy-14,keyName,17,'var(--text)','700'));
+    svg.appendChild(txt(cx,cy+6,cnt,9.5,'var(--sub)','400'));
+    svg.appendChild(txt(cx,cy+22,relTxt,9.5,'var(--sub)','400'));
   }
-  if(pend)svg.appendChild(txt(cx,cy+38,'next: '+pendName,9.5,AMBL,'700'));
+  }
+  if(pend)svg.appendChild(txt(cx,withStaff&&shownType!==DIM7?cy+47:cy+38,'next: '+pendName,9.5,AMBL,'700'));
   return svg;
 }
 function mkHelpLink(path){
@@ -6179,7 +6218,7 @@ function showCircleOverlay(){
   }
   function renderCircle(){
     var size=land?Math.max(200,Math.min(window.innerHeight-110,360)):Math.max(240,Math.min(window.innerWidth-28,380));
-    circleHold.innerHTML='';circleHold.appendChild(mkCircle(size));
+    circleHold.innerHTML='';circleHold.appendChild(mkCircle(size,true));
   }
   layout();renderCircle();
   if(origRhUpd)update(); // apply the one-octave view straight away
@@ -7553,7 +7592,7 @@ function buildUI(){
   };
   syncGroup.appendChild(UI.syncBtn);
   syncRow.appendChild(syncGroup);
-  UI.feOpenBtn=el('button',{cls:'kb-sync-btn','aria-label':'Edit fingering',style:{whiteSpace:'nowrap'}},'\u270F Edit');
+  UI.feOpenBtn=el('button',{cls:'kb-sync-btn fe-open-btn','aria-label':'Edit fingering',style:{whiteSpace:'nowrap'}},'\u270F Edit');
   UI.feOpenBtn.onclick=function(){openFingeringEditor();};
   syncRow.appendChild(UI.feOpenBtn);
   UI.kP.appendChild(syncRow);
