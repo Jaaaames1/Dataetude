@@ -6,7 +6,7 @@
       ['About the app','/piano-scales-lab/'],['Open web app','/Apps/Scales-App.html'],['Get it on Google Play',PLAY],
       ['User guide','/piano-scales-lab/guide'],['Scales & Arpeggios','/piano-scales-lab/scales'],['Chord Progressions','/piano-scales-lab/chords'],
       ['All Chords','/piano-scales-lab/all-chords'],['Circle of Fifths','/piano-scales-lab/circle-of-fifths'],['Fingering Editor','/piano-scales-lab/fingering'],
-      ['Metronome','/piano-scales-lab/metro'],['Pads','/piano-scales-lab/pads'],['Synth & Sound','/piano-scales-lab/synth'],
+      ['Metronome','/piano-scales-lab/metro'],['Synth & Sound','/piano-scales-lab/synth'],
       ['Glossary','/piano-scales-lab/glossary'],['Music Theory','/piano-scales-lab/info'],['Themes & Settings','/piano-scales-lab/settings']]},
     {name:'Pads Loop Lab',base:'/pads-lab',links:[
       ['About the app','/pads-lab/'],['Open web app','/Apps/Pads-App.html'],['User guide','/pads-lab/guide'],
