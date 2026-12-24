@@ -4030,6 +4030,7 @@ function buildEditorPanel(){
     FING[FE.key]={lh:FE.draft.lh.slice(),rh:FE.draft.rh.slice()};
     persist();FE.dirty=false;updateFEStatus();update();
     if(FE.key)loadEditorScale(FE.key,true);
+    fxCheck('Fingering saved');
   };
   actions.appendChild(FE.saveBtn);
   FE.status=el('span',{style:{fontFamily:JF,fontSize:'0.68rem',letterSpacing:'0.05em'}},'Saved');
@@ -4793,7 +4794,8 @@ var WHATS_NEW={build:36,version:'1.3.0',items:[
   {tag:'New',text:'Glossary tab: look up any marking, from pp and rit. to cantabile, or type a whole phrase like \u201cmoderato e cantabile\u201d to read it word by word. Tempo terms can set the metronome for you.'},
   {tag:'Improved',text:'The fingering editor now opens from the \u270F Edit button under the keyboards on the Scales page, and asks before closing if you have unsaved changes.'},
   {tag:'Improved',text:'All 12 keys on the Chords page has moved to the Key heading, where the circle of fifths button sits on the Scales page.'},
-  {tag:'Improved',text:'The circle of fifths screen plays straight away, without the count-in.'}
+  {tag:'Improved',text:'The circle of fifths screen plays straight away, without the count-in.'},
+  {tag:'Improved',text:'Small touches: confetti when the Tempo Trainer reaches your target, the BPM pops as it steps up, a tick when you save, and a little shake when a setting is at its limit.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
@@ -5884,6 +5886,74 @@ function buildGlossaryPage(){
   };
   render();
   return overlay;
+}
+// ── SMALL ANIMATIONS ─────────────────────────────────────────────────────────
+// Confetti when the Tempo Trainer reaches its target, a pop on the BPM when it steps up,
+// a tick for saves and a shake when something can't be done. All are skipped when the
+// phone's "reduce motion" setting is on, and none of them touch the audio timing.
+var FX_CSS='@keyframes fxPop{0%{transform:scale(1)}35%{transform:scale(1.28)}100%{transform:scale(1)}}'+
+  '.fx-pop{animation:fxPop .42s cubic-bezier(.3,1.6,.5,1)}'+
+  '@keyframes fxShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}'+
+  '.fx-shake{animation:fxShake .36s ease}'+
+  '@keyframes fxCheckIn{0%{opacity:0;transform:translate(-50%,10px) scale(.96)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}'+
+  '@keyframes fxDraw{to{stroke-dashoffset:0}}';
+(function(){try{var s=document.createElement('style');s.textContent=FX_CSS;document.head.appendChild(s);}catch(e){}})();
+function fxReduced(){try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function fxRestart(node,cls){
+  if(!node||fxReduced())return;
+  node.classList.remove(cls);void node.offsetWidth;node.classList.add(cls);
+  setTimeout(function(){node.classList.remove(cls);},600);
+}
+function fxPop(node){
+  if(node&&getComputedStyle(node).display==='inline')node.style.display='inline-block'; // transforms need a box
+  fxRestart(node,'fx-pop');
+}
+function fxShake(node){fxRestart(node,'fx-shake');if(SETTINGS.haptic&&navigator.vibrate){try{navigator.vibrate(30);}catch(e){}}}
+// A small "✓ Saved" badge near the bottom of the screen; the tick draws itself in.
+var _fxCheckEl=null;
+function fxCheck(text){
+  if(_fxCheckEl){_fxCheckEl.remove();_fxCheckEl=null;}
+  var red=fxReduced();
+  var b=el('div',{style:{position:'fixed',left:'50%',bottom:'calc(28px + env(safe-area-inset-bottom))',transform:'translate(-50%,0)',zIndex:'10001',
+    display:'flex',alignItems:'center',gap:'8px',padding:'10px 16px 10px 12px',borderRadius:'999px',pointerEvents:'none',
+    background:'var(--main-bg)',border:'1px solid var(--active-border)',boxShadow:'0 6px 24px rgba(0,0,0,.35)',
+    fontFamily:JF,fontSize:'0.76rem',fontWeight:'700',color:'var(--text)',transition:'opacity .3s',
+    animation:red?'none':'fxCheckIn .22s ease-out'}});
+  var ic=el('span',{style:{display:'inline-flex',width:'22px',height:'22px',borderRadius:'50%',background:'var(--active-color)',alignItems:'center',justifyContent:'center'}});
+  ic.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--main-bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:24;stroke-dashoffset:'+(red?0:24)+';animation:'+(red?'none':'fxDraw .32s .12s ease-out forwards')+'"/></svg>';
+  b.appendChild(ic);b.appendChild(el('span',{},text));
+  document.body.appendChild(b);_fxCheckEl=b;
+  setTimeout(function(){b.style.opacity='0';},1400);
+  setTimeout(function(){b.remove();if(_fxCheckEl===b)_fxCheckEl=null;},1750);
+}
+// Confetti: one short burst from the top, about 1.8 seconds, on its own canvas.
+function fxConfetti(){
+  if(fxReduced())return;
+  var cv=document.createElement('canvas'),dpr=Math.min(2,window.devicePixelRatio||1);
+  var W=window.innerWidth,H=window.innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10000';
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  var accent=getComputedStyle(document.documentElement).getPropertyValue('--active-color').trim()||'#5aaa82';
+  var cols=[accent,'#F9B0C8','#F7F1E1','#e8c547','#7aa2f7'];
+  var ps=[];
+  for(var i=0;i<110;i++){
+    ps.push({x:W*(0.2+Math.random()*0.6),y:H*0.32,vx:(Math.random()-0.5)*9,vy:-(5+Math.random()*9),
+      w:5+Math.random()*5,h:8+Math.random()*6,r:Math.random()*6.28,vr:(Math.random()-0.5)*0.35,c:cols[i%cols.length]});
+  }
+  var t0=performance.now();
+  (function frame(now){
+    var t=(now-t0)/1000;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=t<1.2?1:Math.max(0,1-(t-1.2)/0.6);
+    ps.forEach(function(p){
+      p.vy+=0.32;p.vx*=0.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*1.7)));ctx.restore();
+    });
+    if(t<1.8)requestAnimationFrame(frame);else cv.remove();
+  })(t0);
 }
 // ── FINGERING EDITOR WINDOW ──────────────────────────────────────────────────
 // Opens full screen from the ✏ Edit button under the Scales page keyboards. The real scale-type and key
@@ -7605,10 +7675,11 @@ function buildUI(){
       userSelect:'none',WebkitUserSelect:'none',
       display:'flex',alignItems:'center',justifyContent:'center'}},'+');
     function stChange(dir){
-      var step=key==='everyLoops'?1:5;
+      var step=key==='everyLoops'?1:5,before=ST[key];
       ST[key]=dir>0?Math.min(max,ST[key]+step):Math.max(min,ST[key]-step);
       if(key==='startBpm'&&ST.startBpm>=ST.targetBpm){ST.targetBpm=Math.min(300,ST.startBpm+5);if(stTargetRow)stTargetRow.val.textContent=String(ST.targetBpm);}
       if(key==='targetBpm'&&ST.targetBpm<=ST.startBpm){ST[key]=ST.startBpm+5;}
+      if(ST[key]===before)fxShake(val); // already at its limit (or the target can't go below the start)
       val.textContent=String(ST[key]);stUpdateDuration();
     }
     addHold(dec,-1,stChange);addHold(inc,1,stChange);
@@ -7833,7 +7904,7 @@ function buildUI(){
     },250);
   }
 
-  UI.stUpdateCountdown=stUpdateCountdown;
+  UI.stUpdateCountdown=stUpdateCountdown;UI.stBarBpm=stBarBpm;
   UI.stStartTick=stStartTick;
   UI.stStopTick=function(){if(_stTickInterval){clearInterval(_stTickInterval);_stTickInterval=null;}stBar.style.display='none';};
 
@@ -8170,14 +8241,14 @@ function buildUI(){
     background:'var(--ov-bg)',border:'1px solid var(--ov-border)',color:'var(--sub)',
     fontFamily:JF,fontSize:'0.55rem',cursor:'pointer'}},'Clear');
   stSlotMinus.addEventListener('click',function(){
-    if(ST.cycleSlots.length<=ST_SLOT_MIN)return;
+    if(ST.cycleSlots.length<=ST_SLOT_MIN){fxShake(stSlotMinus);return;}
     ST.cycleSlots.pop();
     if(stCycleArmed>=ST.cycleSlots.length)stCycleArmed=-1;
     renderCycleSlots();stUpdateDuration();
     if(UI.stOvUpdateNext)UI.stOvUpdateNext();
   });
   stSlotPlus.addEventListener('click',function(){
-    if(ST.cycleSlots.length>=ST_SLOT_MAX)return;
+    if(ST.cycleSlots.length>=ST_SLOT_MAX){fxShake(stSlotPlus);return;}
     ST.cycleSlots.push(null);
     if(stCycleArmed<0)stCycleArmed=ST.cycleSlots.length-1;
     renderCycleSlots();
@@ -8405,6 +8476,7 @@ function buildUI(){
         textShadow:'0 4px 24px rgba(90,170,130,0.5)',transition:'opacity 0.6s'}});
       grTxt.textContent='Goal reached!';
       grOv.appendChild(grTxt);document.body.appendChild(grOv);
+      fxConfetti();
       setTimeout(function(){grTxt.style.opacity='0';},1500);
       setTimeout(function(){grOv.remove();},2200);
       return;
@@ -8435,6 +8507,7 @@ function buildUI(){
       persist();
       stStatus.textContent=entry.bpm+' BPM \u2192 '+ST.targetBpm+' BPM';
       if(UI.stUpdateCountdown)UI.stUpdateCountdown();
+      fxPop(UI.bpmVal);if(UI.stBarBpm)fxPop(UI.stBarBpm);
     }
 
     // Full scale mode: apply new key directly at loop restart (no note skipping)
@@ -8707,7 +8780,7 @@ function buildUI(){
         yes.onclick=function(){
           presets[existing]={name:name,snap:stSnapshot(),ts:Date.now()};
           var ok=savePresets(presets);
-          if(ok){m.close();}
+          if(ok){m.close();fxCheck('Preset saved');}
           else{
             confWrap.innerHTML='';
             confWrap.appendChild(el('div',{style:{fontSize:'0.78rem',color:'#f87',textAlign:'center'}},
@@ -8721,11 +8794,7 @@ function buildUI(){
       var saveOk=savePresets(presets);
       m.box.innerHTML='';
       if(saveOk){
-        // Confirm saved
-        var tick=el('div',{style:{textAlign:'center',padding:'20px',fontFamily:JF,fontSize:'0.9rem',color:'var(--active-color)'}},
-          '✓ Saved "'+name+'"');
-        m.box.appendChild(tick);
-        setTimeout(function(){m.close();},1000);
+        m.close();fxCheck('Preset saved');
       } else {
         // Was previously showing "✓ Saved" here regardless of whether the
         // save actually worked — localStorage.setItem can throw (most
