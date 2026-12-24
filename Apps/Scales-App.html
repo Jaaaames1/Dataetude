@@ -81,15 +81,15 @@ html[data-theme=light] .metro-play-btn{background:#17603F;border-color:#17603F;c
 html[data-theme=light] .metro-play-btn.active{background:#124d33;border-color:#124d33;box-shadow:none;}
 html[data-theme=light] .metro-dot{background:#DDD7CC;}
 html[data-theme=light] .tr-btn{color:#625D55;}
-html[data-theme=light] .tr-btn[data-role=play]{color:var(--key-accent,#17603F);}
-html[data-theme=light] .tr-btn[data-role=play].active{color:var(--key-accent,#17603F);background:var(--active-bg);}
+html[data-theme=light] .tr-btn[data-role=play]{color:#17603F;}
+html[data-theme=light] .tr-btn[data-role=play].active{color:#17603F;background:var(--active-bg);}
 html[data-theme=light] .metro-dot.beat{background:#6fa58a;}
 html[data-theme=light] .tog-slider,html[data-theme=light] .tog-slider-sm{background:#8A8378;}
 html[data-theme=light] .tog-wrap input:checked+.tog-slider,html[data-theme=light] .tog-wrap-sm input:checked+.tog-slider-sm{background:#17603F;}
 html[data-theme=light] input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;outline:none;
-  background:linear-gradient(var(--key-accent,#17603F),var(--key-accent,#17603F)) 0 0/var(--fill,50%) 100% no-repeat,#DDD7CC;}
+  background:linear-gradient(#17603F,#17603F) 0 0/var(--fill,50%) 100% no-repeat,#DDD7CC;}
 html[data-theme=light] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
-  background:var(--key-accent,#17603F);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer;}
+  background:#17603F;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer;}
 html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 
 #shell{display:flex;flex-direction:column;}
@@ -1315,17 +1315,22 @@ function hcFixAll(){
       var own=false;for(var k=0;k<e.childNodes.length;k++){var c=e.childNodes[k];if(c.nodeType===3&&c.nodeValue.trim()){own=true;break;}}
       if(!own)continue;
       var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')continue;
-      var op=1;for(var n=e;n&&n.nodeType===1;n=n.parentElement)op*=+getComputedStyle(n).opacity;
+      // a popup or backdrop that is fading in or out: leave it alone (forcing it would freeze it on screen)
+      var op=1,anim=false;for(var n=e;n&&n.nodeType===1;n=n.parentElement){var o=+getComputedStyle(n).opacity;op*=o;if(o<1&&getComputedStyle(n).position==='fixed')anim=true;}
+      if(anim){HC_GUARD.again=true;continue;}
+      if(op<0.3)continue; // hidden or fading away on purpose (closed popups, backdrops): not text anyone is meant to read
       var fg=hcParse(cs.color);if(!fg)continue;var bg=hcBgOf(e);fg.a*=op;var f2=hcBlend(fg,bg);
       var L1=hcLum(f2),L2=hcLum(bg),cr=(Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);
       if(cr<7){if(e.dataset.hcOrig===undefined){e.dataset.hcOrig=e.style.color||'';e.dataset.hcOp=e.style.opacity||'';}
         // pick whichever of yellow or black reads best on this background, and undo any fading
         var cY=(1.0+0.05)/(L2+0.05)*(hcLum({r:255,g:255,b:0})+0.05)/(1.0+0.05),cB=(L2+0.05)/0.05;
         e.style.setProperty('color',cY>=cB?'#ffff00':'#000000','important');
-        if(op<1)for(var n2=e;n2&&n2!==document.body;n2=n2.parentElement){if(+getComputedStyle(n2).opacity<1)n2.style.setProperty('opacity','1','important');}}
+        if(op<1)for(var n2=e;n2&&n2!==document.body;n2=n2.parentElement){var c2=getComputedStyle(n2);if(c2.position==='fixed'||c2.position==='absolute')break;if(+c2.opacity<1)n2.style.setProperty('opacity','1','important');}}
     }
   }catch(err){}
   HC_GUARD.busy=false;
+  // something was mid-fade: check again once it has settled
+  if(HC_GUARD.again){HC_GUARD.again=false;clearTimeout(HC_GUARD.t2);HC_GUARD.t2=setTimeout(hcFixAll,350);}
 }
 function hcGuardSchedule(){clearTimeout(HC_GUARD.t);HC_GUARD.t=setTimeout(hcFixAll,60);}
 function hcGuardApply(){
@@ -1336,7 +1341,10 @@ function hcGuardApply(){
   } else {
     if(HC_GUARD.obs){HC_GUARD.obs.disconnect();HC_GUARD.obs=null;}
     var fixed=document.querySelectorAll('[data-hc-orig]');
-    for(var i=0;i<fixed.length;i++){var e=fixed[i];e.style.removeProperty('color');if(e.dataset.hcOrig)e.style.color=e.dataset.hcOrig;delete e.dataset.hcOrig;delete e.dataset.hcOp;}
+    for(var i=0;i<fixed.length;i++){var e=fixed[i];
+      // only undo our own forced colour; if the app has since set a new colour, keep that
+      if(e.style.getPropertyPriority('color')==='important'){e.style.removeProperty('color');if(e.dataset.hcOrig)e.style.color=e.dataset.hcOrig;}
+      delete e.dataset.hcOrig;delete e.dataset.hcOp;}
     var ops=document.querySelectorAll('[style*="opacity: 1 !important"]');for(var j=0;j<ops.length;j++)ops[j].style.removeProperty('opacity');
   }
 }
@@ -4259,6 +4267,10 @@ function buildSettingsSheet(){
     b.onclick=function(){
       SETTINGS.theme=th.id;
       applyTheme();persist();
+      // Selected scale type, key, chord type, title and tabs are coloured per theme: redraw them now.
+      // A full update() stops playback, so only use it when nothing is playing.
+      var _busy=(window.TR&&TR.active)||(window.CP&&CP.active)||(window.MT&&MT.active)||(window.ST&&ST.active);
+      if(!_busy)update();else refreshScaleHeader();
       if(UI.updateOctBtnUI)UI.updateOctBtnUI(); // its 1/2/4 colours depend on light or dark
       // Refresh keyboard highlight colours without calling update() (which stops playback)
       if(UI.rhKb)UI.rhKb.upd([],[],rhHi(),rhDk());
@@ -9308,7 +9320,6 @@ function update(){
     UI.rebuildLhKeyboardDom();
   }
   var row=tRow(),sem=row.semitone,color=uiAccent(row.color),name=sName();
-  document.documentElement.style.setProperty('--key-accent',color);
   var ekey=fkey(S.tonic,S.scaleType,S.melodicDir);
   if(ekey)loadEditorScale(ekey,false);
   var lm=midis(sem,S.scaleType,S.melodicDir,curLS(),curLE());
