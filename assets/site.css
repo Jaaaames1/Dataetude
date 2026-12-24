@@ -1,9 +1,8 @@
 /* Data Etude Studios site styles. Loaded after each page's own <style>. */
-@font-face{font-family:'Josefin Sans';font-style:italic;font-weight:300;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-300-italic.woff2) format('woff2')}
-@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:300;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-300-normal.woff2) format('woff2')}
-@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/josefin-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Liberation Sans';font-style:normal;font-weight:100 500;font-display:swap;src:url(/assets/fonts/liberation-sans-regular.woff2) format('woff2')}
+@font-face{font-family:'Liberation Sans';font-style:normal;font-weight:600 900;font-display:swap;src:url(/assets/fonts/liberation-sans-bold.woff2) format('woff2')}
+@font-face{font-family:'Liberation Sans';font-style:italic;font-weight:100 500;font-display:swap;src:url(/assets/fonts/liberation-sans-italic.woff2) format('woff2')}
+@font-face{font-family:'Liberation Sans';font-style:italic;font-weight:600 900;font-display:swap;src:url(/assets/fonts/liberation-sans-bolditalic.woff2) format('woff2')}
 :root{color-scheme:dark;
   --ink:#0C0B12;--panel:#18171F;--pink:#F9B0C8;--cream:#F7F1E1;--grey:#8E8B92;
   --body:#C9C4BC;--line:rgba(247,241,225,.10);--line2:rgba(247,241,225,.06);
@@ -12,7 +11,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ink);color:var(--cream);
-  font-family:'Josefin Sans',system-ui,sans-serif;line-height:1.6;min-height:100vh;
+  font-family:'Liberation Sans',Arial,Helvetica,system-ui,sans-serif;line-height:1.6;min-height:100vh;
   -webkit-font-smoothing:antialiased}
 a{color:var(--pink);text-decoration:none}
 a:hover{color:var(--cream)}
@@ -198,7 +197,7 @@ td.sym,.gs,.bpm{color:var(--pink)!important}
 .menu-close{margin:0 -11px 0 0}
 .menu-shade{position:fixed;inset:0;z-index:90;background:rgba(5,4,9,.6);opacity:0;transition:opacity .2s}
 .menu-panel{position:fixed;top:0;left:0;bottom:0;z-index:100;width:min(340px,86vw);background:var(--panel);border-right:1px solid var(--line);
-  display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .22s ease;font-family:'Josefin Sans',system-ui,sans-serif}
+  display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .22s ease;font-family:'Liberation Sans',Arial,Helvetica,system-ui,sans-serif}
 .menu-open .menu-shade{opacity:1}
 .menu-open .menu-panel{transform:none}
 .menu-open body{overflow:hidden}
@@ -328,3 +327,6 @@ th{font-size:14px}
 .lightbox.zoomed img:active{cursor:grabbing}
 .lightbox.zoomed .lb-count{opacity:0}
 .lb-count{transition:opacity .2s}
+
+button,input,select,textarea{font-family:inherit}
+#cof-demo svg text{font-family:'Liberation Sans',Arial,Helvetica,sans-serif}
