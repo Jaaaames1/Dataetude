@@ -5896,7 +5896,8 @@ var FX_CSS='@keyframes fxPop{0%{transform:scale(1)}35%{transform:scale(1.28)}100
   '@keyframes fxShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}'+
   '.fx-shake{animation:fxShake .36s ease}'+
   '@keyframes fxCheckIn{0%{opacity:0;transform:translate(-50%,10px) scale(.96)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}'+
-  '@keyframes fxDraw{to{stroke-dashoffset:0}}';
+  '@keyframes fxDraw{to{stroke-dashoffset:0}}'+
+  'button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}';
 (function(){try{var s=document.createElement('style');s.textContent=FX_CSS;document.head.appendChild(s);}catch(e){}})();
 function fxReduced(){try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
 function fxRestart(node,cls){
@@ -5908,7 +5909,8 @@ function fxPop(node){
   if(node&&getComputedStyle(node).display==='inline')node.style.display='inline-block'; // transforms need a box
   fxRestart(node,'fx-pop');
 }
-function fxShake(node){fxRestart(node,'fx-shake');if(SETTINGS.haptic&&navigator.vibrate){try{navigator.vibrate(30);}catch(e){}}}
+function fxShake(node){if(node&&node.classList.contains('fx-shake'))return; // holding at a limit: one shake at a time
+  fxRestart(node,'fx-shake');if(SETTINGS.haptic&&navigator.vibrate){try{navigator.vibrate(30);}catch(e){}}}
 // A small "✓ Saved" badge near the bottom of the screen; the tick draws itself in.
 var _fxCheckEl=null;
 function fxCheck(text){
@@ -7648,6 +7650,9 @@ function buildUI(){
   // Hold-to-repeat helper: fires cb(dir) on press, then repeats after 400ms at 80ms intervals
   function addHold(btn,dir,cb){
     var _delay,_interval;
+    // A long press must never start Android's text selection (it grabbed a nearby label at the limit)
+    btn.style.webkitTouchCallout='none';btn.style.touchAction='manipulation';
+    btn.addEventListener('contextmenu',function(e){e.preventDefault();});
     btn.addEventListener('pointerdown',function(e){
       e.preventDefault();cb(dir);
       _delay=setTimeout(function(){_interval=setInterval(function(){cb(dir);},80);},400);
@@ -7658,7 +7663,8 @@ function buildUI(){
   }
 
   function stMkRow(label,key,min,max){
-    var row=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px'}});
+    var row=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px',
+      userSelect:'none',WebkitUserSelect:'none',webkitTouchCallout:'none'}});
     row.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',
       letterSpacing:'0.06em',whiteSpace:'nowrap'}},label));
     var ctrl=el('div',{style:{display:'flex',alignItems:'center',gap:'4px'}});
