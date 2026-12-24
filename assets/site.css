@@ -308,7 +308,8 @@ th{font-size:14px}
 .menu-panel{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;border-bottom:none!important}
 /* Screenshot viewer */
 .screenshot-item img,.shots img{cursor:zoom-in;transition:transform .25s ease,border-color .25s ease}
-.screenshot-item img:hover,.shots img:hover{transform:translateY(-3px);border-color:rgba(249,176,200,.45)}
+@media (hover:hover) and (pointer:fine){.screenshot-item img:hover,.shots img:hover{transform:translateY(-3px);border-color:rgba(249,176,200,.45)}}
+.screenshot-item img:focus:not(:focus-visible),.shots img:focus:not(:focus-visible){outline:none}
 .lightbox{position:fixed;inset:0;z-index:9999;background:rgba(5,4,9,.94);display:flex;align-items:center;justify-content:center;
   padding:64px 16px 48px;cursor:zoom-out;animation:lbfade .2s ease backwards}
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;cursor:default;animation:lbzoom .25s cubic-bezier(.2,.7,.2,1) backwards}
