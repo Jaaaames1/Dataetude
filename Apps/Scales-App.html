@@ -1239,13 +1239,13 @@ var APP_FONTS=[{id:'liberation',label:'Liberation Sans',fam:"'Liberation Sans',s
 function appFont(){for(var i=0;i<APP_FONTS.length;i++)if(APP_FONTS[i].id===SETTINGS.font)return APP_FONTS[i];return APP_FONTS[0];}
 function applyFont(){document.documentElement.style.setProperty('--uif',appFont().fam);}
 var PALETTES=[
-  // name, LH hi, LH dk, RH hi, RH dk
-  ['Rose & Gold', '#f8c0d0','#a03050','#dfd090','#7a6010'],
-  ['Teal & Coral','#a0d8d0','#207068','#f0b090','#904030'],
-  ['Lilac & Sky', '#c8b0e8','#603880','#a0c8f0','#204870'],
-  ['Sage & Amber','#b0d8a0','#306020','#f0d080','#806018'],
-  ['Dusk & Dawn', '#d0a8c8','#702858','#a8c0e0','#284868'],
-  ['Ivory & Slate','#e8e4d4','#706858','#c4ccd8','#384458'],
+  // name, LH hi, LH dk, RH hi, RH dk. The first colour in the name is the right hand (top keyboard, chords).
+  ['Rose & Gold','#dfd090','#7a6010','#f8c0d0','#a03050'],
+  ['Teal & Coral','#f0b090','#904030','#a0d8d0','#207068'],
+  ['Lilac & Sky','#a0c8f0','#204870','#c8b0e8','#603880'],
+  ['Sage & Amber','#f0d080','#806018','#b0d8a0','#306020'],
+  ['Dusk & Dawn','#a8c0e0','#284868','#d0a8c8','#702858'],
+  ['Ivory & Slate','#c4ccd8','#384458','#e8e4d4','#706858'],
 ];
 function pal(){return PALETTES[SETTINGS.palette]||PALETTES[0];}
 // Blend two #rrggbb colours: t=0 gives a, t=1 gives b. Used to calm the colours down in light mode.
@@ -4422,14 +4422,14 @@ function buildSettingsSheet(){
   // Palette
   var palSec=el('div',{cls:'sett-section'});
   palSec.appendChild(el('div',{cls:'sett-label'},'Key Highlight Palette'));
-  palSec.appendChild(el('div',{style:{fontSize:'0.62rem',color:'var(--sub)',fontFamily:JF,marginBottom:'8px'}},'Left hand and right hand colours'));
+  palSec.appendChild(el('div',{style:{fontSize:'0.62rem',color:'var(--sub)',fontFamily:JF,marginBottom:'8px'}},'Right hand and left hand colours'));
   var palGrid=el('div',{cls:'pal-grid'});
   var palBtns=[];
   PALETTES.forEach(function(p,pi){
     var btn=el('div',{cls:'pal-btn'+(SETTINGS.palette===pi?' active':'')});
     var sw=el('div',{cls:'pal-swatch'});
+    sw.appendChild(el('span',{style:{background:p[3]}})); // right hand first, matching the name
     sw.appendChild(el('span',{style:{background:p[1]}}));
-    sw.appendChild(el('span',{style:{background:p[3]}}));
     btn.appendChild(sw);btn.appendChild(document.createTextNode(p[0]));
     btn.addEventListener('click',function(){
       SETTINGS.palette=pi;persist();
