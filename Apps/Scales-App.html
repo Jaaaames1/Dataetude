@@ -178,14 +178,14 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 .tog-slider{position:absolute;inset:0;border-radius:9px;background:#333;transition:background .2s;}
 .tog-slider::before{content:'';position:absolute;width:12px;height:12px;left:3px;top:3px;
   border-radius:50%;background:#fff;transition:transform .2s;}
-.tog-wrap input:checked+.tog-slider{background:#5572d4;}
+.tog-wrap input:checked+.tog-slider{background:var(--acc-tog,#5572d4);}
 .tog-wrap input:checked+.tog-slider::before{transform:translateX(14px);}
 .tog-wrap-sm{position:relative;width:30px;height:16px;cursor:pointer;flex-shrink:0;}
 .tog-wrap-sm input{opacity:0;width:0;height:0;position:absolute;}
 .tog-slider-sm{position:absolute;inset:0;border-radius:8px;background:#333;transition:background .2s;}
 .tog-slider-sm::before{content:'';position:absolute;width:10px;height:10px;left:3px;top:3px;
   border-radius:50%;background:#fff;transition:transform .2s;}
-.tog-wrap-sm input:checked+.tog-slider-sm{background:#5572d4;}
+.tog-wrap-sm input:checked+.tog-slider-sm{background:var(--acc-tog,#5572d4);}
 .tog-wrap-sm input:checked+.tog-slider-sm::before{transform:translateX(14px);}
 .pal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:5px;}
 .pal-btn{border-radius:8px;padding:4px 4px;border:2px solid transparent;
@@ -1400,6 +1400,8 @@ function hexRgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return par
 function applyAccent(t){
   var s=document.documentElement.style,th=SETTINGS.theme,a=curAccent(),light=th==='light';
   // Ascending keeps the theme's own green whatever the accent, so it never looks like Descending
+  // toggles: High Contrast keeps its own blue; Dark and Midnight take a slightly deeper accent so the white knob stays clear
+  s.setProperty('--acc-tog',th==='hc'?'#5572d4':(light?(a.id==='green'?'#17603F':a.light):hexMix(a.dark,'#000000',0.22)));
   s.setProperty('--asc-bg',t.activeBg);s.setProperty('--asc-color',t.activeColor);s.setProperty('--asc-border',t.activeBorder);
   if(a.id==='green'||th==='hc'){
     // the original colours, untouched
