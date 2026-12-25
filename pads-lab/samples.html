@@ -37,11 +37,9 @@ ul.guide li strong{color:rgba(232,232,232,0.75);font-weight:600;}
 .tip{background:rgba(245,170,177,0.06);border:1px solid rgba(245,170,177,0.18);
   border-radius:10px;padding:14px 16px;margin:18px 0;}
 .tip p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
-.tip p::before{content:'💡  ';}
 .highlight{background:rgba(90,170,130,0.06);border:1px solid rgba(90,170,130,0.18);
   border-radius:10px;padding:14px 16px;margin:18px 0;}
 .highlight p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
-.highlight p::before{content:'⚡  ';}
 .nav-links{display:flex;justify-content:space-between;margin-top:56px;
   padding-top:22px;border-top:1px solid rgba(255,255,255,0.06);}
 .nav-links a{color:#f5aab1;text-decoration:none;font-size:0.84rem;}
@@ -76,36 +74,33 @@ footer a:hover{color:#666;}
 <p>The Samples page starts as a blank grid of 8 or 12 pads. Fill each one with your own recording, an imported audio file, or a sound from the built-in library, then perform and loop with them alongside Melody Loops and Chords.</p>
 
 <h2>Adding a Sound</h2>
-<p>Hold any empty pad to open Add Sound, with three ways to fill it:</p>
+<p>Tap any empty pad to open Add Sound, with three ways to fill it:</p>
 <ul class="guide">
   <li><strong>Record</strong>: capture up to 3 seconds from your microphone, with a mandatory listen-back before it's committed to the pad, so a bad take never gets stuck there</li>
   <li><strong>Import</strong>: bring in an audio file from your device</li>
-  <li><strong>Library</strong>: 36 built-in synthesized sounds across Drums, Percussion, FX, Musical and Fun, each with its own preview button separate from selecting it</li>
+  <li><strong>Library</strong>: 36 built-in synthesized sounds across Drums, Percussion, FX, Musical, Texture and Fun, each with its own preview button separate from selecting it</li>
 </ul>
 <div class="tip"><p>The Drums category in the library is the exact same synthesis as the Drums page's own kit, so a Kick sample here sounds identical to the Drums page's Kick pad.</p></div>
 
 <h2>Playing Pads</h2>
-<p>Tap a loaded pad to play it instantly. Hold a loaded pad for Change Sound or Clear Pad.</p>
-
-<h2>Move</h2>
-<p>Rearrange pads to suit your performance: enable Move, tap a pad to select it, then tap another to swap their positions.</p>
+<p>Tap a loaded pad to play it instantly. Hold a loaded pad for Change sound or Clear pad.</p>
 
 <h2>Loop Recorder</h2>
 <p>Eight loop slots record your pad taps and play them back on a seamless cycle, and they're the same 8 slots Melody Loops and Chords use too, not a separate set. Record a sample loop here and it plays alongside a chord loop recorded on the Chords page or a melody recorded on Melody Loops, all from the same shared recorder.</p>
 <ul class="guide">
   <li>Tap an empty slot to arm it. Recording starts cleanly on the next bar</li>
   <li>Tap a stopped slot to queue playback, or a playing slot to queue a clean stop</li>
-  <li>Hold any slot with something recorded for Re-record, Clear, or its own independent <strong>Volume</strong> slider</li>
-  <li>Adjust Cycle length (1× or 2×) to control how many bars each recording captures</li>
+  <li>Hold any slot with something recorded for Re-record, Clear loop, or its own <strong>Vol</strong> slider</li>
+  <li>The <strong>1×/2×</strong> button sets whether each new recording lasts one cycle or two</li>
   <li>The master Play/Stop button starts every recorded slot together, or queues a synchronized stop for everything currently playing, across all three pages</li>
 </ul>
 
 <h2>Saving &amp; Loading Setups</h2>
-<p>Save and Library here cover everything in the shared recording environment at once: every loop across Melody Loops, Chords and Samples, every sample pad assignment, the current tone, key and drum pattern. Saving from the Samples page saves the whole setup, not just what's on this grid.</p>
+<p>Tap the three dots beside the page title on Melody, Samples or Chords to start a new setup, save the current one or load one you saved earlier. A setup covers everything in the shared recording environment at once: every loop across Melody Loops, Chords and Samples, every sample pad assignment, the current tone, key and drum pattern. Saving from the Samples page saves the whole setup, not just what's on this grid.</p>
 <ul class="guide">
-  <li><strong>New</strong>: clears every pad and loop across all three pages, with a confirmation first</li>
-  <li><strong>Save</strong>: stores the current setup under a name; updates it in place next time, or branch off a new version with Save As</li>
-  <li><strong>Library</strong>: browse, load, rename, duplicate or delete saved setups, sorted by name or date. Loading a setup asks for confirmation first, since it replaces everything currently across all three pages</li>
+  <li><strong>New setup</strong>: clears every pad and loop across all three pages, with a confirmation first</li>
+  <li><strong>Save setup</strong>: stores the current setup under a name. Keep the name next time to update it, or change the name to save a new version</li>
+  <li><strong>Load setup</strong>: browse, load, rename, duplicate or delete saved setups, sorted by name or date. Loading a setup asks for confirmation first, since it replaces everything currently across all three pages</li>
 </ul>
 <div class="highlight"><p>Saved setups store references to your sounds, not duplicate copies of the audio itself, so saving many setups stays lightweight even when each one includes real recordings.</p></div>
 

@@ -37,10 +37,9 @@ footer a:hover{color:#666;}
   -webkit-overflow-scrolling:touch;scrollbar-width:none;}
 .screenshots-scroll::-webkit-scrollbar{display:none;}
 .screenshot-item{flex-shrink:0;width:160px;}
-.screenshot-item .ph{width:160px;height:284px;border-radius:16px;
-  border:1px dashed rgba(255,255,255,0.14);display:flex;align-items:center;
-  justify-content:center;background:#0a0a0a;color:#333;font-size:0.72rem;
-  text-align:center;padding:16px;}
+.screenshot-item img{width:160px;height:284px;object-fit:cover;
+  border-radius:16px;border:1px solid rgba(255,255,255,0.08);
+  display:block;background:#0a0a0a;cursor:pointer;}
 .screenshot-item p{font-size:0.75rem;color:#555;margin:8px 0 0;
   text-align:center;line-height:1.4;}
 .section-divider{border:none;border-top:1px solid rgba(255,255,255,0.05);
@@ -48,7 +47,6 @@ footer a:hover{color:#666;}
 .highlight{background:rgba(90,170,130,0.06);border:1px solid rgba(90,170,130,0.18);
   border-radius:10px;padding:14px 16px;margin:0 0 40px;}
 .highlight p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;line-height:1.65;}
-.highlight p::before{content:'⚡  ';}
 .feature-list{list-style:none;margin:0 0 40px;}
 .feature-list li{border-bottom:1px solid rgba(255,255,255,0.05);}
 .feature-list li a{display:flex;align-items:center;gap:16px;
@@ -87,41 +85,59 @@ footer a:hover{color:#666;}
     <div class="screenshots-label">Screenshots</div>
     <div class="screenshots-scroll">
       <div class="screenshot-item">
-        <div class="ph">📸<br>Screenshot<br>coming soon</div>
-        <p>Melody Loops with chord-tone pads</p>
+        <img src="/pads-lab/screenshots/latest/chords.jpg" data-full="/pads-lab/screenshots/latest/full/chords.jpg" alt="Chords page in G major with a progression and drums playing" width="585" height="1266" loading="lazy">
+        <p>Every chord in the key, on pads</p>
       </div>
       <div class="screenshot-item">
-        <div class="ph">📸<br>Screenshot<br>coming soon</div>
-        <p>Chords in any key, with its own loop recorder</p>
+        <img src="/pads-lab/screenshots/latest/drums.jpg" data-full="/pads-lab/screenshots/latest/full/drums.jpg" alt="Drums page with the Rock pattern playing" width="585" height="1266" loading="lazy">
+        <p>Drum patterns, fills and a 12-pad kit</p>
       </div>
       <div class="screenshot-item">
-        <div class="ph">📸<br>Screenshot<br>coming soon</div>
-        <p>Drums with patterns and fills</p>
+        <img src="/pads-lab/screenshots/latest/melody.jpg" data-full="/pads-lab/screenshots/latest/full/melody.jpg" alt="Melody page with pads in G major over a looping progression" width="585" height="1266" loading="lazy">
+        <p>Melody pads that stay in key</p>
       </div>
       <div class="screenshot-item">
-        <div class="ph">📸<br>Screenshot<br>coming soon</div>
-        <p>Sample Pads: record, import, loop</p>
+        <img src="/pads-lab/screenshots/latest/loops.jpg" data-full="/pads-lab/screenshots/latest/full/loops.jpg" alt="Loop recorder with two loops playing, one stopped and one recording" width="585" height="1266" loading="lazy">
+        <p>Eight loop slots to layer</p>
+      </div>
+      <div class="screenshot-item">
+        <img src="/pads-lab/screenshots/latest/samples.jpg" data-full="/pads-lab/screenshots/latest/full/samples.jpg" alt="Samples page with library sounds and a recorded voice on the pads" width="585" height="1266" loading="lazy">
+        <p>Your own recordings and samples</p>
+      </div>
+      <div class="screenshot-item">
+        <img src="/pads-lab/screenshots/latest/chord-patterns.jpg" data-full="/pads-lab/screenshots/latest/full/chord-patterns.jpg" alt="Chord patterns list with Pop / Rock selected" width="585" height="1266" loading="lazy">
+        <p>27 chord patterns, with a preview</p>
+      </div>
+      <div class="screenshot-item">
+        <img src="/pads-lab/screenshots/latest/tone.jpg" data-full="/pads-lab/screenshots/latest/full/tone.jpg" alt="Tone presets and parameters" width="585" height="1266" loading="lazy">
+        <p>Shape the tone with nine presets</p>
+      </div>
+      <div class="screenshot-item">
+        <img src="/pads-lab/screenshots/latest/settings.jpg" data-full="/pads-lab/screenshots/latest/full/settings.jpg" alt="Settings showing themes, fonts and accent colours" width="585" height="1266" loading="lazy">
+        <p>Four themes, four fonts, five accents</p>
       </div>
     </div>
   </div>
 
   <hr class="section-divider">
 
-  <div class="highlight"><p>Melody Loops, Chords and Sample Pads all share one recording environment: the same 8 loop slots, the same Save/Library, even the same tone. Record a chord loop on the Chords page, switch to Melody Loops, and it's sitting right there ready to play alongside whatever you record next.</p></div>
+  <div class="highlight"><p>Melody Loops, Chords and Sample Pads all share one recording environment: the same 8 loop slots, the same saved setups, even the same tone. Record a chord loop on the Chords page, switch to Melody Loops, and it's sitting right there ready to play alongside whatever you record next.</p></div>
 
   <div class="section-label">What's in the app</div>
   <ul class="feature-list">
-    <li><a href="/pads-lab/melody-loops"><div class="ft"><h3>Melody Loops</h3><p>Chord-tone pads for improvising melodies over a progression, with independent Pad and Loop octaves and a shared loop recorder.</p></div><span class="arr">→</span></a></li>
+    <li><a href="/pads-lab/melody-loops"><div class="ft"><h3>Melody Loops</h3><p>Pads tuned to your key for improvising over a progression, with separate Pad and Loop octaves and a shared loop recorder.</p></div><span class="arr">→</span></a></li>
     <li><a href="/pads-lab/chords"><div class="ft"><h3>Chords</h3><p>Every diatonic chord in the current key on 8 or 12 pads. Record your own chord loops, or play along to a built-in progression library.</p></div><span class="arr">→</span></a></li>
     <li><a href="/pads-lab/drums"><div class="ft"><h3>Drums</h3><p>Four drum patterns with queued fills, tempo and volume control, and a full 12-pad kit you can rearrange with Move mode.</p></div><span class="arr">→</span></a></li>
     <li><a href="/pads-lab/samples"><div class="ft"><h3>Sample Pads</h3><p>Record your own sounds, import audio files, or choose from 36 built-in sounds, then loop them alongside everything else.</p></div><span class="arr">→</span></a></li>
-    <li><a href="/pads-lab/settings"><div class="ft"><h3>Themes &amp; Settings</h3><p>Four themes, haptic feedback, background playback and configurable defaults for how the app opens.</p></div><span class="arr">→</span></a></li>
+    <li><a href="/pads-lab/settings"><div class="ft"><h3>Themes &amp; Settings</h3><p>Four themes, four fonts, five accent colours, haptic feedback, background playback and defaults.</p></div><span class="arr">→</span></a></li>
   </ul>
 
   <a href="/pads-lab/guide" class="guide-cta">View full user guide →</a>
 </main>
 
 <footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
+<script src="/assets/lightbox.js?v=20261225a"></script>
 <script src="/assets/menu.js?v=20261224j"></script>
+<script src="/assets/motion.js?v=20261224i"></script>
 </body>
 </html>

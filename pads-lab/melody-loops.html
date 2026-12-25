@@ -37,11 +37,9 @@ ul.guide li strong{color:rgba(232,232,232,0.75);font-weight:600;}
 .tip{background:rgba(245,170,177,0.06);border:1px solid rgba(245,170,177,0.18);
   border-radius:10px;padding:14px 16px;margin:18px 0;}
 .tip p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
-.tip p::before{content:'💡  ';}
 .highlight{background:rgba(90,170,130,0.06);border:1px solid rgba(90,170,130,0.18);
   border-radius:10px;padding:14px 16px;margin:18px 0;}
 .highlight p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
-.highlight p::before{content:'⚡  ';}
 .nav-links{display:flex;justify-content:space-between;margin-top:56px;
   padding-top:22px;border-top:1px solid rgba(255,255,255,0.06);}
 .nav-links a{color:#f5aab1;text-decoration:none;font-size:0.84rem;}
@@ -73,10 +71,10 @@ footer a:hover{color:#666;}
 <div class="doc-layout">
 <aside class="side"><div class="side-label">Pads Loop Lab</div><nav aria-label="Pads Loop Lab pages"><a href="/pads-lab/guide">Full guide</a><a href="/pads-lab/drums">Drums</a><a href="/pads-lab/chords">Chords</a><a href="/pads-lab/melody-loops" aria-current="page">Melody Loops</a><a href="/pads-lab/samples">Sample Pads</a><a href="/pads-lab/settings">Themes &amp; Settings</a></nav></aside>
 <main class="doc">
-<p>The Melody Loops page gives you chord-tone pads to improvise over. Tap in time with a chord progression and every pad stays musically in key.</p>
+<p>The Melody Loops page gives you 8 or 12 pads tuned to your key. Set a chord pattern looping, tap in time, and every pad stays in key.</p>
 
 <h2>Melody Pads</h2>
-<p>The pad grid always plays notes belonging to the current chord, so anything you tap fits. Choose 8 or 12 pads for a wider range.</p>
+<p>The pads play the notes of the current key, major or natural minor, starting from the root. Each one shows its note name and octave, and each note has its own colour. Switch between 8 and 12 pads for a wider range.</p>
 
 <h2>Pad Octave &amp; Loop Octave</h2>
 <ul class="guide">
@@ -86,23 +84,23 @@ footer a:hover{color:#666;}
 <div class="tip"><p>Keeping these independent means you can play a bass-register lead over the accompaniment, or shift the accompaniment down a register while your pads stay put, so there's no need to touch both together.</p></div>
 
 <h2>Chord Pattern</h2>
-<p>Choose a built-in progression to play underneath your melody: Pop/Rock, Blues, Jazz, Gospel, Soul/R&amp;B and more, in both major and minor. The chords advance automatically in time; your melody pads follow whatever chord is currently playing. The <strong>Chord Tone</strong> button shapes the sound of this accompaniment specifically. It's separate from the tone of the pads themselves.</p>
+<p>Choose a built-in progression to play underneath your melody: Pop/Rock, Blues, Jazz, Gospel, Soul/R&amp;B and more, in both major and minor. The chords advance automatically in time while your pads stay in the same key. The <strong>Chord tone</strong> button shapes the sound of this accompaniment specifically. It's separate from the tone of the pads themselves.</p>
 
 <h2>Arp</h2>
 <p>Toggles an arpeggiator on the chord accompaniment. Instead of the chord playing as a block, its notes ripple in sequence underneath your melody.</p>
 
 <h2>Key</h2>
-<p>Tap Key Up to shift everything up 3 semitones, or open the key picker to jump straight to a specific key. Key (and Major/Minor) are shared across Melody Loops and Chords. Change it from either page and both follow. If anything's currently playing, the change queues cleanly to the next bar rather than landing mid-phrase.</p>
+<p>Tap the Key button (with the up arrow) to shift everything up 3 semitones, or open the key picker to jump straight to a specific key. After a key change, a round arrow button appears that takes you back to the key you started in. Key (and Major/Minor) are shared across Melody Loops and Chords. Change it from either page and both follow. If anything's currently playing, the change queues cleanly to the next bar rather than landing mid-phrase.</p>
 
 <h2>Loop Recorder</h2>
 <p>Melody Loops, Chords and Sample Pads all share the same 8 loop slots and the same recording engine. Record a melody pad performance here and it sits alongside anything you've recorded on the Chords or Samples pages, ready to play together.</p>
 <ul class="guide">
   <li>Tap an empty slot to arm it. Recording starts cleanly on the next bar</li>
-  <li>Tap while recording to stop early, or let it fill the full cycle automatically</li>
+  <li>Recording stops by itself at the end of the cycle. Tap again before it starts to cancel</li>
   <li>Tap a stopped slot to queue playback. It joins in cleanly on the next bar</li>
   <li>Tap a playing slot to queue a stop. It finishes the current loop first and never cuts off mid-phrase</li>
-  <li>Hold any slot with something recorded for Re-record, Clear, or its own independent <strong>Volume</strong> slider</li>
-  <li>The <strong>1×/2×</strong> button sets how many bars each new recording captures</li>
+  <li>Hold any slot with something recorded for Re-record, Clear loop, or its own <strong>Vol</strong> slider</li>
+  <li>The <strong>1×/2×</strong> button sets whether each new recording lasts one cycle or two. A cycle is one pass of your chord pattern, or 8 beats if none is playing</li>
   <li>The master Play/Stop button starts or stops every recorded slot together, across all three pages, since they're the same slots</li>
 </ul>
 <div class="tip"><p>Because the loop recorder is shared, re-recording a slot from the Chords page changes what plays back here too. They're the same loop, just recorded from wherever's convenient.</p></div>
