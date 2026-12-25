@@ -211,7 +211,9 @@ body.hide-word-count .sec-stats,body.hide-word-count .song-stats{display:none;}
 
 .song-stats{font-family:var(--uif);font-size:0.62rem;color:var(--sub);
   letter-spacing:0.03em;margin:0 2px 14px;}
-.add-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.add-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;}
+.add-row .pill{padding:7px 0;font-size:min(0.67rem,2.7vw);letter-spacing:0.02em;line-height:1.2;white-space:nowrap;text-align:center;}
+@media(orientation:landscape){.add-row .pill{font-size:min(0.67rem,1.6vw);}}
 
 /* View mode */
 .view-cols{column-gap:36px;}
