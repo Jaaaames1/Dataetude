@@ -6534,7 +6534,7 @@ function refreshChordPage(){
   var _invIsHC=(SETTINGS.theme==='hc');
   var _rootText=_invIsLight?'#555':(_invIsHC?'#ffcc00':'#888');
   var INV_COLORS=_invIsLight?[
-    {bg:'rgba(0,0,0,0.06)',border:'rgba(0,0,0,0.3)',text:_rootText}, // R - grey, dark border for visibility on light bg
+    {bg:'#F0F0F0',border:'#B3B3B3',text:_rootText}, // R - grey, solid so it looks the same on a white card and on the selected (gold) row
     {bg:'rgba(124,77,230,0.18)',border:'rgba(124,77,230,0.55)',text:'#4a1fa8'}, // 1st - purple
     {bg:'rgba(40,100,220,0.18)',border:'rgba(40,100,220,0.55)',text:'#0f3a8a'}, // 2nd - blue
     {bg:'rgba(180,140,0,0.18)',border:'rgba(180,140,0,0.6)',text:'#5c4400'}  // 3rd - gold
@@ -6625,9 +6625,9 @@ function refreshChordPage(){
         var invC=INV_COLORS[ii];
         var ib=el('button',{style:{
           padding:'5px 8px',borderRadius:'8px',fontFamily:JF,fontSize:'0.55rem',
-          letterSpacing:'0.04em',border:'1px solid '+(isSI?(isSel&&_csl&&ii===0?'#5E5A53':invC.border):'var(--border)'),
-          background:isSI?(isSel&&_csl?(ii===0?'#5E5A53':invSolid(invC.bg)):invC.bg):(isSel&&_csl?'#FFFFFF':'transparent'),
-          color:isSI?(isSel&&_csl&&ii===0?'#FFFFFF':invC.text):'var(--sub)',
+          letterSpacing:'0.04em',border:'1px solid '+(isSI?invC.border:'var(--border)'),
+          background:isSI?(isSel&&_csl?invSolid(invC.bg):invC.bg):(isSel&&_csl?'#FFFFFF':'transparent'),
+          color:isSI?invC.text:'var(--sub)',
           cursor:'pointer',whiteSpace:'nowrap',minWidth:'36px',textAlign:'center'
         }},lbl);
         (function(invIdx,uidKey,diIdx,cDef){
