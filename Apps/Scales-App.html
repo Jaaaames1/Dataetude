@@ -170,9 +170,9 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 
 /* Settings */
 .sett-section{background:var(--faint);border:1px solid var(--border);
-  border-radius:12px;padding:14px;margin-bottom:12px;}
+  border-radius:12px;padding:11px 12px;margin-bottom:9px;}
 .sett-label{font-size:0.6rem;color:var(--sub);font-family:var(--uif);
-  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;}
+  letter-spacing:0.12em;text-transform:uppercase;margin-bottom:7px;}
 .tog-wrap{position:relative;width:44px;height:24px;cursor:pointer;flex-shrink:0;}
 .tog-wrap input{opacity:0;width:0;height:0;position:absolute;}
 .tog-slider{position:absolute;inset:0;border-radius:12px;background:#333;transition:background .2s;}
@@ -187,12 +187,12 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
   border-radius:50%;background:#fff;transition:transform .2s;}
 .tog-wrap-sm input:checked+.tog-slider-sm{background:#5572d4;}
 .tog-wrap-sm input:checked+.tog-slider-sm::before{transform:translateX(14px);}
-.pal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;}
-.pal-btn{border-radius:8px;padding:6px 4px;border:2px solid transparent;
+.pal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:5px;}
+.pal-btn{border-radius:8px;padding:4px 4px;border:2px solid transparent;
   font-family:var(--uif);font-size:0.55rem;letter-spacing:0.04em;
   cursor:pointer;text-align:center;background:var(--faint);color:var(--text);transition:border-color .15s;}
 .pal-btn.active{border-color:var(--ov-border);}
-.pal-swatch{display:flex;height:10px;border-radius:3px;overflow:hidden;margin-bottom:4px;}
+.pal-swatch{display:flex;height:8px;border-radius:3px;overflow:hidden;margin-bottom:3px;}
 .pal-swatch span{flex:1;}
 
 /* Transport controls */
@@ -1232,7 +1232,7 @@ var SETTINGS={theme:'dark',palette:0,tempo:120,haptic:false,playOnLock:false,tra
   defaultKey:'C',defaultScaleType:'Major',showNoteNames:true,solfege:false,darkKeys:false,dismissedUpdateVersion:null,whatsNewSeen:0,font:'liberation',accent:'green'};
 // App fonts, all built into this file. Liberation Sans is the default.
 var APP_FONTS=[{id:'liberation',label:'Liberation Sans',fam:"'Liberation Sans',sans-serif"},{id:'josefin',label:'Josefin Sans',fam:"'Josefin Sans',sans-serif"},
-  {id:'atkinson',label:'Atkinson Hyperlegible',fam:"'Atkinson Hyperlegible',sans-serif"},{id:'nunito',label:'Nunito',fam:"'Nunito',sans-serif"}];
+  {id:'atkinson',label:'Atkinson',fam:"'Atkinson Hyperlegible',sans-serif"},{id:'nunito',label:'Nunito',fam:"'Nunito',sans-serif"}];
 function appFont(){for(var i=0;i<APP_FONTS.length;i++)if(APP_FONTS[i].id===SETTINGS.font)return APP_FONTS[i];return APP_FONTS[0];}
 function applyFont(){document.documentElement.style.setProperty('--uif',appFont().fam);}
 var PALETTES=[
@@ -4322,11 +4322,11 @@ function buildSettingsSheet(){
   var thSec=el('div',{cls:'sett-section'});
   thSec.appendChild(el('div',{cls:'sett-label'},'Appearance'));
   // Three theme buttons instead of binary toggle
-  var themeRow=el('div',{style:{display:'flex',gap:'6px',marginTop:'4px'}});
+  var themeRow=el('div',{style:{display:'flex',gap:'5px',marginTop:'2px'}});
   var themeBtns={};
   [{id:'midnight',label:'Midnight'},{id:'dark',label:'Dark'},{id:'hc',label:'High Contrast'},{id:'light',label:'Light'}].forEach(function(th){
     var b=el('button',{style:{
-      flex:'1',padding:'7px 4px',borderRadius:'10px',fontFamily:JF,fontSize:'0.65rem',
+      flex:'1',padding:'7px 2px',borderRadius:'9px',fontFamily:JF,fontSize:'0.6rem',whiteSpace:'nowrap',
       fontWeight:'600',border:'1px solid var(--border)',cursor:'pointer',
       background:SETTINGS.theme===th.id?'var(--active-bg)':'var(--faint)',
       color:SETTINGS.theme===th.id?'var(--active-color)':'var(--sub)',
@@ -4372,13 +4372,13 @@ function buildSettingsSheet(){
   // Font — each choice is shown in its own font
   var fontSec=el('div',{cls:'sett-section'});
   fontSec.appendChild(el('div',{cls:'sett-label'},'Font'));
-  var fontGrid=el('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'6px',marginTop:'4px'}});
+  var fontGrid=el('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'5px',marginTop:'2px'}});
   var fontBtns={};
   function paintFontBtns(){Object.keys(fontBtns).forEach(function(k){var on=k===appFont().id,b=fontBtns[k];
     b.style.background=on?'var(--active-bg)':'var(--faint)';b.style.color=on?'var(--active-color)':'var(--sub)';
     b.style.borderColor=on?'rgba(var(--acc-soft-rgb),0.4)':'var(--border)';b.setAttribute('aria-pressed',on?'true':'false');});}
   APP_FONTS.forEach(function(f){
-    var b=el('button',{style:{padding:'9px 6px',borderRadius:'10px',fontFamily:f.fam,fontSize:'0.72rem',fontWeight:'600',
+    var b=el('button',{style:{padding:'6px 4px',borderRadius:'9px',fontFamily:f.fam,fontSize:'0.64rem',fontWeight:'600',whiteSpace:'nowrap',
       border:'1px solid var(--border)',cursor:'pointer',lineHeight:'1.2'}},f.label);
     b.onclick=function(){
       if(SETTINGS.font===f.id)return;
@@ -4395,17 +4395,17 @@ function buildSettingsSheet(){
   var accSec=el('div',{cls:'sett-section'});
   accSec.appendChild(el('div',{cls:'sett-label'},'Accent colour'));
   accSec.appendChild(el('div',{style:{fontSize:'0.62rem',color:'var(--sub)',fontFamily:JF,marginTop:'2px'}},'Buttons, sliders and selected options'));
-  var accRow=el('div',{style:{display:'flex',justifyContent:'space-between',gap:'4px',marginTop:'10px'}});
+  var accRow=el('div',{style:{display:'flex',justifyContent:'space-between',gap:'4px',marginTop:'7px'}});
   var accBtns={};
   function paintAccBtns(){var cur=curAccent().id,lt=SETTINGS.theme==='light';ACCENTS.forEach(function(a){var o=accBtns[a.id],on=a.id===cur;
     o.dot.style.background=lt?a.light:a.dark;
-    o.dot.style.boxShadow=on?'0 0 0 2px var(--main-bg),0 0 0 4px '+(lt?a.light:a.dark):'none';
-    o.dot.innerHTML=on?'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="'+(lt?'#ffffff':'#0c0b12')+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
+    o.dot.style.boxShadow=on?'0 0 0 2px var(--main-bg),0 0 0 3.5px '+(lt?a.light:a.dark):'none';
+    o.dot.innerHTML=on?'<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="'+(lt?'#ffffff':'#0c0b12')+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
     o.lab.style.color=on?'var(--text)':'var(--sub)';o.lab.style.fontWeight=on?'700':'400';o.b.setAttribute('aria-pressed',on?'true':'false');});}
   ACCENTS.forEach(function(a){
-    var b=el('button',{'aria-label':a.name+' accent',style:{background:'transparent',border:'none',cursor:'pointer',display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',padding:'4px 2px',flex:'1',minWidth:'0'}});
-    var dot=el('span',{style:{width:'34px',height:'34px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center'}});
-    var lab=el('span',{style:{fontSize:'0.62rem',fontFamily:JF}},a.name);
+    var b=el('button',{'aria-label':a.name+' accent',style:{background:'transparent',border:'none',cursor:'pointer',display:'flex',flexDirection:'column',alignItems:'center',gap:'4px',padding:'3px 2px',flex:'1',minWidth:'0'}});
+    var dot=el('span',{style:{width:'24px',height:'24px',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center'}});
+    var lab=el('span',{style:{fontSize:'0.56rem',fontFamily:JF}},a.name);
     b.appendChild(dot);b.appendChild(lab);
     b.onclick=function(){if(SETTINGS.accent===a.id)return;SETTINGS.accent=a.id;applyTheme();persist();paintAccBtns();if(typeof paintFontBtns==='function')paintFontBtns();
       Object.keys(themeBtns).forEach(function(k){var act=k===SETTINGS.theme;themeBtns[k].style.background=act?'var(--active-bg)':'var(--faint)';themeBtns[k].style.color=act?'var(--active-color)':'var(--sub)';});};
