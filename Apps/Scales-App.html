@@ -1440,9 +1440,6 @@ function applyTheme(){
   s.setProperty('--note-num',t.noteNum);s.setProperty('--kb-bg',t.kbBg);
   s.setProperty('--hdr-bg',t.hdrBg||t.sbBg);
   s.setProperty('--hdr-label',t.hdrLabel||t.subText);
-  var th0=SETTINGS.theme;
-  s.setProperty('--wm-a',th0==='hc'?'#ffff00':(th0==='light'?'#A3324F':'#F9B0C8'));
-  s.setProperty('--wm-b',th0==='hc'?'#ffffff':(th0==='light'?'#1F1D1A':'#F7F1E1'));
   ['relColor:rel-color','relLabel:rel-label','parColor:par-color','parLabel:par-label','kcColor:kc-color','kcLabel:kc-label','subBtnBg:sub-btn-bg'].forEach(function(m){
     m=m.split(':');if(t[m[0]])s.setProperty('--'+m[1],t[m[0]]);else s.removeProperty('--'+m[1]);});
   s.setProperty('--hdr-title',t.hdrTitle||'#aaa'); // Metronome / Glossary page titles in the header
@@ -7260,11 +7257,7 @@ function buildUI(){
   var hdr=el('div',{style:{position:'relative',background:'var(--hdr-bg)',
     borderBottom:'1px solid var(--border)',
     padding:'calc(12px + env(safe-area-inset-top)) 132px 10px 14px'}});
-  // brand wordmark, as on dataetude.co.uk and the Play banners: "Piano Scales" in pink, "Lab" in cream
-  var wm=el('div',{style:{fontFamily:JF,fontSize:'0.62rem',fontWeight:'700',letterSpacing:'0.01em',lineHeight:'1.2',marginBottom:'1px'}});
-  wm.appendChild(el('span',{style:{color:'var(--wm-a)'}},'Piano Scales '));
-  wm.appendChild(el('span',{style:{color:'var(--wm-b)'}},'Lab'));
-  hdr.appendChild(wm);
+  hdr.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.5rem',letterSpacing:'0.2em',color:'var(--hdr-label)',textTransform:'uppercase'}},'Piano Scales Lab'));
   var titleWrap=el('div',{style:{position:'relative'}});
   UI.title=el('div',{style:{fontFamily:JF,fontSize:'1rem',fontWeight:'700',color:color,letterSpacing:'0.03em',lineHeight:'1.2'}},sName());
   UI.notes=el('div',{style:{display:'flex',gap:'4px',flexWrap:'nowrap',marginTop:'4px',lineHeight:'1.3'}});
