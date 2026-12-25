@@ -355,3 +355,24 @@ main.doc .section-head::after{content:"";position:absolute;left:0;bottom:-2px;wi
 @media (prefers-reduced-transparency:reduce){.jumpbar,.secbar{background:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media (prefers-contrast:more){.jumpbar,.secbar{background:var(--ink)!important;border-bottom:1px solid var(--cream)!important}}
 @media (prefers-reduced-motion:reduce){.btn-main:active,.btn-ghost:active,.btn-text:active,.menu-btn:active,.menu-close:active,.lb-close:active,.totop:active,.pills a:active,.nav-links a:active,.app-row:active{scale:none}}
+
+/* Page-to-page morphing: header and sidebar stay put, the current sidebar item and title glide, the page content slides across */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-header}
+.side{view-transition-name:side}
+.side nav a[aria-current]{view-transition-name:side-current}
+.page-header h1{view-transition-name:page-title}
+::view-transition-group(*){animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(side-current),::view-transition-new(side-current),
+::view-transition-old(page-title),::view-transition-new(page-title){height:100%;width:auto;object-fit:none;object-position:left center}
+::view-transition-old(root){animation:.12s cubic-bezier(.4,0,1,1) both vt-out}
+::view-transition-new(root){animation:.24s cubic-bezier(.2,.8,.2,1) .08s both vt-in}
+::view-transition-old(side-current),::view-transition-old(page-title){animation:.1s linear both vt-fade-out}
+::view-transition-new(side-current),::view-transition-new(page-title){animation:.18s ease-out .1s both vt-fade-in}
+@keyframes vt-fade-out{to{opacity:0}}
+@keyframes vt-fade-in{from{opacity:0}}
+@keyframes vt-out{to{opacity:0;transform:translateX(-16px)}}
+@keyframes vt-in{from{opacity:0;transform:translateX(24px)}}
+/* Arriving by a morph: skip the title's own rise-in so the two don't fight */
+html.vt .page-header>*,html.vt .hero>*,html.vt .hero-grid>div:first-child>*,html.vt .hero-grid .phones{animation:none}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
