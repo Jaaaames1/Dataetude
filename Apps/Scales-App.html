@@ -4325,11 +4325,11 @@ function buildSettingsSheet(){
   var thSec=el('div',{cls:'sett-section'});
   thSec.appendChild(el('div',{cls:'sett-label'},'Appearance'));
   // Three theme buttons instead of binary toggle
-  var themeRow=el('div',{style:{display:'flex',gap:'5px',marginTop:'2px'}});
+  var themeRow=el('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'5px',marginTop:'2px'}});
   var themeBtns={};
   [{id:'midnight',label:'Midnight'},{id:'dark',label:'Dark'},{id:'hc',label:'High Contrast'},{id:'light',label:'Light'}].forEach(function(th){
     var b=el('button',{style:{
-      flex:'1',padding:'7px 2px',borderRadius:'9px',fontFamily:JF,fontSize:'0.6rem',whiteSpace:'nowrap',
+      padding:'6px 4px',borderRadius:'9px',fontFamily:JF,fontSize:'0.64rem',whiteSpace:'nowrap',lineHeight:'1.2',
       fontWeight:'600',border:'1px solid var(--border)',cursor:'pointer',
       background:SETTINGS.theme===th.id?'var(--active-bg)':'var(--faint)',
       color:SETTINGS.theme===th.id?'var(--active-color)':'var(--sub)',
