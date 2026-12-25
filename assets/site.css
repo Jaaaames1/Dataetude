@@ -274,7 +274,7 @@ th{font-size:14px}
 .menu-group[open]::details-content,.menu-subgroup[open]::details-content{block-size:auto;opacity:1}
 .menu-group>summary:after,.menu-subgroup summary:after{transition:transform .3s cubic-bezier(.4,0,.2,1),margin .3s cubic-bezier(.4,0,.2,1)}
 
-/* 3. Text reveal: page titles rise in on load, home and app sections rise in as they scroll into view */
+/* 3. Text reveal: page titles rise in on load (only the top of the page; the rest stays still) */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .page-header>*,.hero>*,.hero-grid>div:first-child>*,.hero-grid .phones{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .page-header>:nth-child(2),.hero>:nth-child(2),.hero-grid>div:first-child>:nth-child(2){animation-delay:.08s}
@@ -282,11 +282,7 @@ th{font-size:14px}
 .hero>:nth-child(4),.hero-grid>div:first-child>:nth-child(4){animation-delay:.24s}
 .hero>:nth-child(5){animation-delay:.3s}
 .hero-grid .phones{animation-delay:.2s;animation-duration:.9s}
-@supports (animation-timeline:view()){
-  .reveal,.band .h2,.band .kicker,.feat .call,.feat>.phone,.links,.free .big,.three>div,.proof,.shots-head,.shots figure,
-  .more h2,.app-row,.feature-list li,.screenshots-label,.section-label,.screenshots-scroll{
-    animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-}
+
 
 /* 4. Shimmer: one slow sweep of light across "Free forever" when it comes into view */
 @supports (-webkit-background-clip:text) or (background-clip:text){
@@ -306,7 +302,8 @@ th{font-size:14px}
 .big .shimmer{color:var(--cream)}.big .shimmer span{color:var(--pink)}
 .menu-panel{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;border-bottom:none!important}
 /* Screenshot viewer */
-.screenshot-item img,.shots img{cursor:zoom-in;transition:transform .25s ease,border-color .25s ease}
+.screenshot-item img,.shots img{cursor:zoom-in;transition:transform .25s ease,border-color .25s ease,scale .1s ease-out}
+.screenshot-item img:active,.shots img:active{scale:.97}
 @media (hover:hover) and (pointer:fine){.screenshot-item img:hover,.shots img:hover{transform:translateY(-3px);border-color:rgba(249,176,200,.45)}}
 .screenshot-item img:focus:not(:focus-visible),.shots img:focus:not(:focus-visible){outline:none}
 .lightbox{position:fixed;inset:0;z-index:9999;background:rgba(5,4,9,.94);display:flex;align-items:center;justify-content:center;
@@ -340,3 +337,21 @@ main.doc .section-head h2{border-top:none;padding-top:0;margin-top:0}
 main.doc .section-head h2::before{display:none}
 main.doc .section-head{position:relative;margin-top:56px}
 main.doc .section-head::after{content:"";position:absolute;left:0;bottom:-2px;width:40px;height:3px;border-radius:2px;background:var(--pink)}
+
+/* Fluid feel (after Apple's Designing Fluid Interfaces) */
+/* Press: things give a little the moment a finger lands, not when it lifts */
+.btn-main,.btn-ghost,.btn-text,.menu-btn,.menu-close,.lb-close,.totop,.app-row,.screenshot-item img,.shots img,.pills a,.nav-links a{
+  -webkit-tap-highlight-color:transparent}
+.btn-main,.btn-ghost,.btn-text,.menu-btn,.menu-close,.lb-close,.app-row{transition:scale .1s ease-out,background-color .15s,color .15s,border-color .15s}
+.totop{transition:scale .1s ease-out,opacity .2s}
+.pills a{transition:scale .1s ease-out,background-color .15s,color .15s,border-color .15s!important}
+.btn-main:active,.btn-ghost:active,.btn-text:active,.menu-btn:active,.menu-close:active,.lb-close:active,.totop:active,.pills a:active,.nav-links a:active{scale:.97}
+.app-row:active{scale:.985}
+/* Pinned bars: a translucent layer the page scrolls under */
+.jumpbar,.secbar{background:rgba(12,11,18,.72)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important}
+/* Type: tighter tracking and leading as headings get bigger */
+.page-header h1,.hero h1{letter-spacing:-.02em;line-height:1.05}
+.section-head h2,main.doc h2,.band .h2,.more h2{letter-spacing:-.015em}
+@media (prefers-reduced-transparency:reduce){.jumpbar,.secbar{background:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (prefers-contrast:more){.jumpbar,.secbar{background:var(--ink)!important;border-bottom:1px solid var(--cream)!important}}
+@media (prefers-reduced-motion:reduce){.btn-main:active,.btn-ghost:active,.btn-text:active,.menu-btn:active,.menu-close:active,.lb-close:active,.totop:active,.pills a:active,.nav-links a:active,.app-row:active{scale:none}}
