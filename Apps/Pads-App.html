@@ -607,6 +607,11 @@ html[data-theme=hc] .tog-wrap input:checked+.tog-slider::before{background:#000;
 .pg button .ico{width:1em;height:1em;}
 .oct-row.tight .pg .ic{gap:0.12em;}
 @media(max-width:340px){.mv{display:none;}.oct-row.tight .pg>button:not(:nth-child(n+3)) .ico{display:none;}.cpad-label[style*="min-width"]{letter-spacing:0;}}
+/* the playing chord pattern, on Samples and Drums */
+.pat-txt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;}
+.cpad-sidebar .pat-txt{flex-direction:column;align-items:stretch;gap:3px;}
+.pat-name{min-width:0;font-family:var(--uif);font-size:0.67rem;color:var(--rh-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cpad-sidebar .pat-row{margin-top:3px;}
 /* chips in Settings, panels and pop-ups: Default Scale Type / Default Metro Sound */
 .sc{padding:6px 2px;border-radius:8px;font-family:var(--uif);font-size:min(0.55rem,2.5vw);font-weight:400;letter-spacing:0;text-align:center;
   white-space:nowrap;cursor:pointer;min-width:0;background:var(--ov-bg);color:var(--sub);border:1px solid var(--ov-border);}
@@ -3359,11 +3364,13 @@ var WHATS_NEW={build:2,version:'1.1.0',items:[
   {tag:'New',text:'Accent colour setting: pick from five colours for buttons, sliders and selected options.'},
   {tag:'New',text:'Font choice in Settings, with four built-in fonts.'},
   {tag:'New',text:'Line icons throughout, drawn to match every theme.'},
+  {tag:'New',text:'Samples and Drums show the chord pattern that is playing, with a stop button.'},
   {tag:'Improved',text:'Fresh design matching Piano Scales Lab.'},
   {tag:'Improved',text:'Warmer text in Dark, and a new Light theme.'},
   {tag:'Improved',text:'Clearer controls in every theme. New, Save and Load setup now live in the menu beside the page title.'},
   {tag:'Improved',text:'The Android back button steps back through every pop-up, panel and page.'},
-  {tag:'Fixed',text:'The app now reopens on the Chords tab if that is where you left it.'}
+  {tag:'Fixed',text:'The app now reopens on the Chords tab if that is where you left it.'},
+  {tag:'Fixed',text:'The loops play button now shows the right symbol with the phone sideways.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
@@ -3820,6 +3827,7 @@ function _scheduleLooperRelease(nodes,releaseTime,noteTone){
 }
 
 function updateLooperUI(){
+  paintLoopMasters();
   if(!UI.looperSlotBtns)return;
   UI.looperSlotBtns.forEach(function(btn,i){
     var slot=LOOPER.slots[i];
@@ -3847,6 +3855,7 @@ function updateLooperUI(){
   }
 }
 function updateSampLoopUI(){
+  paintLoopMasters();
   if(!UI.sampLoopSlotBtns)return;
   UI.sampLoopSlotBtns.forEach(function(btn,i){
     var slot=LOOPER.slots[i];
@@ -3865,6 +3874,7 @@ function updateSampLoopUI(){
   }
 }
 function updateChordLoopUI(){
+  paintLoopMasters();
   if(!UI.chordLoopSlotBtns)return;
   UI.chordLoopSlotBtns.forEach(function(btn,i){
     var slot=LOOPER.slots[i];
@@ -5444,7 +5454,33 @@ function mlStop(killHeldPads){
   if(killHeldPads)mlKillHeldPadAudio();
   mlSetUI();
 }
+// Samples and Drums have no chord pattern controls of their own, so while a pattern is playing
+// they show its name with a stop button. The row is only there while something is playing.
+function patternRow(){
+  var p=el('div',{cls:'cpad-panel pat-row'}),line=el('div',{cls:'cpad-row',style:{gap:'8px'}});
+  line.appendChild(el('div',{cls:'pat-txt'},[el('span',{cls:'cpad-label',style:{flexShrink:'0'}},'Chord pattern'),el('span',{cls:'pat-name'})]));
+  var b=el('button',{'data-role':'play',cls:'cpad-drum-btn active','aria-label':'Stop chord pattern',style:{touchAction:'none'}},ic('stop'));
+  b.title='Stop chord pattern';
+  tapAction(b,function(){if(ML.active)mlStop();});
+  line.appendChild(b);p.appendChild(line);
+  patternRowPaint(p);
+  return p;
+}
+function patternRowPaint(p){
+  var g=ML.active&&PROGRESSIONS[ML.progKey]&&PROGRESSIONS[ML.progKey][ML.progIdx];
+  p.style.display=ML.active?'':'none';
+  p.querySelector('.pat-name').textContent=g?g.genre.split(':')[0].trim():'Playing';
+}
+// Every loops play/stop button on the page, upright or sideways, shows the same true state.
+function paintLoopMasters(){
+  var on=LOOPER.slots.some(function(s){return s.state==='playing';});
+  document.querySelectorAll('[data-loops]').forEach(function(b){
+    setIc(b,on?'stop':'play');b.className='cpad-drum-btn'+(on?' active':'');
+    b.title=on?'Stop all playing loops (at their next bar)':'Play all loops that have something recorded';
+  });
+}
 function mlSetUI(){
+  document.querySelectorAll('.pat-row').forEach(patternRowPaint);
   var activeStyle={background:'var(--active-bg)',color:'var(--active-color)',borderColor:'rgba(var(--acc-soft-rgb),0.4)'};
   var inactiveStyle={background:'',color:'',borderColor:''};
   function applyToggle(btns,isOn){
@@ -7163,6 +7199,7 @@ function buildChordPadPage(){
     row3.appendChild(UI.cpadMoveBtn);
   }
   panBeat.appendChild(row3);
+  if(DR.drumPadMode)ctrl.appendChild(patternRow());
 
   if(DR.melodyMode){
     // Melody row: accompaniment controls (Chord Pattern, Tone, Arp, Key
@@ -7693,7 +7730,7 @@ function buildChordPadPage(){
       loopEngineEnsureRunning();
       updateLooperUI();
     }
-    var mlLoopMasterBtn=el('button',{'data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
+    var mlLoopMasterBtn=el('button',{'data-loops':'1','data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
     mlLoopMasterBtn.title='Play all loops that have something recorded';
     mlLoopMasterBtn.addEventListener('pointerdown',function(ev){
       ev.stopPropagation();
@@ -7930,6 +7967,7 @@ function buildChordPadPage(){
   });
   sbDrumGrid.appendChild(sbStopBtn);
   UI.cpadSidebar.appendChild(sbDrumGrid);
+  if(DR.drumPadMode)UI.cpadSidebar.appendChild(patternRow());
   UI.cpadStopBtnSidebar=sbStopBtn;
   UI.cpadDrumBtnsSidebar=sbDrumBtns;
 
@@ -8202,7 +8240,7 @@ function buildChordPadPage(){
       (slotIdx<4?sbLoopRow1:sbLoopRow2).appendChild(btn);
       UI.looperSlotBtns.push(btn);
     });
-    var sbLoopMasterBtn=el('button',{'data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
+    var sbLoopMasterBtn=el('button',{'data-loops':'1','data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
     sbLoopMasterBtn.title='Play all loops that have something recorded';
     tapAction(sbLoopMasterBtn,function(ev){mlLoopMasterPlayStop();});;
     UI.mlLoopMasterBtnSidebar=sbLoopMasterBtn;
@@ -8403,7 +8441,7 @@ function buildChordPadPage(){
       (slotIdx<4?sbcLoopRow1:sbcLoopRow2).appendChild(btn);
       UI.looperSlotBtns.push(btn);
     });
-    var sbcLoopMasterBtn=el('button',{'data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
+    var sbcLoopMasterBtn=el('button',{'data-loops':'1','data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
     sbcLoopMasterBtn.title='Play all loops that have something recorded';
     tapAction(sbcLoopMasterBtn,function(ev){UI._chordLoopMasterPlayStopFn();});;
     UI.chordLoopMasterBtn=sbcLoopMasterBtn;
@@ -9117,7 +9155,7 @@ function buildChordPadPage(){
     // comes as a later pass.
     var chordLoopSection=el('div',{cls:'cpad-panel'});
     var chordLoopRow=el('div',{cls:'cpad-row',style:{gap:'5px'}});
-    var chordLoopMasterBtn=el('button',{'data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
+    var chordLoopMasterBtn=el('button',{'data-loops':'1','data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
     chordLoopMasterBtn.title='Play all loops that have something recorded';
     tapAction(chordLoopMasterBtn,function(ev){
       chordLoopMasterPlayStop();});;
@@ -9443,6 +9481,7 @@ function buildSamplePadsPage(){
   volHalf2.appendChild(volSl2);volHalf2.appendChild(volLbl2);
   row3.appendChild(tempoHalf);row3.appendChild(volHalf2);
   panBeat.appendChild(row3);
+  ctrl.appendChild(patternRow());
 
   // Row 4/5: Sample Pads' own loop recorder — 8 slots (double the 4 on
   // Melody's loop recorder, Samples-page-only per request) across two
@@ -9455,7 +9494,7 @@ function buildSamplePadsPage(){
   // intertwined" discussion) — recording here has no relationship to
   // recording on the Melody page.
   var loopRow=el('div',{cls:'cpad-row',style:{gap:'5px'}});
-  var sampLoopMasterBtn=el('button',{'data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
+  var sampLoopMasterBtn=el('button',{'data-loops':'1','data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
   sampLoopMasterBtn.title='Play all loops that have something recorded';
   sampLoopMasterBtn.addEventListener('pointerdown',function(ev){
     ev.stopPropagation();
@@ -9798,6 +9837,7 @@ function buildSamplePadsPage(){
   });
   sbsDrumGrid.appendChild(sbsStopBtn);
   UI.sampSidebar.appendChild(sbsDrumGrid);
+  UI.sampSidebar.appendChild(patternRow());
   UI.cpadDrumBtnsSidebar=sbsDrumBtns;
   UI.cpadStopBtnSidebar=sbsStopBtn;
 
@@ -9882,7 +9922,7 @@ function buildSamplePadsPage(){
     (slotIdx<4?sbsLoopRow:sbsLoopRow2).appendChild(btn);
     UI.sampLoopSlotBtns.push(btn);
   });
-  var sbsLoopMasterBtn=el('button',{'data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
+  var sbsLoopMasterBtn=el('button',{'data-loops':'1','data-role':'play',cls:'cpad-drum-btn',style:{flexShrink:'0',width:'21px',padding:'5px 6px',fontSize:'0.54rem'}},ic('play'));
   sbsLoopMasterBtn.title='Play all loops that have something recorded';
   tapAction(sbsLoopMasterBtn,function(ev){sampLoopMasterPlayStop();});;
   UI.sampLoopMasterBtnSidebar=sbsLoopMasterBtn;
@@ -11548,6 +11588,7 @@ function update(){
       if(UI.cpadSidebar&&UI.sbPageContent)UI.sbPageContent.appendChild(UI.cpadSidebar);
     }
   }
+  paintLoopMasters();
   paintKeyColour();
   syncRangeFill();
 }
