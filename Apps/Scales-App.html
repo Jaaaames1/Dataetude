@@ -1258,6 +1258,7 @@ function lightSel(b,c){
   b.style.background=hexMix(c,'#ffffff',0.85);b.style.color=hexMix(c,'#000000',0.3);b.style.border='1px solid '+hexMix(c,'#ffffff',0.2);b.style.boxShadow='none';b.style.fontWeight='600';}
 // Light theme: a selected chord or lit progression step takes a soft tint of the right-hand key colour,
 // so it matches the keys lit above it (the darker mix used before came out a dull brown).
+function invSolid(c){var m=/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(c);if(!m)return c;var a=+m[4];return 'rgb('+[1,2,3].map(function(i){return Math.round(255*(1-a)+(+m[i])*a);}).join(',')+')';}
 function chordSelLight(){var p=pal();return {bg:hexMix(p[3],'#ffffff',0.62),border:hexMix(p[4],'#ffffff',0.35),text:hexMix(p[4],'#000000',0.10)};}
 function lhHi(){return SETTINGS.theme==='hc'?'#ffff00':isLight()?hexMix(pal()[1],'#ffffff',0.3):pal()[1];}
 function lhDk(){return SETTINGS.theme==='hc'?'#000000':isLight()?hexMix(pal()[2],'#8a8a90',0.3):pal()[2];}
@@ -6622,9 +6623,9 @@ function refreshChordPage(){
         var invC=INV_COLORS[ii];
         var ib=el('button',{style:{
           padding:'5px 8px',borderRadius:'8px',fontFamily:JF,fontSize:'0.55rem',
-          letterSpacing:'0.04em',border:'1px solid '+(isSI?invC.border:'var(--border)'),
-          background:isSI?invC.bg:(isSel&&_csl?'#FFFFFF':'transparent'),
-          color:isSI?invC.text:'var(--sub)',
+          letterSpacing:'0.04em',border:'1px solid '+(isSI?(isSel&&_csl&&ii===0?'#5E5A53':invC.border):'var(--border)'),
+          background:isSI?(isSel&&_csl?(ii===0?'#5E5A53':invSolid(invC.bg)):invC.bg):(isSel&&_csl?'#FFFFFF':'transparent'),
+          color:isSI?(isSel&&_csl&&ii===0?'#FFFFFF':invC.text):'var(--sub)',
           cursor:'pointer',whiteSpace:'nowrap',minWidth:'36px',textAlign:'center'
         }},lbl);
         (function(invIdx,uidKey,diIdx,cDef){
