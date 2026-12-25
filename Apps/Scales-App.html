@@ -1269,18 +1269,18 @@ function rhHi(){return SETTINGS.theme==='hc'?'#ffff00':isLight()?hexMix(pal()[3]
 function rhDk(){return SETTINGS.theme==='hc'?'#000000':isLight()?hexMix(pal()[4],'#8a8a90',0.3):pal()[4];}
 
 var THEME_VARS={
-  midnight:{bg:'#000000',sbBg:'#0a0a0a',mainBg:'#000000',text:'#e8e8e8',subText:'#555',
-    faint:'rgba(255,255,255,0.03)',border:'rgba(255,255,255,0.06)',
-    ovBg:'rgba(255,255,255,0.05)',ovBorder:'rgba(255,255,255,0.1)',selRowBg:'rgba(255,255,255,0.08)',
+  midnight:{bg:'#000000',sbBg:'#0a0a0a',mainBg:'#000000',text:'#F7F1E1',subText:'#8E8B92',
+    faint:'rgba(247,241,225,0.03)',border:'rgba(247,241,225,0.06)',
+    ovBg:'rgba(247,241,225,0.05)',ovBorder:'rgba(247,241,225,0.1)',selRowBg:'rgba(247,241,225,0.08)',
     wKey:'linear-gradient(180deg,#f0f0f0 0%,#d8d8d8 100%)',wBorder:'#888',noteNum:'#2a2a2a',
     kbBg:'#0d0d0d',hdrBg:'linear-gradient(180deg,#000000 0%,#0a0a0a 100%)',hdrLabel:'#333',
     activeBg:'rgba(90,170,130,0.3)',activeColor:'#5aaa82',activeBorder:'rgba(90,170,130,0.6)',
     descBg:'rgba(200,100,100,0.25)',descColor:'#d87070',descBorder:'rgba(200,100,100,0.5)',
     relBorder:'rgba(240,196,60,.2)',parBorder:'rgba(80,140,240,.2)',kcBorder:'rgba(160,100,240,.2)',
     cycleBorder:'rgba(167,139,250,0.4)'},
-  dark:{bg:'#0c0b12',sbBg:'#0f0e18',mainBg:'#0c0b12',text:'#ddd',subText:'#777',
-    faint:'rgba(255,255,255,0.04)',border:'rgba(255,255,255,0.07)',
-    ovBg:'rgba(255,255,255,0.05)',ovBorder:'rgba(255,255,255,0.1)',selRowBg:'rgba(255,255,255,0.08)',
+  dark:{bg:'#0c0b12',sbBg:'#0f0e18',mainBg:'#0c0b12',text:'#F7F1E1',subText:'#8E8B92',
+    faint:'rgba(247,241,225,0.04)',border:'rgba(247,241,225,0.07)',
+    ovBg:'rgba(247,241,225,0.05)',ovBorder:'rgba(247,241,225,0.1)',selRowBg:'rgba(247,241,225,0.08)',
     wKey:'linear-gradient(180deg,#f5f5f5 0%,#e0e0e0 100%)',wBorder:'#aaa',noteNum:'#3a3a3a',
     kbBg:'#18181f',hdrBg:'linear-gradient(180deg,#13111e 0%,#0f0e18 100%)',hdrLabel:'#444',
     activeBg:'rgba(90,170,130,0.3)',activeColor:'#5aaa82',activeBorder:'rgba(90,170,130,0.6)',
@@ -1440,6 +1440,9 @@ function applyTheme(){
   s.setProperty('--note-num',t.noteNum);s.setProperty('--kb-bg',t.kbBg);
   s.setProperty('--hdr-bg',t.hdrBg||t.sbBg);
   s.setProperty('--hdr-label',t.hdrLabel||t.subText);
+  var th0=SETTINGS.theme;
+  s.setProperty('--wm-a',th0==='hc'?'#ffff00':(th0==='light'?'#A3324F':'#F9B0C8'));
+  s.setProperty('--wm-b',th0==='hc'?'#ffffff':(th0==='light'?'#1F1D1A':'#F7F1E1'));
   ['relColor:rel-color','relLabel:rel-label','parColor:par-color','parLabel:par-label','kcColor:kc-color','kcLabel:kc-label','subBtnBg:sub-btn-bg'].forEach(function(m){
     m=m.split(':');if(t[m[0]])s.setProperty('--'+m[1],t[m[0]]);else s.removeProperty('--'+m[1]);});
   s.setProperty('--hdr-title',t.hdrTitle||'#aaa'); // Metronome / Glossary page titles in the header
@@ -7257,7 +7260,11 @@ function buildUI(){
   var hdr=el('div',{style:{position:'relative',background:'var(--hdr-bg)',
     borderBottom:'1px solid var(--border)',
     padding:'calc(12px + env(safe-area-inset-top)) 132px 10px 14px'}});
-  hdr.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.5rem',letterSpacing:'0.2em',color:'var(--hdr-label)',textTransform:'uppercase'}},'Piano Scales Lab'));
+  // brand wordmark, as on dataetude.co.uk and the Play banners: "Piano Scales" in pink, "Lab" in cream
+  var wm=el('div',{style:{fontFamily:JF,fontSize:'0.62rem',fontWeight:'700',letterSpacing:'0.01em',lineHeight:'1.2',marginBottom:'1px'}});
+  wm.appendChild(el('span',{style:{color:'var(--wm-a)'}},'Piano Scales '));
+  wm.appendChild(el('span',{style:{color:'var(--wm-b)'}},'Lab'));
+  hdr.appendChild(wm);
   var titleWrap=el('div',{style:{position:'relative'}});
   UI.title=el('div',{style:{fontFamily:JF,fontSize:'1rem',fontWeight:'700',color:color,letterSpacing:'0.03em',lineHeight:'1.2'}},sName());
   UI.notes=el('div',{style:{display:'flex',gap:'4px',flexWrap:'nowrap',marginTop:'4px',lineHeight:'1.3'}});
