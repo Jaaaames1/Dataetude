@@ -4734,23 +4734,20 @@ function buildSettingsSheet(){
   // Default Scale Type
   var defStRow=el('div',{style:{marginBottom:'14px'}});
   defStRow.appendChild(el('div',{cls:'sett-name',style:{marginBottom:'8px'}},'Default Scale Type'));
-  var stGrid=el('div',{style:{display:'flex',flexWrap:'wrap',gap:'5px'}});
-  STYPES.forEach(function(st){
-    var short={'Major':'Major','Natural Minor':'Nat Min','Harmonic Minor':'Harm Min','Melodic Minor':'Melodic',
-      'Major Arpeggio':'Maj Arp','Minor Arpeggio':'Min Arp','Dim 7 Arpeggio':'Dim 7 Arp'}[st]||st;
-    var btn=el('button',{style:{padding:'5px 8px',borderRadius:'8px',fontFamily:JF,fontSize:'0.55rem',
-      cursor:'pointer',
-      background:SETTINGS.defaultScaleType===st?'rgba(160,100,240,0.3)':'var(--ov-bg)',
-      color:SETTINGS.defaultScaleType===st?'#c090e8':'#888',
-      border:SETTINGS.defaultScaleType===st?'1px solid rgba(160,100,240,0.6)':'1px solid var(--ov-border)'}},short);
+  // same order and short names as the Scales page, in an even 5 x 2 grid
+  var stGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:'5px'}});
+  var stOrder=['Major','Natural Minor','Harmonic Minor','Melodic Minor','Chromatic','Major Arpeggio','Minor Arpeggio',DIM7,'Major Pentatonic','Minor Pentatonic'];
+  function paintStBtn(b){var on=SETTINGS.defaultScaleType===b._st;
+    b.style.background=on?'rgba(160,100,240,0.3)':'var(--ov-bg)';
+    b.style.color=on?'#c090e8':'#888';
+    b.style.border=on?'1px solid rgba(160,100,240,0.6)':'1px solid var(--ov-border)';}
+  stOrder.forEach(function(st){
+    var btn=el('button',{style:{padding:'6px 1px',borderRadius:'8px',fontFamily:JF,fontSize:'min(0.55rem,2.5vw)',letterSpacing:'0',
+      cursor:'pointer',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',minWidth:'0',textAlign:'center'}},SHORT[st]||st);
+    btn._st=st;paintStBtn(btn);
     btn.addEventListener('click',function(){
       SETTINGS.defaultScaleType=st;persist();
-      stGrid.querySelectorAll('button').forEach(function(b,i){
-        var s=STYPES[i];
-        b.style.background=SETTINGS.defaultScaleType===s?'rgba(160,100,240,0.3)':'var(--ov-bg)';
-        b.style.color=SETTINGS.defaultScaleType===s?'#c090e8':'#888';
-        b.style.border=SETTINGS.defaultScaleType===s?'1px solid rgba(160,100,240,0.6)':'1px solid var(--ov-border)';
-      });
+      stGrid.querySelectorAll('button').forEach(paintStBtn);
     });
     stGrid.appendChild(btn);
   });
@@ -4760,11 +4757,11 @@ function buildSettingsSheet(){
   // Default Metro Sound
   var defSndRow=el('div',{style:{marginBottom:'6px'}});
   defSndRow.appendChild(el('div',{cls:'sett-name',style:{marginBottom:'8px'}},'Default Metro Sound'));
-  var defSndGrid=el('div',{style:{display:'flex',gap:'6px',flexWrap:'wrap'}});
+  var defSndGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'5px'}});
   [{id:'loud',label:'Default'},{id:'sine',label:'Click'},{id:'wood',label:'Beep'},{id:'rimshot',label:'Rimshot'}].forEach(function(s){
     var act=SETTINGS.defaultMetroSound===s.id;
-    var b=el('button',{style:{padding:'6px 12px',borderRadius:'8px',fontFamily:JF,
-      fontSize:'0.62rem',cursor:'pointer',
+    var b=el('button',{style:{padding:'6px 2px',borderRadius:'8px',fontFamily:JF,
+      fontSize:'0.58rem',cursor:'pointer',whiteSpace:'nowrap',minWidth:'0',
       background:act?'var(--active-bg)':'var(--ov-bg)',
       color:act?'var(--active-color)':'var(--sub)',
       border:act?'1px solid var(--active-border)':'1px solid var(--ov-border)'}},s.label);
