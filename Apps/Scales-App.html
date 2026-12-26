@@ -5300,7 +5300,7 @@ function buildTonePanel(){
   var sheet=el('div',{cls:'tone-sheet'});
   // Header
   var hdr2=el('div',{cls:'tone-sheet-hdr'});
-  hdr2.appendChild(el('div',{cls:'tone-sheet-title'},'TONE'));
+  var _tt=el('div',{cls:'sett-sheet-title'});_tt.innerHTML=icon('wave')+' Sound';hdr2.appendChild(_tt);
   var cls2=el('button',{cls:'sett-close'},'\u00D7');
   cls2.onclick=closeTonePanel;hdr2.appendChild(cls2);sheet.appendChild(hdr2);
   var body=el('div',{cls:'sett-body'});
@@ -7396,7 +7396,7 @@ function buildUI(){
   hdr.appendChild(UI.wakeBtn);
   // Wave/Tone button
   UI.waveBtn=el('button',{cls:'wave-btn','aria-label':'Sound'});UI.waveBtn.innerHTML=icon('wave','1.2rem');
-  UI.waveBtn.title='Tone settings';
+  UI.waveBtn.title='Sound';
   UI.waveBtn.onclick=function(){openTonePanel();};
   hdr.appendChild(UI.waveBtn);
   // Settings cog
