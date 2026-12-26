@@ -156,7 +156,7 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 .wkey,.bkey{transition:background .12s,box-shadow .12s,border-color .12s,transform .06s;}
 
 /* Fingering editor */
-.fe-hl{font-size:0.58rem;color:#666;font-family:var(--uif);
+.fe-hl{font-size:0.58rem;color:var(--sub);font-family:var(--uif);
   letter-spacing:0.12em;margin:10px 0 6px;text-transform:uppercase;}
 .fe-inputs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;}
 .fe-inp{width:30px;height:30px;text-align:center;border-radius:6px;
@@ -431,7 +431,7 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
   transition:border-color .15s,background .15s;}
 .chord-row.sel{border-color:var(--ov-border);background:var(--sel-row-bg);}
 .chord-numeral{width:44px;min-width:44px;text-align:center;font-family:var(--uif);
-  font-size:0.65rem;letter-spacing:0.04em;line-height:1.3;color:#666;padding:8px 2px;
+  font-size:0.65rem;letter-spacing:0.04em;line-height:1.3;color:var(--sub);padding:8px 2px;
   border-right:1px solid var(--border);}
 .chord-name{flex:1;padding:8px 10px;}
 .chord-name-main{font-family:var(--uif);font-size:0.78rem;font-weight:700;line-height:1.3;
@@ -448,7 +448,7 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 .prog-step.lit{background:rgba(255,255,255,0.14);color:var(--text);border-color:var(--ov-border);}
 
 .prog-section{margin-top:10px;}
-.prog-label{font-size:0.52rem;color:#444;font-family:var(--uif);
+.prog-label{font-size:0.52rem;color:var(--sub);font-family:var(--uif);
   letter-spacing:0.14em;text-transform:uppercase;margin-bottom:6px;}
 .prog-list{display:flex;flex-direction:column;gap:5px;}
 .prog-row{background:var(--faint);border:1px solid var(--border);border-radius:10px;
@@ -458,7 +458,7 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 .prog-name{font-family:var(--uif);font-size:0.7rem;font-weight:700;
   color:var(--text);margin-bottom:3px;}
 .prog-steps{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 4px;}
-.prog-genre{font-size:0.52rem;color:#555;font-family:var(--uif);}
+.prog-genre{font-size:0.52rem;color:var(--sub);font-family:var(--uif);}
 .prog-play-btn{width:26px;height:26px;border-radius:8px;background:transparent;
   border:1px solid var(--border);color:var(--sub);font-size:0.75rem;
   cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
@@ -496,6 +496,186 @@ html[data-theme=light] .metro-noaccent-btn{margin-right:6px;}
 .sett-note{font-size:0.6rem;color:var(--sub);font-family:var(--uif);}
 </style>
 </head>
+<style id="psl-refined">
+:root{--acc-on:#0c0b12}html[data-theme=light]{--acc-on:#fff}
+/* header and tabs */
+.tab-bar-portrait button,.tab-bar-landscape button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:37px;font-size:.65rem!important;letter-spacing:0!important;padding:0!important}
+.tab-bar-portrait .ico,.tab-bar-landscape .ico{width:15px;height:15px}
+/* grids */
+.tg{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+.tg button{padding:0 2px!important;height:35px}
+.stype-wrap .pill{font-size:.72rem;padding:0!important;height:31px}
+@media(max-width:380px){.stype-wrap .pill,.cyc-types .pill{font-size:.64rem!important}}
+.linkbtn{background:none!important;border:none!important;color:var(--sub)!important;font-size:.72rem!important;font-weight:400!important;letter-spacing:.02em!important;padding:2px 0!important;display:inline-flex;align-items:center;gap:5px}
+.linkbtn .ico{width:15px;height:15px}
+.chip{border:1px solid var(--ov-border)!important;border-radius:9px!important;background:none!important;color:var(--text)!important;height:27px;padding:0 10px!important;font-size:.72rem!important;font-weight:400!important;letter-spacing:0!important;display:inline-flex!important;align-items:center;gap:5px;float:none!important;margin:0!important}
+.chip.queued{color:#d9a63a!important;border-color:rgba(255,180,0,.45)!important}
+html[data-theme=light] .chip.queued{color:#8a5f00!important}
+.chip .ico{width:14px;height:14px}
+.optrow span.l{font-size:.69rem;color:var(--sub);white-space:nowrap}
+.optrow{padding:2px 0 8px!important}
+/* one look for every small choice: hands, chord views, inversions */
+.opt,.hands .hand-btn{height:29px;min-width:0;padding:0 4px;border-radius:15px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--sub);font-family:var(--uif);font-size:.72rem;font-weight:400;letter-spacing:0;white-space:nowrap;cursor:pointer}
+.opt.active,.hands .hand-btn.active{background:var(--active-bg);border-color:var(--active-border);color:var(--active-color);font-weight:700}
+/* keyboard headings */
+.kbt{display:flex;align-items:center;gap:8px;padding:4px 12px 0;border-radius:10px 10px 0 0;background:var(--kb-bg);font-size:.76rem;color:var(--text)}
+.kbt i{width:9px;height:9px;border-radius:50%;flex:none}.kbt b{font-weight:700}.kbt span{margin-left:auto;color:var(--sub);letter-spacing:.02em}
+.kbt+div{padding-top:4px!important}
+.rprow{padding-top:5px!important}.rprow>button{padding-top:4px!important;padding-bottom:4px!important}
+/* play bar: pinned under the page, or at the foot of the side panel in landscape */
+.transport.tbar{display:block;margin:10px 0;padding:10px 12px;overflow:visible}
+.tbgrid{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;row-gap:6px;align-items:center;justify-items:stretch}
+.tbgrid .tr-btn{justify-self:center}
+.tbgrid .tr-btn[data-role=play]{width:42px!important;height:42px!important;background:var(--active-color)!important;border:none!important;color:var(--acc-on)!important}
+.tbgrid .tr-btn[data-role=play] svg{width:18px;height:18px}
+.tbgrid .tr-btn[aria-label=Loop]{width:42px!important;height:27px!important;border-radius:10px!important;color:var(--sub);font-size:1rem!important}
+.tbgrid .tr-btn.loop-active{color:var(--active-color)!important;background:var(--active-bg)!important}
+.tbtempo{display:grid;grid-template-columns:1fr 1fr 1.9fr 1fr 1fr;gap:6px;align-items:center}
+.tbtempo .metro-nudge-btn{height:31px;min-width:0;padding:0!important;border-radius:9px;font-size:.72rem;letter-spacing:0}
+.tbtempo .bpm-val{min-width:0;text-align:center;font-size:.9rem;font-weight:700;color:var(--text);white-space:nowrap}
+.tblow{display:flex;align-items:center;gap:14px}.tblow input[type=range]{flex:1;min-width:0;accent-color:var(--acc-range);cursor:pointer}
+.hands{display:grid;grid-template-columns:repeat(3,42px);gap:4px}.hands .hand-btn{height:25px;font-size:.66rem;padding:0;border-color:transparent;background:none}
+#shell>.tbar{margin:0;border:none;border-top:1px solid var(--border);border-radius:0;background:var(--sb-bg);padding:9px 16px calc(7px + env(safe-area-inset-bottom));flex-shrink:0}
+#shell.has-tbar #main{padding-bottom:0!important}
+@media(orientation:landscape){
+  #sidebar{display:flex;flex-direction:column}
+  #sidebar>*{flex-shrink:0}
+  #sidebar>.tbar{margin:auto 0 0;border:none;border-top:1px solid var(--border);border-radius:0;background:var(--sb-bg);padding:7px 12px calc(8px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5}
+  #sidebar .tbgrid{grid-template-columns:42px 34px minmax(0,1fr);column-gap:6px;row-gap:5px}
+  #sidebar .tbgrid .tr-btn[data-role=play]{width:42px!important;height:42px!important;grid-row:1;grid-column:1}
+  #sidebar .tbgrid .tr-btn[aria-label=Loop]{width:34px!important;height:34px!important;grid-row:1;grid-column:2}
+  #sidebar .tblow{display:contents}#sidebar .hands{grid-row:1;grid-column:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  #sidebar .tbtempo{grid-row:2;grid-column:1/4;gap:4px}#sidebar .tblow input[type=range]{grid-row:3;grid-column:1/4;width:100%}
+  #sidebar .tbtempo .metro-nudge-btn{height:28px;font-size:.68rem}#sidebar .tbtempo .bpm-val{font-size:.8rem}
+  .tg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .stype-wrap{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important}
+  .fe-pick .stype-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* tempo trainer */
+.st-card{background:var(--ov-bg);border:1px solid var(--ov-border);border-radius:12px;padding:7px 14px 6px;margin-top:8px;flex-direction:column;gap:0!important}
+.st-rowx{min-height:35px}
+.st-rowx>span,.st-rowx>div:first-child span{font-size:.74rem!important;color:var(--sub)!important;letter-spacing:0!important}
+.st-step button{position:relative;width:26px!important;height:26px!important}.st-step button::after{content:'';position:absolute;inset:-6px -7px}
+.st-step .v{font-size:.78rem!important;min-width:38px!important}
+.st-dur{display:none!important}
+.st-go-btn{height:36px;padding:0!important;margin:7px 0 6px;border-radius:9px!important;background:var(--active-color)!important;color:var(--acc-on)!important;font-size:.78rem!important;letter-spacing:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;gap:8px}
+.st-go-btn::before{content:'';width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.st-go-btn[data-time]:not([data-on])::after{content:attr(data-time);font-weight:400;font-size:.74rem;padding-left:9px;border-left:1px solid currentColor;line-height:1.15;opacity:.78}
+.st-go-btn[data-on]{background:linear-gradient(135deg,#aa4444,#882222)!important;color:#fff!important}
+.st-go-btn[data-on]::before{height:10px;clip-path:none;border-radius:2px}
+.st-status{padding-top:7px;font-size:.76rem!important}
+.st-line{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:35px;background:none;color:var(--sub);font-family:var(--uif);font-size:.74rem;text-align:left;padding:0}
+.st-cyc{display:flex;align-items:center;gap:12px}.st-cyc .st-line{flex:1;min-width:0}.st-line .val{color:var(--text)}
+
+.st-line .val{display:flex;align-items:center;gap:5px;font-size:.74rem}.st-line .ico{width:15px;height:15px;transition:transform .15s}.st-line.open .ico{transform:rotate(180deg)}
+.st-opts{padding:0 0 4px 12px;margin-left:1px;border-left:1px solid var(--ov-border)}.st-opts>div{min-height:34px}.st-opts span{letter-spacing:0!important}
+.st-opts>div>span:first-child,.st-opts>div>div:first-child>span:first-child{font-size:.74rem!important}
+.st-opts button{font-size:.68rem!important;min-height:26px;border-radius:8px!important}
+/* chords */
+/* Chords / Progressions, with the link on the right as on the KEY row */
+.vtabs{display:flex;align-items:center;gap:20px;margin:11px 0 9px}
+.vtabs>button:not(.linkbtn){height:27px;padding:0 0 1px;background:none;border:none;border-bottom:2px solid transparent;color:var(--sub);font-family:var(--uif);font-size:.76rem;letter-spacing:.01em;cursor:pointer}
+.vtabs>button.on{color:var(--text);font-weight:700;border-bottom-color:var(--key)}
+.vtabs .linkbtn{margin-left:auto}
+.invrow,.invbar{display:flex;align-items:center;font-family:var(--uif);font-size:.69rem;color:var(--sub)}
+.invrow{gap:4px;margin:9px 0 0}.invrow>span{margin-right:8px}
+.mini{height:27px;min-width:44px;padding:0 8px;border-radius:9px;border:1px solid transparent;background:none;color:var(--sub);font-family:var(--uif);font-size:.69rem;cursor:pointer}
+.mini.on{border-color:var(--ov-border);color:var(--text)}
+.invbar{gap:4px!important}.invbar>span{margin-right:8px}
+.chord-tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ctile{height:44px;padding:0;border-radius:8px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--sub);font-family:var(--uif);font-size:.78rem;letter-spacing:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;min-width:0;white-space:nowrap}
+.ctile.long{font-size:.6rem}.ctile small{font-size:.58rem;opacity:.8}.ctile.sel{font-weight:700}.ctile.sel small{font-weight:400}
+.cpbpm{margin-bottom:9px}
+.prog-steps{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;margin:7px 0 2px!important}
+.prog-steps .prog-step{width:100%!important;height:40px!important}.prog-steps .prog-step span{font-weight:400!important}.prog-steps .prog-step span:first-child{font-size:.78rem!important}.prog-steps .prog-step span+span{font-size:.58rem!important}
+.prog-steps button+button{height:24px;font-size:.66rem!important;font-weight:400!important}
+.prog-genre{font-size:.74rem!important;color:var(--sub)}
+.prog-play-btn,.prog-loop-btn{width:33px!important;height:33px!important}
+.cpbpm{display:flex!important;flex-direction:row!important;align-items:center;gap:12px!important;flex:1!important}
+.cpbpm .bpm-wrap{flex:1;min-width:0}.cpbpm input[type=range]{flex:1;min-width:0}.cpbpm .bpm-val{font-size:.74rem;color:var(--text);white-space:nowrap}
+.cpbpm>div:last-child{width:148px;gap:4px!important}.cpbpm .metro-nudge-btn{height:28px;font-size:.7rem!important;padding:0!important}
+@media(orientation:portrait){
+  .cp-wrap{flex:none!important;overflow:visible!important}
+  .cp-in{height:auto!important;overflow:visible!important;display:block!important}
+  .cp-in>.cp-kb{position:sticky;top:0;z-index:6;border-bottom:none!important;padding:10px 14px 0!important}
+  .chord-list-body{overflow:visible!important;padding:0 14px 20px!important}
+}
+/* metronome: same sizes as the Scales page */
+.metro-play-btn{width:62px!important;height:62px!important;background:var(--active-color)!important;border:none!important;color:var(--acc-on)!important}
+.metro-play-btn svg{width:25px;height:25px}
+.metro-tap-btn{width:62px!important;height:62px!important;padding:0!important;color:var(--text)!important;letter-spacing:0!important;border-radius:10px!important;font-size:.78rem!important;line-height:1.3!important;white-space:pre-line!important;text-align:center!important;flex:none!important;min-width:0!important}
+.metro-bpm-lbl{font-size:.56rem!important;letter-spacing:.12em!important;text-transform:uppercase!important;text-align:left!important}
+.sigsec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.sigsec .metro-bpm-lbl,.sigsec>#customSigPopup{grid-column:1/-1;margin:0!important}.sigsec .metro-sig{display:contents}
+.sigsec button,.metro-sound-btn{height:31px;padding:0 4px!important;margin:0!important;border-radius:16px!important;font-weight:400!important;font-size:.72rem!important}
+.sigsec #customSigPopup button{border-radius:8px!important;padding:0 14px!important}
+.sigsec #customSigPopup{justify-content:center}
+.sigsec button.active,.metro-sound-btn.active{background:var(--active-bg)!important;border-color:var(--active-border)!important;color:var(--active-color)!important;font-weight:700!important}
+.metro-sound-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px!important}
+.metro-nudge-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;margin-top:12px!important}.metro-nudge-row .metro-nudge-btn{height:34px;border-radius:10px;font-size:.78rem;letter-spacing:0}
+.metro-bpm-val::after{content:'BPM';display:block;font-size:.72rem;font-weight:400;color:var(--sub);margin-top:3px}
+.metro-bpm-row input[type=range]{accent-color:var(--acc-range)!important}
+@media(orientation:portrait){
+  .metro-wrap{gap:18px!important;padding:16px 14px 10px!important}.metro-pulse{display:none}
+  .metro-wrap>div{max-width:440px!important;width:100%}.metro-dots{justify-content:center}
+  .metro-dots{gap:13px!important;height:18px!important}.metro-dot{width:12px!important;height:12px!important}
+  .metro-bpm-row{flex-direction:column-reverse;gap:12px!important;max-width:none!important}.metro-bpm-row input[type=range]{width:100%;flex:none!important}
+  .metro-bpm-val{font-size:2.9rem!important;line-height:1}.bpmsec>.metro-bpm-lbl{display:none}
+  .metro-bpm-val input{width:3em!important}
+}
+@media(orientation:landscape){.metro-sound-row{grid-template-columns:repeat(2,minmax(0,1fr))}.metro-bpm-val{font-size:1.3rem!important}}
+/* tone, settings */
+.sett-note{font-size:.68rem!important}.sett-label{font-size:.66rem!important}.pal-btn{font-size:.66rem!important}
+.tone-presets{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.tone-presets button{padding:0 2px!important;height:38px;font-size:.72rem!important;box-shadow:none!important;letter-spacing:0!important;white-space:nowrap}
+.testnote{width:100%;height:46px;margin-top:14px;border-radius:12px;border:1.5px solid var(--sub);border-color:color-mix(in srgb,var(--text) 32%,transparent);background:none;color:var(--text);font-family:var(--uif);font-size:.88rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+/* fingering editor */
+.fe-overlay{position:fixed;inset:0;z-index:9000;background:var(--main-bg);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1);font-family:var(--uif);color:var(--text)}
+.fe-hdr{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--border)}
+.fe-body{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto}
+.fe-scroll{flex:1;min-height:0;overflow-y:auto}
+.fe-kbs{padding:12px 14px 4px}
+.fe-head{position:relative;display:flex;align-items:center;gap:6px;margin-bottom:6px}.fe-head .fe-title{flex:1;min-width:0}
+.fe-dots{width:44px;height:34px;margin-right:-10px;background:none;border:none;color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.fe-menu{position:absolute;right:-4px;top:36px;z-index:50;min-width:170px;padding:6px;background:var(--main-bg);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.fe-mi{display:block;width:100%;padding:12px;border:none;border-radius:8px;background:none;color:var(--text);font-family:var(--uif);font-size:.78rem;text-align:left;cursor:pointer}.fe-mi:disabled{color:var(--sub);opacity:.5;cursor:default}
+.fe-title{font-size:1rem;font-weight:700}.fe-status{font-size:.74rem;color:var(--sub);white-space:nowrap}.fe-status.own{color:var(--active-color)}.fe-status.dirty{color:#e0a040}
+html[data-theme=light] .fe-status.dirty{color:#8a5f00}
+.fe-pad{padding:4px 14px 0}
+.fe-padlbl{font-size:.84rem;color:var(--sub);text-align:center;margin-bottom:8px;min-height:1.2em}.fe-padlbl b{color:var(--text)}
+.fe-nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.fe-num{height:54px;border-radius:12px;border:1px solid var(--ov-border);background:var(--faint);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--uif)}
+.fe-num b{font-size:1.15rem;line-height:1.1}.fe-num span{font-size:.66rem;color:var(--sub)}
+.fe-num.on{background:var(--active-bg);border-color:var(--active-border);color:var(--active-color)}.fe-num.on span{color:inherit}
+.fe-pad{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.fe-hbtns{display:flex;align-items:center;gap:8px}
+.fe-save{height:32px;padding:0 16px;border-radius:8px;border:1px solid transparent;background:var(--active-color);color:var(--acc-on);font-family:var(--uif);font-weight:700;font-size:.78rem;cursor:pointer}
+.fe-save:disabled{background:none;border-color:var(--border);color:var(--sub);font-weight:400;opacity:.6;cursor:default}
+.fe-ask{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;font-family:var(--uif)}
+.fe-askbox{background:var(--sb-bg);border:1px solid var(--border);border-radius:16px;padding:20px 18px 18px;width:100%;max-width:350px;color:var(--text)}
+.fe-askt{font-size:1rem;font-weight:700;margin-bottom:7px}.fe-askp{font-size:.82rem;color:var(--sub);line-height:1.5;margin-bottom:16px}
+.fe-askr{display:grid;gap:8px}.fe-askr button{height:42px;border-radius:11px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--text);font-size:.78rem;white-space:nowrap}
+.fe-askr button.main{background:var(--active-color);color:var(--acc-on);border:none;font-weight:700}
+@media(orientation:landscape){
+  .fe-body{max-width:none;overflow:hidden}
+  .fe-scroll{display:grid;grid-template-columns:240px minmax(0,1fr);overflow:hidden}
+  .fe-pick{overflow-y:auto;border-right:1px solid var(--border)}.fe-work{overflow-y:auto}.fe-kbs{padding-top:4px}
+  .fe-num{height:46px}.fe-head{margin-bottom:2px}
+}
+.wkey.fe-sel>span,.bkey.fe-sel>span{display:flex!important;flex:none;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-size:11px!important;background:#fff;color:#111!important;text-shadow:none!important;box-shadow:0 0 0 2px var(--sel-dk),0 1px 5px rgba(0,0,0,.6)}
+.metro-tap-btn{position:relative!important}
+.metro-tap-btn::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border:1.5px solid var(--text);border-radius:10px;opacity:.32;pointer-events:none}
+/* settings: flat sections and the same buttons as the rest of the app */
+.sett-sheet-title{text-transform:uppercase}.sett-sheet-title svg{display:none}
+.sett-section{background:none!important;border:none!important;border-top:1px solid var(--border)!important;border-radius:0!important;padding:14px 0 10px!important;margin:0!important}
+.sett-section:first-child{border-top:none!important;padding-top:0!important}
+.spills{gap:5px!important}.spills.sst{gap:5px 4px!important}
+.spills>button{height:31px;padding:0 2px!important;border-radius:14px!important;font-size:.72rem!important;font-weight:400!important}
+.spills.sst>button{font-size:.64rem!important}
+.spills>button[style*="--active-color"],.spills>button.on,.skeys>button.on{font-weight:700!important}
+.skeys>button{height:35px;padding:0!important;border-radius:8px!important;font-size:.7rem!important}
+.pal-btn{border:1px solid var(--ov-border)!important;border-radius:12px!important;background:var(--ov-bg)!important;color:var(--sub)!important;padding:6px 4px!important}
+.pal-btn.active{border-color:var(--sub)!important;color:var(--text)!important}
+.sett-body button[style*="width: 100%"]{border-radius:14px!important;height:31px;padding:0!important}
+</style>
 <body><div id="root"></div><div id="settPanel"></div><div id="tonePanel"></div>
 <script>
 'use strict';
@@ -505,7 +685,7 @@ var IDB=(function(){
   var db=null;
   function open(cb){
     if(db)return cb(db);
-    var r=indexedDB.open('PianoScalesDB',1);
+    var r;try{r=indexedDB.open('PianoScalesDB',1);}catch(x){return cb(null);} // storage blocked: run without saving
     r.onupgradeneeded=function(e){e.target.result.createObjectStore('state');};
     r.onsuccess=function(e){db=e.target.result;cb(db);};
     r.onerror=function(){cb(null);};
@@ -684,7 +864,7 @@ var TONICS=[
 ];
 var DIM7='Dim 7 Arpeggio';
 var STYPES=['Major','Natural Minor','Harmonic Minor','Melodic Minor','Major Arpeggio','Minor Arpeggio',DIM7,'Major Pentatonic','Minor Pentatonic','Chromatic'];
-var SHORT={'Major':'Major','Natural Minor':'Nat Min','Harmonic Minor':'Harm Min','Melodic Minor':'Melodic','Major Arpeggio':'Maj Arp','Minor Arpeggio':'Min Arp','Dim 7 Arpeggio':'Dim 7 Arp','Chromatic':'Chromatic','Major Pentatonic':'Maj Pent','Minor Pentatonic':'Min Pent'};
+var SHORT={'Major':'Major','Natural Minor':'Nat Min','Harmonic Minor':'Harm Min','Melodic Minor':'Mel Min','Major Arpeggio':'Maj Arp','Minor Arpeggio':'Min Arp','Dim 7 Arpeggio':'Dim 7 Arp','Chromatic':'Chromatic','Major Pentatonic':'Maj Pent','Minor Pentatonic':'Min Pent'};
 var PC=['C','C'+SH,'D','D'+SH,'E','F','F'+SH,'G','G'+SH,'A','A'+SH,'B'];
 var PC_FLAT=['C','D'+FL,'D','E'+FL,'E','F','G'+FL,'G','A'+FL,'A','B'+FL,'B'];
 // Standard key-signature convention for which of the two enharmonic
@@ -1242,16 +1422,20 @@ var PALETTES=[
   // name, LH hi, LH dk, RH hi, RH dk. The first colour in the name is the right hand (top keyboard, chords).
   ['Rose & Gold','#dfd090','#7a6010','#f8c0d0','#a03050'],
   ['Teal & Coral','#f0b090','#904030','#a0d8d0','#207068'],
-  ['Lilac & Sky','#a0c8f0','#204870','#c8b0e8','#603880'],
+  ['Lilac & Sky','#a6daf2','#2c6a90','#c79fe6','#70469a'],
   ['Sage & Amber','#f0d080','#806018','#b0d8a0','#306020'],
-  ['Dusk & Dawn','#a8c0e0','#284868','#d0a8c8','#702858'],
-  ['Ivory & Slate','#c4ccd8','#384458','#e8e4d4','#706858'],
+  ['Dusk & Dawn','#a8c0e0','#365f88','#d0a8c8','#863a6c'],
+  ['Ivory & Slate','#aebccf','#4a5c78','#e2d3a8','#7c6a3c'],
 ];
 function pal(){return PALETTES[SETTINGS.palette]||PALETTES[0];}
 // Blend two #rrggbb colours: t=0 gives a, t=1 gives b. Used to calm the colours down in light mode.
 function hexMix(a,b,t){function p(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});}
   var x=p(a),y=p(b);if(x.some(isNaN)||y.some(isNaN))return a;return '#'+x.map(function(v,i){return ('0'+Math.round(v+(y[i]-v)*t).toString(16)).slice(-2);}).join('');}
 function isLight(){return SETTINGS.theme==='light';}
+// Text on a button filled with the key's own colour: white where it can be read, otherwise near-black
+function onKey(c){if(!c||c.charAt(0)!=='#')return '#fff';return (1.05/(hcLum({r:parseInt(c.substr(1,2),16),g:parseInt(c.substr(3,2),16),b:parseInt(c.substr(5,2),16)})+0.05))>=3.6?'#fff':'#0c0b12';}
+// A chosen chord looks like the chosen key
+function keySel(col){var c=col||tRow().color;return isLight()?{bg:hexMix(c,'#ffffff',0.85),border:hexMix(c,'#ffffff',0.2),text:hexMix(c,'#000000',0.3)}:{bg:c,border:c,text:onKey(c)};}
 function uiAccent(c){return isLight()&&c&&c.charAt(0)==='#'?hexMix(c,'#000000',0.18):c;}
 // Light mode: a selected button gets a soft tint of its colour with a darker label, instead of a solid block.
 function lightSel(b,c){
@@ -1269,23 +1453,23 @@ function rhHi(){return SETTINGS.theme==='hc'?'#ffff00':isLight()?hexMix(pal()[3]
 function rhDk(){return SETTINGS.theme==='hc'?'#000000':isLight()?hexMix(pal()[4],'#8a8a90',0.3):pal()[4];}
 
 var THEME_VARS={
-  midnight:{bg:'#000000',sbBg:'#0a0a0a',mainBg:'#000000',text:'#F7F1E1',subText:'#8E8B92',
+  midnight:{bg:'#000000',sbBg:'#0a0a0a',mainBg:'#000000',text:'#F7F1E1',subText:'#9D99A1',
     faint:'rgba(247,241,225,0.03)',border:'rgba(247,241,225,0.06)',
     ovBg:'rgba(247,241,225,0.05)',ovBorder:'rgba(247,241,225,0.1)',selRowBg:'rgba(247,241,225,0.08)',
-    wKey:'linear-gradient(180deg,#f0f0f0 0%,#d8d8d8 100%)',wBorder:'#888',noteNum:'#2a2a2a',
-    kbBg:'#0d0d0d',hdrBg:'linear-gradient(180deg,#000000 0%,#0a0a0a 100%)',hdrLabel:'#333',
+    wKey:'linear-gradient(180deg,#f0f0f0 0%,#d8d8d8 100%)',wBorder:'var(--sub)',noteNum:'#75717b',
+    kbBg:'#0d0d0d',hdrBg:'linear-gradient(180deg,#000000 0%,#0a0a0a 100%)',hdrLabel:'#7f7c85',relColor:'#F7F1E1',relLabel:'#9D99A1',parColor:'#F7F1E1',parLabel:'#9D99A1',kcColor:'#F7F1E1',kcLabel:'#9D99A1',subBtnBg:'transparent',
     activeBg:'rgba(90,170,130,0.3)',activeColor:'#5aaa82',activeBorder:'rgba(90,170,130,0.6)',
     descBg:'rgba(200,100,100,0.25)',descColor:'#d87070',descBorder:'rgba(200,100,100,0.5)',
-    relBorder:'rgba(240,196,60,.2)',parBorder:'rgba(80,140,240,.2)',kcBorder:'rgba(160,100,240,.2)',
+    relBorder:'rgba(247,241,225,.12)',parBorder:'rgba(247,241,225,.12)',kcBorder:'rgba(247,241,225,.12)',
     cycleBorder:'rgba(167,139,250,0.4)'},
-  dark:{bg:'#0c0b12',sbBg:'#0f0e18',mainBg:'#0c0b12',text:'#F7F1E1',subText:'#8E8B92',
+  dark:{bg:'#0c0b12',sbBg:'#0f0e18',mainBg:'#0c0b12',text:'#F7F1E1',subText:'#9D99A1',
     faint:'rgba(247,241,225,0.04)',border:'rgba(247,241,225,0.07)',
     ovBg:'rgba(247,241,225,0.05)',ovBorder:'rgba(247,241,225,0.1)',selRowBg:'rgba(247,241,225,0.08)',
-    wKey:'linear-gradient(180deg,#f5f5f5 0%,#e0e0e0 100%)',wBorder:'#aaa',noteNum:'#3a3a3a',
-    kbBg:'#18181f',hdrBg:'linear-gradient(180deg,#13111e 0%,#0f0e18 100%)',hdrLabel:'#444',
+    wKey:'linear-gradient(180deg,#f5f5f5 0%,#e0e0e0 100%)',wBorder:'#aaa',noteNum:'#7a7680',
+    kbBg:'#18181f',hdrBg:'linear-gradient(180deg,#13111e 0%,#0f0e18 100%)',hdrLabel:'#7f7c85',relColor:'#F7F1E1',relLabel:'#9D99A1',parColor:'#F7F1E1',parLabel:'#9D99A1',kcColor:'#F7F1E1',kcLabel:'#9D99A1',subBtnBg:'transparent',
     activeBg:'rgba(90,170,130,0.3)',activeColor:'#5aaa82',activeBorder:'rgba(90,170,130,0.6)',
     descBg:'rgba(200,100,100,0.25)',descColor:'#d87070',descBorder:'rgba(200,100,100,0.5)',
-    relBorder:'rgba(240,196,60,.2)',parBorder:'rgba(80,140,240,.2)',kcBorder:'rgba(160,100,240,.2)',
+    relBorder:'rgba(247,241,225,.12)',parBorder:'rgba(247,241,225,.12)',kcBorder:'rgba(247,241,225,.12)',
     cycleBorder:'rgba(167,139,250,0.4)'},
   hc:{hdrTitle:'#ffff00',relColor:'#ffff00',relLabel:'#ffffff',parColor:'#ffff00',parLabel:'#ffffff',kcColor:'#ffff00',kcLabel:'#ffffff',subBtnBg:'#000000',bg:'#000000',sbBg:'#000000',mainBg:'#000000',text:'#ffff00',subText:'#ffcc00',
     faint:'rgba(255,255,0,0.06)',border:'rgba(255,255,0,0.3)',
@@ -1294,7 +1478,7 @@ var THEME_VARS={
     kbBg:'#000000',hdrBg:'linear-gradient(180deg,#000000 0%,#111100 100%)',hdrLabel:'#ffcc00',
     activeBg:'rgba(255,255,0,0.2)',activeColor:'#ffff00',activeBorder:'rgba(255,255,0,0.7)',
     descBg:'rgba(255,120,120,0.25)',descColor:'#ff6b6b',descBorder:'rgba(255,120,120,0.6)',
-    relBorder:'rgba(240,196,60,.2)',parBorder:'rgba(80,140,240,.2)',kcBorder:'rgba(160,100,240,.2)',
+    relBorder:'rgba(247,241,225,.12)',parBorder:'rgba(247,241,225,.12)',kcBorder:'rgba(247,241,225,.12)',
     cycleBorder:'rgba(167,139,250,0.4)'},
   light:{hdrTitle:'#1F1D1A',bg:'#FAF8F4',sbBg:'#FAF8F4',mainBg:'#FAF8F4',text:'#1F1D1A',subText:'#625D55',
     faint:'#FFFFFF',border:'#E7E2D9',
@@ -1378,6 +1562,10 @@ var ICON_PATHS={
   wave:'<path d="M2 12c1.7-5.5 3.3-5.5 5 0s3.3 5.5 5 0 3.3-5.5 5 0 3.3 5.5 5 0"/>',
   cog:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
   loop:'<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  circ:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5V8M12 16v5.5M2.5 12H8M16 12h5.5"/>',
+  all:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  pen:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6" stroke-width="2.4"/>',down:'<path d="M6 9l6 6 6-6"/>',right:'<path d="M9 6l6 6-6 6"/>',warn:'<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.4v.1"/>',
   bin:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>'
 };
 function icon(n,sz){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"'+(sz?' style="width:'+sz+';height:'+sz+'"':'')+'>'+ICON_PATHS[n]+'</svg>';}
@@ -1390,9 +1578,9 @@ function applySystemBars(){
 // Green reproduces the original colours exactly. High Contrast ignores it. Key colours and hand colours never change.
 var ACCENTS=[
   {id:'green', name:'Green', dark:'#5aaa82',light:'#17603F'},
+  {id:'amber', name:'Amber', dark:'#e2ae62',light:'#A06800'},
   {id:'rose',  name:'Rose',  dark:'#F9B0C8',light:'#A3324F'},
   {id:'violet',name:'Violet',dark:'#a78bfa',light:'#5B3FB8'},
-  {id:'teal',  name:'Teal',  dark:'#4fb3b0',light:'#0F6B6B'},
   {id:'slate', name:'Slate', dark:'#9aa7b8',light:'#3F4C5E'}
 ];
 function curAccent(){for(var i=0;i<ACCENTS.length;i++)if(ACCENTS[i].id===SETTINGS.accent)return ACCENTS[i];return ACCENTS[0];}
@@ -1402,6 +1590,7 @@ function applyAccent(t){
   // Ascending keeps the theme's own green whatever the accent, so it never looks like Descending
   // toggles: High Contrast keeps its own blue; Dark and Midnight take a slightly deeper accent so the white knob stays clear
   s.setProperty('--acc-tog',th==='hc'?'#5572d4':(light?(a.id==='green'?'#17603F':a.light):hexMix(a.dark,'#000000',0.22)));
+  document.documentElement.setAttribute('data-accent',th==='hc'?'':a.id);
   s.setProperty('--asc-bg',t.activeBg);s.setProperty('--asc-color',t.activeColor);s.setProperty('--asc-border',t.activeBorder);
   if(a.id==='green'||th==='hc'){
     // the original colours, untouched
@@ -1442,7 +1631,8 @@ function applyTheme(){
   s.setProperty('--hdr-label',t.hdrLabel||t.subText);
   ['relColor:rel-color','relLabel:rel-label','parColor:par-color','parLabel:par-label','kcColor:kc-color','kcLabel:kc-label','subBtnBg:sub-btn-bg'].forEach(function(m){
     m=m.split(':');if(t[m[0]])s.setProperty('--'+m[1],t[m[0]]);else s.removeProperty('--'+m[1]);});
-  s.setProperty('--hdr-title',t.hdrTitle||'#aaa'); // Metronome / Glossary page titles in the header
+  s.setProperty('--hdr-title',t.hdrTitle||t.text); // Metronome / Glossary page titles in the header
+  if(typeof UI!=='undefined'&&UI&&UI._paintDefs)UI._paintDefs();
   s.setProperty('--active-bg',t.activeBg||'var(--active-bg)');
   s.setProperty('--active-color',t.activeColor||'var(--active-color)');
   s.setProperty('--active-border',t.activeBorder||'var(--active-border)');
@@ -2459,7 +2649,7 @@ function updatePortraitChordsClass(){
   var shellEl=document.getElementById('shell');
   if(!shellEl)return;
   var isPortrait=window.matchMedia('(orientation:portrait)').matches;
-  var active=isPortrait&&S.tab==='chords';
+  var active=false; // the whole Chords page scrolls now, with the keyboard staying in view
   shellEl.classList.toggle('portrait-chords',active);
 }
 
@@ -2617,10 +2807,10 @@ function cpSetUI(){
     var idx=parseInt(pi,10);
     var btns=UI.progPlayBtns[pi];
     var isThis=CP.active&&CP.progIdx===idx;
-    if(btns.play)btns.play.textContent=isThis?'\u23F9':'\u25B6';
+    if(btns.play)btns.play.innerHTML=isThis?MT_STOP_SVG:MT_PLAY_SVG;
     if(btns.loop){
-      btns.loop.style.color=isThis&&CP.loop?'#e8c060':'var(--sub)';
-      btns.loop.style.background=isThis&&CP.loop?'rgba(232,192,96,0.15)':'transparent';
+      btns.loop.style.color=isThis&&CP.loop?'var(--active-color)':'var(--sub)';
+      btns.loop.style.background=isThis&&CP.loop?'var(--active-bg)':'transparent';
     }
   });
 }
@@ -2799,7 +2989,7 @@ function mtTap(){
     var bpm=Math.round(60000/avg);
     bpm=Math.max(30,Math.min(300,bpm));
     MT.bpm=bpm;
-    if(UI.mtrBpmSlider){UI.mtrBpmSlider.value=bpm;UI.mtrBpmVal.textContent=bpm+' BPM';}
+    if(UI.mtrBpmSlider){UI.mtrBpmSlider.value=bpm;UI.mtrBpmVal.textContent=bpm+'';}
   }
 }
 
@@ -2827,7 +3017,7 @@ function buildMetroPage(){
   UI.mtrPlayBtn=el('button',{cls:'metro-play-btn','aria-label':'Play or stop'});UI.mtrPlayBtn.innerHTML=MT_PLAY_SVG;
   UI.mtrPlayBtn.onclick=mtToggle;
   ctrlRow.appendChild(UI.mtrPlayBtn);
-  var tapBtn=el('button',{cls:'metro-tap-btn'},'TAP TEMPO');
+  var tapBtn=el('button',{cls:'metro-tap-btn'},'Tap\ntempo');
   tapBtn.addEventListener('click',mtTap);
   ctrlRow.appendChild(tapBtn);
   wrap.appendChild(ctrlRow);
@@ -2836,8 +3026,8 @@ function buildMetroPage(){
   UI.mtrSideControls=el('div',{style:{width:'100%',maxWidth:Math.round(320*kbScale())+'px',display:'flex',flexDirection:'column',gap:'24px',alignItems:'center'}});
 
   // Time Signature + No Accent
-  var sigSec=el('div',{style:{width:'100%',textAlign:'center'}});
-  sigSec.appendChild(el('div',{cls:'metro-bpm-lbl',style:{marginBottom:'8px'}},'Time Signature'));
+  var sigSec=el('div',{cls:'sigsec',style:{width:'100%',textAlign:'center'}});
+  sigSec.appendChild(el('div',{cls:'metro-bpm-lbl',style:{marginBottom:'8px'}},'Time signature'));
   var sigRow=el('div',{cls:'metro-sig'});
   var sigBtns={};
   [{label:'2/4',val:2},{label:'3/4',val:3},{label:'4/4',val:4},{label:'6/8',val:6}].forEach(function(s){
@@ -2852,7 +3042,7 @@ function buildMetroPage(){
   });
   sigSec.appendChild(sigRow);
   // No Accent toggle sits naturally in the time signature section
-  UI.mtrNoAccentBtn=el('button',{cls:'metro-noaccent-btn'+(MT.noAccent?' active':'')},'No Accent');
+  UI.mtrNoAccentBtn=el('button',{cls:'metro-noaccent-btn'+(MT.noAccent?' active':'')},'No accent');
   UI.mtrNoAccentBtn.title='Every beat sounds the same, with no emphasis on beat 1';
   UI.mtrNoAccentBtn.onclick=function(){
     MT.noAccent=!MT.noAccent;
@@ -2874,7 +3064,7 @@ function buildMetroPage(){
       style:{width:'44px',height:'36px',textAlign:'center',fontSize:'1.1rem',fontWeight:'700',
         fontFamily:JF,background:'var(--ov-bg)',color:'var(--text)',
         border:'1px solid var(--ov-border)',borderRadius:'7px',padding:'0'}});
-    var slash=el('span',{style:{fontSize:'1.4rem',color:'#888',fontFamily:JF}},'/');
+    var slash=el('span',{style:{fontSize:'1.4rem',color:'var(--sub)',fontFamily:JF}},'/');
     var denomInp=el('input',{type:'number',min:'1',max:'32',value:String(MT.denom||4),
       style:{width:'44px',height:'36px',textAlign:'center',fontSize:'1.1rem',fontWeight:'700',
         fontFamily:JF,background:'var(--ov-bg)',color:'var(--text)',
@@ -2884,7 +3074,7 @@ function buildMetroPage(){
       color:'var(--active-color)',fontFamily:JF,fontSize:'0.7rem',cursor:'pointer'}},'OK');
     var cancelBtn=el('button',{style:{padding:'6px 10px',borderRadius:'8px',
       background:'var(--ov-bg)',border:'1px solid var(--ov-border)',
-      color:'#666',fontFamily:JF,fontSize:'0.7rem',cursor:'pointer'}},'\u00D7');
+      color:'var(--sub)',fontFamily:JF,fontSize:'0.7rem',cursor:'pointer'}},'\u00D7');
     okBtn.onclick=function(){
       var n=Math.max(1,Math.min(32,parseInt(numInp.value,10)||4));
       var d=Math.max(1,Math.min(32,parseInt(denomInp.value,10)||4));
@@ -2906,7 +3096,7 @@ function buildMetroPage(){
   UI.mtrSideControls.appendChild(sigSec);
 
   // Tempo — slider + clickable BPM display + nudge buttons
-  var bpmSec=el('div',{style:{width:'100%'}});
+  var bpmSec=el('div',{cls:'bpmsec',style:{width:'100%'}});
   bpmSec.appendChild(el('div',{cls:'metro-bpm-lbl',style:{textAlign:'center',marginBottom:'10px'}},'Tempo'));
 
   // Slider + editable BPM value
@@ -2914,13 +3104,13 @@ function buildMetroPage(){
   UI.mtrBpmSlider=el('input',{type:'range',min:'30',max:'300',value:String(MT.bpm)});
 
   // BPM display — looks exactly the same but is a contenteditable span for direct entry
-  UI.mtrBpmVal=el('div',{cls:'metro-bpm-val',style:{cursor:'pointer',userSelect:'none'}},MT.bpm+' BPM');
+  UI.mtrBpmVal=el('div',{cls:'metro-bpm-val',style:{cursor:'pointer',userSelect:'none'}},String(MT.bpm));
 
   function syncBpm(v){
     v=Math.round(v);v=Math.max(30,Math.min(300,v));
     MT.bpm=v;
     if(UI.mtrBpmSlider)UI.mtrBpmSlider.value=v;
-    if(UI.mtrBpmVal)UI.mtrBpmVal.textContent=v+' BPM';
+    if(UI.mtrBpmVal)UI.mtrBpmVal.textContent=v+'';
   }
   UI.setMetroBpm=syncBpm; // used by the glossary's \u201cSet Metro\u201d buttons
   // First press snaps to nearest multiple of |step| in the direction of step,
@@ -2955,9 +3145,9 @@ function buildMetroPage(){
       var v=parseInt(inp.value,10);
       if(!isNaN(v))syncBpm(v);
       UI.mtrBpmVal.innerHTML='';
-      UI.mtrBpmVal.textContent=MT.bpm+' BPM';
+      UI.mtrBpmVal.textContent=MT.bpm+'';
     }
-    inp.addEventListener('keydown',function(e){if(e.key==='Enter')commit();if(e.key==='Escape'){UI.mtrBpmVal.innerHTML='';UI.mtrBpmVal.textContent=MT.bpm+' BPM';}});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')commit();if(e.key==='Escape'){UI.mtrBpmVal.innerHTML='';UI.mtrBpmVal.textContent=MT.bpm+'';}});
     inp.addEventListener('blur',commit);
   });
 
@@ -2997,8 +3187,7 @@ function buildMetroPage(){
   var persistSec=el('div',{style:{width:'100%'}});
   var persistRow=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'4px 0'}});
   var persistInfo=el('div',{});
-  persistInfo.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.65rem',fontWeight:'700',color:'var(--text)'}},'Keep Playing'));
-  persistInfo.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.55rem',color:'var(--sub)',marginTop:'2px'}},'Continue when switching pages'));
+  persistInfo.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.74rem',color:'var(--sub)'}},'Keep playing on other tabs'));
   persistRow.appendChild(persistInfo);
   var persistTogWrap=el('label',{cls:'tog-wrap'});
   UI.mtrPersistInp=el('input',{type:'checkbox'});
@@ -3022,12 +3211,14 @@ function buildMetroPage(){
         UI.mtrSideControls.style.maxWidth='none';
         sb.appendChild(UI.mtrSideControls);
       }
+      if(bpmSec.parentNode!==UI.mtrSideControls)UI.mtrSideControls.insertBefore(bpmSec,sndSec);
     } else {
       if(UI.mtrSideControls.parentNode!==wrap){
         UI.mtrSideControls.style.padding='0';
         UI.mtrSideControls.style.maxWidth=Math.round(320*kbScale())+'px';
         wrap.appendChild(UI.mtrSideControls);
       }
+      if(bpmSec.parentNode!==wrap)wrap.insertBefore(bpmSec,ctrlRow); // tempo leads the page in portrait
     }
   }
   UI.placeMetroControls=placeMetroControls;
@@ -3158,13 +3349,13 @@ function trStop(){
     var rm=midis(sem,S.scaleType,S.melodicDir,curRS(),curRE());
     var f=gf(S.tonic,S.scaleType,S.melodicDir);
     var lf=f?f.lh:[],rf=f?f.rh:[];
-    if(UI.lhKb){UI.lhKb.upd(lm,lf,lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+name;}
-    if(UI.rhKb){UI.rhKb.upd(rm,rf,rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+name;}
+    if(UI.lhKb){UI.lhKb.upd(lm,lf,lhHi(),lhDk());}
+    if(UI.rhKb){UI.rhKb.upd(rm,rf,rhHi(),rhDk());}
     if(UI.melBtns){
       ['ASC','DESC'].forEach(function(d){
         var b=UI.melBtns[d],on=d===S.melodicDir,asc=d==='ASC';
         b.style.background=on?(asc?'var(--asc-bg)':'var(--desc-bg)'):'var(--ov-bg)';
-        b.style.color=on?(asc?'var(--asc-color)':'var(--desc-color)'):'#555';
+        b.style.color=on?(asc?'var(--asc-color)':'var(--desc-color)'):'var(--sub)';
         b.style.border=on?'1px solid '+(asc?'var(--asc-border)':'var(--desc-border)'):'1px solid var(--ov-border)';
       });
     }
@@ -3202,13 +3393,13 @@ function trTick(){
       var _f=gf(S.tonic,'Melodic Minor',dir);
       var _lf=_f?_f.lh:[],_rf=_f?_f.rh:[];
       var _name=keyRoot(tRow().semitone,'Melodic Minor')+' Melodic Minor ('+(dir==='ASC'?'Asc':'Desc')+')';
-      if(UI.lhKb){UI.lhKb.upd(_lm,_lf,lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+_name;}
-      if(UI.rhKb){UI.rhKb.upd(_rm,_rf,rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+_name;}
+      if(UI.lhKb){UI.lhKb.upd(_lm,_lf,lhHi(),lhDk());}
+      if(UI.rhKb){UI.rhKb.upd(_rm,_rf,rhHi(),rhDk());}
       if(UI.melBtns){
         ['ASC','DESC'].forEach(function(d){
           var b=UI.melBtns[d],on=d===dir,asc2=d==='ASC';
           b.style.background=on?(asc2?'var(--asc-bg)':'var(--desc-bg)'):'var(--ov-bg)';
-          b.style.color=on?(asc2?'var(--asc-color)':'var(--desc-color)'):'#555';
+          b.style.color=on?(asc2?'var(--asc-color)':'var(--desc-color)'):'var(--sub)';
           b.style.border=on?'1px solid '+(asc2?'var(--asc-border)':'var(--desc-border)'):'1px solid var(--ov-border)';
         });
       }
@@ -3287,8 +3478,8 @@ function trTick(){
     if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
       UI.rebuildLhKeyboardDom();
     }
-    if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+sName();}
-    if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+sName();}
+    if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());}
+    if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());}
     if(UI.updateScaleKcBtn)UI.updateScaleKcBtn();
     refreshScaleHeader();
     if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
@@ -3437,8 +3628,8 @@ function trTick(){
           if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
             UI.rebuildLhKeyboardDom();
           }
-          if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+sName();}
-          if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+sName();}
+          if(UI.lhKb){UI.lhKb.upd(midis(sem2,S.scaleType,dir3,curLS(),curLE()),f3?f3.lh:[],lhHi(),lhDk());}
+          if(UI.rhKb){UI.rhKb.upd(midis(sem2,S.scaleType,dir3,curRS(),curRE()),f3?f3.rh:[],rhHi(),rhDk());}
           if(UI.updateScaleKcBtn)UI.updateScaleKcBtn();
           refreshScaleHeader();
           if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
@@ -3541,9 +3732,9 @@ function updateTonicBtnStates(){
       // Currently playing — stays active in its tonic colour
       b.style.background=r.color;b.style.color='#fff';
       b.style.border='none';b.style.fontWeight='400';
-      b.style.boxShadow='0 3px 12px '+r.color+'55';
+      b.style.boxShadow='none';
     } else {
-      b.style.background='var(--ov-bg)';b.style.color='#777';
+      b.style.background='var(--ov-bg)';b.style.color='var(--sub)';
       b.style.border='1px solid var(--ov-border)';b.style.fontWeight='400';
       b.style.boxShadow='none';
     }
@@ -3576,10 +3767,10 @@ function updateTonicBtnStates(){
         tb.style.color='#fff';
         tb.style.fontWeight='400';
         tb.style.border='none';
-        tb.style.boxShadow='0 2px 10px '+color+'55';
+        tb.style.boxShadow='none';
       } else {
         tb.style.background='var(--ov-bg)';
-        tb.style.color='#666';
+        tb.style.color='var(--sub)';
         tb.style.fontWeight='400';
         tb.style.border='1px solid var(--ov-border)';
         tb.style.boxShadow='none';
@@ -3589,22 +3780,23 @@ function updateTonicBtnStates(){
 }
 
 function refreshScaleHeader(){
+  setTimeout(kbHome,0);
   syncOctaveBtn();
   var row=tRow(),color=uiAccent(row.color),name=sName();
   if(UI.title){UI.title.textContent=name;UI.title.style.color=color;}
   if(UI.notes){
     UI.notes.innerHTML='';
     spellScale(row.semitone,S.scaleType,S.melodicDir).slice(0,7).forEach(function(n,i){
-      UI.notes.appendChild(el('span',{style:{fontSize:'0.6rem',fontFamily:JF,color:(i===0?color:'#555'),fontWeight:(i===0?'700':'400')}},n));
+      UI.notes.appendChild(el('span',{style:{fontSize:'0.6rem',fontFamily:JF,color:(i===0?color:'var(--sub)'),fontWeight:(i===0?'700':'400')}},n));
     });
   }
   if(UI.tonicBtns)updateTonicBtnStates();
   if(UI.typeBtns)STYPES.forEach(function(t){
     var b=UI.typeBtns[t];if(!b)return;
     var a=S.scaleType===t;
-    b.style.background=a?color:'var(--ov-bg)';b.style.color=a?'#fff':'#666';
-    b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';b.style.fontWeight='400';if(a)lightSel(b,color);
-    b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'0 2px 10px '+color+'55':'none';
+    b.style.background=a?color:'var(--ov-bg)';b.style.color=a?onKey(color):'var(--sub)';
+    b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';b.style.fontWeight='400';if(a)lightSel(b,color);if(a)b.style.fontWeight='700';
+    b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'none':'none';
   });
   var _nrp=S.scaleType==='Chromatic'||S.scaleType===DIM7;
   if(UI.relBtn){var rel=relScale(row.semitone,S.scaleType);UI.relTxt.nodeValue=_nrp?'\u2014':(rel||'');UI.relBtn._v=_nrp?'':(rel||'');UI.relBtn.style.display='';}
@@ -3787,6 +3979,16 @@ function setTransportUI(){
   }
 }
 
+// Both Scales keyboards open on the scale's first note. Only moves them when the scale, octaves or screen width change,
+// so a keyboard you have scrolled yourself stays where you put it.
+function kbHome(){
+  if(!window.UI||!UI.rhKb||!UI.lhKb||!UI.rhKb.cv.clientWidth)return;
+  var sig=[S.tonic,S.scaleType,S.melodicDir,S.octaves,S.lhContrary,window.innerWidth,UI.rhKb.cv.clientWidth,UI.rhKb.sM,UI.lhKb.sM].join('|');
+  if(sig===UI._homeSig)return;UI._homeSig=sig;
+  var sem=tRow().semitone;
+  UI.lhKb.home(midis(sem,S.scaleType,S.melodicDir,curLS(),curLE())[0]);
+  UI.rhKb.home(midis(sem,S.scaleType,S.melodicDir,curRS(),curRE())[0]);
+}
 // ── DOM HELPERS ───────────────────────────────────────────────────────────────
 function el(tag,props,ch){
   var e=document.createElement(tag);
@@ -3840,8 +4042,9 @@ function mkKb(label,sM,eM){
   var W=Math.round(20*_kbs),WH=Math.round(82*_kbs),BW=Math.round(13*_kbs),BH=Math.round(50*_kbs),TW=lay.whites.length*W;
   var wrap=el('div',{style:{width:'100%',marginBottom:'8px'}});
   var titleDiv=el('div',{style:{borderRadius:'10px 10px 0 0',padding:'5px 10px',
-    textAlign:'center',fontFamily:JF,fontSize:'0.65rem',letterSpacing:'0.12em',lineHeight:'1.3',
-    color:'var(--sub)',borderBottom:'1px solid var(--border)',background:'var(--faint)'}},label);
+    fontFamily:JF,lineHeight:'1.3'}});
+  titleDiv.className='kbt';
+  var kbDot=el('i',{}),kbName=el('b',{},label),kbSide=el('span',{},'');titleDiv.appendChild(kbDot);titleDiv.appendChild(kbName);titleDiv.appendChild(kbSide);
   wrap.appendChild(titleDiv);
   var cv=el('div',{style:{background:'var(--kb-bg)',borderRadius:'0 0 10px 10px',
     padding:'10px calc(6px + env(safe-area-inset-right)) 2px',
@@ -3964,7 +4167,7 @@ function mkKb(label,sM,eM){
       display:'flex',alignItems:'flex-end',justifyContent:'center',paddingBottom:'4px',
       userSelect:'none',touchAction:'pan-y',cursor:'pointer'}});
     k.dataset.midi=wk.midi;
-    var lb=el('span',{style:{fontSize:(0.72*_kbs)+'rem',fontFamily:JF,fontWeight:'700',lineHeight:'1',userSelect:'none',display:'none'}});
+    var lb=el('span',{style:{fontSize:(0.75*_kbs)+'rem',fontFamily:JF,fontWeight:'700',lineHeight:'1',userSelect:'none',display:'none'}});
     k.appendChild(lb);ka.appendChild(k);wn.push({n:k,lb:lb,midi:wk.midi});
     addKeyListeners(k,wk.midi,false);
   });
@@ -3987,7 +4190,7 @@ function mkKb(label,sM,eM){
   var lr=el('div',{style:{position:'relative',height:Math.round(13*_kbs)+'px',width:TW+'px',margin:'2px auto 0'}});
   lay.whites.forEach(function(wk){
     var d=el('div',{style:{position:'absolute',left:(wk.wi*W)+'px',width:(W-1)+'px',
-      textAlign:'center',fontSize:(0.38*_kbs)+'rem',fontFamily:JF,color:'var(--note-num)',fontWeight:'400'}},
+      textAlign:'center',fontSize:(0.49*_kbs)+'rem',fontFamily:JF,color:'var(--note-num)',fontWeight:'400'}},
       PC[pcOf(wk.midi)].replace(SH,'#')+ocOf(wk.midi));
     lr.appendChild(d);ln.push({n:d,midi:wk.midi});
   });
@@ -3997,6 +4200,7 @@ function mkKb(label,sM,eM){
 
   function upd(sm,fa,hw,dk){
     if(hw)_hw=hw;if(dk)_dk=dk;
+    kbDot.style.background=SETTINGS.theme==='hc'?'#ffff00':(isLight()?_dk:_hw);
     if(sm.length)_lastSM=sm.slice();
     if(fa.length)_lastFA=fa.slice();
     var mf={};for(var i=0;i<_lastSM.length;i++){if(_lastFA[i]!=null)mf[_lastSM[i]]=_lastFA[i];}
@@ -4013,7 +4217,7 @@ function mkKb(label,sM,eM){
           w.n.style.border='2px solid #000000';
           w.n.style.boxShadow='none';
         } else {
-          w.n.style.background='linear-gradient(180deg,'+_hw+' 0%,'+_hw+' 65%,'+_dk+'55 100%)';
+          w.n.style.background='linear-gradient(180deg,'+_hw+' 0%,'+_hw+' 65%,'+hexMix(_hw,_dk,0.26)+' 100%)';
           w.n.style.border='1px solid '+_dk+'88';
           w.n.style.boxShadow=isP?'inset 0 3px 7px rgba(0,0,0,.4), inset 0 -2px 0 '+_dk:'inset 0 -4px 0 '+_dk; // pressed: shadow moves to the top edge, bar shrinks
         }
@@ -4064,9 +4268,20 @@ function mkKb(label,sM,eM){
     });
     ln.forEach(function(l){
       var inS=!!ss[l.midi];
-      l.n.style.color=inS?_dk:'var(--note-num)';l.n.style.fontWeight=inS?'700':'400';
+      l.n.style.color=inS?(isLight()||SETTINGS.theme==='hc'?_dk:hexMix(_dk,_hw,0.55)):'var(--note-num)';l.n.style.fontWeight=inS?'700':'400';
     });
   }
+  var _selM=null;
+  function select(midi){_selM=midi;
+    // The chosen key keeps its colour; its finger number sits in a white dot ringed in the hand's colour
+    wn.concat(bn).forEach(function(k){var on=k.midi===_selM;k.n.classList.toggle('fe-sel',on);});
+    wrap.style.setProperty('--sel-dk',_dk);}
+  function leftOf(midi){var i=0;lay.whites.forEach(function(w){if(w.midi<=midi)i=w.wi;});return i*W;}
+  // Open the keyboard on the scale's first note, so the whole scale can be seen
+  function home(midi){if(midi!=null)cv.scrollLeft=leftOf(midi);}
+  // Bring one key into view if it is off either edge
+  function reveal(midi){var x=leftOf(midi),v=cv.clientWidth;if(!v)return;
+    if(x<cv.scrollLeft)cv.scrollLeft=x;else if(x+2*W>cv.scrollLeft+v-6)cv.scrollLeft=x+2*W-v+12;}
   // Flash: set the midi to highlight during playback (scale stays visible)
   function flash(midi){
     _flashMidi=midi;
@@ -4077,239 +4292,182 @@ function mkKb(label,sM,eM){
     _flashMidi=null;
     upd([],[]);
   }
-  return{wrap:wrap,upd:upd,flash:flash,pulse:pulse,restoreScale:restoreScale,title:titleDiv,cv:cv,setEditorTap:setEditorTap,sM:sM,eM:eM};
+  return{wrap:wrap,select:select,home:home,reveal:reveal,upd:upd,flash:flash,pulse:pulse,restoreScale:restoreScale,title:titleDiv,side:kbSide,name:kbName,cv:cv,setEditorTap:setEditorTap,sM:sM,eM:eM};
 }
 
 // ── FINGERING EDITOR ──────────────────────────────────────────────────────────
-var FE={key:null,draft:null,dirty:false};
+// ── FINGERING EDITOR ──────────────────────────────────────────────────────────
+// One way to edit: tap a key, then tap the finger. The next key is then selected, so a whole scale can be entered in one run.
+var FE={key:null,draft:null,dirty:false,sel:null,st:null};
+var FE_FINGERS=['Thumb','Index','Middle','Ring','Little'];
+function feLen(key){return key.indexOf('Dim 7')>=0?9:key.indexOf('Arpeggio')>=0?7:key.indexOf('Chromatic')>=0?25:key.indexOf('Pentatonic')>=0?6:15;}
+function feMidis(hand){ // the notes shown, lowest first, always over the full two octaves the fingering is stored for
+  return midis(tRow().semitone,S.scaleType,S.melodicDir||'ASC',hand==='rh'?RS:LS,hand==='rh'?RE:LE,2).slice(0,feLen(FE.key));
+}
+function feName(key){var sp=key.indexOf(' ');return keyRoot(tRow().semitone,key.slice(sp+1))+key.slice(sp).replace(' (2 oct.)','').replace(' (Asc)','');}
+function feSame(a,b){return !!a&&!!b&&a.lh.join()===b.lh.join()&&a.rh.join()===b.rh.join();}
+function feOwn(key){return !!FING[key]&&!!DEF[key]&&!feSame(FING[key],DEF[key]);} // true when this scale has the person's own fingering
+function feOwnCount(){return Object.keys(DEF).filter(feOwn).length;}
+function feNoteName(pos){var n=spellScale(tRow().semitone,S.scaleType,S.melodicDir);return n[pos%n.length];}
+
 function buildEditorPanel(){
-  var wrap=el("div",{style:{paddingBottom:"24px"}});
-  FE.title=el("div",{style:{fontFamily:JF,fontSize:"0.92rem",fontWeight:"700",lineHeight:"1.3",marginBottom:"8px",color:"var(--text)"}},"");
-  wrap.appendChild(FE.title);
-  wrap.appendChild(el('p',{style:{fontSize:'0.62rem',color:'#666',fontFamily:JF,letterSpacing:'0.04em',marginBottom:'10px',lineHeight:'1.6'}},
-    'Choose a scale type and key above. Tap any highlighted key to cycle its finger number (1\u21922\u21923\u21924\u21925\u21921). One and four octaves follow the fingering you set here.'));
-
-  FE.rhKb=mkKb("RIGHT HAND",RS,RE);
-  FE.lhKb=mkKb("LEFT HAND",LS,LE);
-  wrap.appendChild(FE.rhKb.wrap);
-  wrap.appendChild(FE.lhKb.wrap);
-
-  // Keyboard scroll sync — mirrors scales page behaviour, shares KBS.sync state
+  var wrap=el('div',{cls:'fe-panel'});
+  FE.kbBox=el('div',{cls:'fe-kbs'});
+  var head=el('div',{cls:'fe-head'});
+  FE.title=el('div',{cls:'fe-title'},'');
+  FE.status=el('div',{cls:'fe-status'},'');
+  FE.menuBtn=el('button',{cls:'fe-dots','aria-label':'Reset options','aria-haspopup':'menu'});
+  FE.menuBtn.innerHTML='<svg width="18" height="4" viewBox="0 0 18 4" aria-hidden="true"><circle cx="2" cy="2" r="1.6" fill="currentColor"/><circle cx="9" cy="2" r="1.6" fill="currentColor"/><circle cx="16" cy="2" r="1.6" fill="currentColor"/></svg>';
+  head.appendChild(FE.title);head.appendChild(FE.status);head.appendChild(FE.menuBtn);FE.kbBox.appendChild(head);
+  feMenu(head);
+  FE.rhKb=mkKb('Right hand',RS,RE);
+  FE.lhKb=mkKb('Left hand',LS,LE);
+  FE.kbBox.appendChild(FE.rhKb.wrap);FE.kbBox.appendChild(FE.lhKb.wrap);
+  FE.rhKb.setEditorTap(function(m){feTap('rh',m);});
+  FE.lhKb.setEditorTap(function(m){feTap('lh',m);});
+  // The two keyboards scroll together when that is switched on for the Scales page
   (function(){
-    var rhCv=FE.rhKb.cv,lhCv=FE.lhKb.cv;
-    var syncing=false;
-    rhCv.addEventListener('scroll',function(){
-      if(!KBS.sync||syncing)return;
-      syncing=true;lhCv.scrollLeft=rhCv.scrollLeft;syncing=false;
-    });
-    lhCv.addEventListener('scroll',function(){
-      if(!KBS.sync||syncing)return;
-      syncing=true;rhCv.scrollLeft=lhCv.scrollLeft;syncing=false;
-    });
+    var a=FE.rhKb.cv,b=FE.lhKb.cv,busy=false;
+    [[a,b],[b,a]].forEach(function(p){p[0].addEventListener('scroll',function(){
+      if(!KBS.sync||busy)return;busy=true;p[1].scrollLeft=p[0].scrollLeft;busy=false;});});
   })();
 
-  // Bound/Unbound toggle — same style as scales page
-  var feSyncRow=el('div',{style:{display:'flex',justifyContent:'flex-end',padding:'4px 0 6px',alignItems:'center',gap:'6px'}});
-  feSyncRow.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.06em'}},'SCROLL SYNC'));
-  FE.syncBtn=el('button',{cls:'kb-sync-btn'+(KBS.sync?' active':'')},KBS.sync?'Bound':'Unbound');
-  FE.syncBtn.onclick=function(){
-    KBS.sync=!KBS.sync;
-    // Update both pages' buttons together
-    if(UI.syncBtn){UI.syncBtn.className='kb-sync-btn'+(KBS.sync?' active':'');UI.syncBtn.textContent=KBS.sync?'Bound':'Unbound';}
-    FE.syncBtn.className='kb-sync-btn'+(KBS.sync?' active':'');
-    FE.syncBtn.textContent=KBS.sync?'Bound':'Unbound';
-    if(KBS.sync){FE.rhKb.cv.scrollLeft=0;FE.lhKb.cv.scrollLeft=0;}
-  };
-  feSyncRow.appendChild(FE.syncBtn);
-  wrap.appendChild(feSyncRow);
+  FE.pad=el('div',{cls:'fe-pad'});
+  FE.padLbl=el('div',{cls:'fe-padlbl'},'');
+  FE.pad.appendChild(FE.padLbl);
+  var row=el('div',{cls:'fe-nums'});FE.numBtns=[];
+  FE_FINGERS.forEach(function(nm,i){
+    var b=el('button',{cls:'fe-num','aria-label':'Finger '+(i+1)+', '+nm});
+    b.appendChild(el('b',{},String(i+1)));b.appendChild(el('span',{},nm));
+    b.addEventListener('click',function(){feSetFinger(i+1);});
+    FE.numBtns.push(b);row.appendChild(b);
+  });
+  FE.pad.appendChild(row);
 
-  function applyFinger(hand,midi,val){
-    if(!FE.draft)return;
-    var arr=hand==="rh"?FE.draft.rh:FE.draft.lh;
-    var kb=hand==="rh"?FE.rhKb:FE.lhKb;
-    var row=hand==="rh"?FE.rh:FE.lh;
-    var sem=tRow().semitone,st=S.scaleType;
-    var dir=st==="Melodic Minor"?"ASC":(S.melodicDir||"ASC");
-    var ms=midis(sem,st,dir,hand==="rh"?RS:LS,hand==="rh"?RE:LE,2);
-    var pos=ms.indexOf(midi);
-    if(pos<0||pos>=arr.length)return;
-    arr[pos]=val;
-    // For chromatic: auto-mirror ascending into descending half — same
-    // logic as the numeric input handler in mkRow() below. Tapping a key
-    // always resolves to the ascending slot (indexOf finds the first
-    // occurrence of a pitch that appears twice, ascending then
-    // descending), so without this the descending half silently goes
-    // stale whenever editing happens by tapping rather than typing.
-    if(S.scaleType==='Chromatic'&&pos<25){
-      var asc=arr.slice(0,25);
-      var dn=asc.slice().reverse();if(dn[0]===asc[asc.length-1])dn=dn.slice(1);
-      for(var di=0;di<dn.length;di++) arr[25+di]=dn[di];
-    }
-    // For pentatonic: auto-mirror ascending into descending half
-    if((S.scaleType==='Major Pentatonic'||S.scaleType==='Minor Pentatonic')&&pos<6){
-      var ascP=arr.slice(0,6);
-      var dnP=ascP.slice().reverse();if(dnP[0]===ascP[ascP.length-1])dnP=dnP.slice(1);
-      for(var diP=0;diP<dnP.length;diP++) arr[6+diP]=dnP[diP];
-    }
-    FE.dirty=true;updateFEStatus();
-    kb.upd(ms,arr,hand==="rh"?rhHi():lhHi(),hand==="rh"?rhDk():lhDk());
-    // Sync input table — including the mirrored descending cells, so the
-    // numeric input boxes visually reflect what tapping just changed too.
-    if(row&&row.inputs[pos])row.inputs[pos].value=String(val);
-    if(S.scaleType==='Chromatic'&&pos<25){
-      for(var syncI=25;syncI<arr.length;syncI++){
-        if(row&&row.inputs[syncI])row.inputs[syncI].value=String(arr[syncI]);
-      }
-    }
-    if((S.scaleType==='Major Pentatonic'||S.scaleType==='Minor Pentatonic')&&pos<6){
-      for(var syncP=6;syncP<arr.length;syncP++){
-        if(row&&row.inputs[syncP])row.inputs[syncP].value=String(arr[syncP]);
-      }
-    }
-  }
-
-  function makeTapHandler(hand){
-    return function(midi){
-      if(!FE.draft)return;
-      var arr=hand==="rh"?FE.draft.rh:FE.draft.lh;
-      var sem=tRow().semitone,st=S.scaleType;
-      var dir=st==="Melodic Minor"?"ASC":(S.melodicDir||"ASC");
-      var ms=midis(sem,st,dir,hand==="rh"?RS:LS,hand==="rh"?RE:LE,2);
-      var pos=ms.indexOf(midi);
-      if(pos<0||pos>=arr.length)return;
-      applyFinger(hand,midi,(arr[pos]%5)+1);
-    };
-  }
-  FE.rhKb.setEditorTap(makeTapHandler("rh"));
-  FE.lhKb.setEditorTap(makeTapHandler("lh"));
-
-  // Input tables — type directly or use tap-to-cycle above; both stay in sync
-  function mkRow(hand,label){
-    var inputs=[],cells=[];
-    wrap.appendChild(el('div',{cls:'fe-hl'},label));
-    var row=el('div',{cls:'fe-inputs',style:{flexWrap:'wrap'}});
-    for(var i=0;i<49;i++){
-      (function(idx){
-        var inp=el('input',{cls:'fe-inp',type:'number',inputmode:'numeric',min:'1',max:'5',value:'1'});
-        inp.addEventListener('input',function(){
-          if(!FE.draft)return;
-          var v=parseInt(inp.value,10);if(isNaN(v))return;
-          v=Math.max(1,Math.min(5,v));
-          var arr=hand==='rh'?FE.draft.rh:FE.draft.lh;
-          arr[idx]=v;
-          // For chromatic: auto-mirror ascending into descending half
-          if(S.scaleType==='Chromatic'&&idx<25){
-            var asc=arr.slice(0,25);
-            var dn=asc.slice().reverse();if(dn[0]===asc[asc.length-1])dn=dn.slice(1);
-            for(var di=0;di<dn.length;di++) arr[25+di]=dn[di];
-          }
-          // For pentatonic: auto-mirror ascending into descending half
-          if((S.scaleType==='Major Pentatonic'||S.scaleType==='Minor Pentatonic')&&idx<6){
-            var ascP=arr.slice(0,6);
-            var dnP=ascP.slice().reverse();if(dnP[0]===ascP[ascP.length-1])dnP=dnP.slice(1);
-            for(var diP=0;diP<dnP.length;diP++) arr[6+diP]=dnP[diP];
-          }
-          FE.dirty=true;updateFEStatus();
-          // Sync keyboard display
-          var kb=hand==='rh'?FE.rhKb:FE.lhKb;
-          var sem=tRow().semitone,st=S.scaleType;
-          var dir=st==='Melodic Minor'?'ASC':(S.melodicDir||'ASC');
-          var ms=midis(sem,st,dir,hand==='rh'?RS:LS,hand==='rh'?RE:LE,2);
-          kb.upd(ms,arr,hand==='rh'?rhHi():lhHi(),hand==='rh'?rhDk():lhDk());
-        });
-        var cell=el('div',{style:{display:'flex',flexDirection:'column',alignItems:'center'}});
-        cell.appendChild(el('span',{style:{display:'block',fontSize:'0.42rem',color:'#444',fontFamily:JF,width:'30px',textAlign:'center',marginBottom:'4px'}},String(idx+1)));
-        cell.appendChild(inp);
-        cells.push(cell);inputs.push(inp);row.appendChild(cell);
-      })(i);
-    }
-    wrap.appendChild(row);
-    return{inputs:inputs,cells:cells};
-  }
-  FE.rh=mkRow('rh','RIGHT HAND');
-  FE.lh=mkRow('lh','LEFT HAND');
-
-  var actions=el('div',{style:{display:'flex',alignItems:'center',gap:'10px',marginTop:'12px',flexWrap:'wrap'}});
-  FE.saveBtn=el('button',{style:{padding:'9px 22px',borderRadius:'14px',background:'linear-gradient(135deg,var(--active-color),var(--acc-dk2))',color:'#fff',fontFamily:JF,fontSize:'0.74rem',fontWeight:'700',letterSpacing:'0.06em',boxShadow:'0 3px 12px rgba(var(--acc-rgb),.4)'}},'✓ Save');
-  FE.saveBtn.onclick=function(){
-    if(!FE.key)return;
-    FING[FE.key]={lh:FE.draft.lh.slice(),rh:FE.draft.rh.slice()};
-    persist();FE.dirty=false;updateFEStatus();update();
-    if(FE.key)loadEditorScale(FE.key,true);
-    fxCheck('Fingering saved');
-  };
-  actions.appendChild(FE.saveBtn);
-  FE.status=el('span',{style:{fontFamily:JF,fontSize:'0.68rem',letterSpacing:'0.05em'}},'Saved');
-  actions.appendChild(FE.status);wrap.appendChild(actions);
-  FE.restoreBtn=el('button',{cls:'fe-rst',style:{marginTop:'10px'}},'\u21BA Restore this scale to default');
-  FE.restoreBtn.onclick=function(){
-    if(!FE.key)return;
-    if(!confirm('Restore defaults?'))return;
-    FING[FE.key]=JSON.parse(JSON.stringify(DEF[FE.key]));
-    persist();loadEditorScale(FE.key,true);update();
-  };
-  wrap.appendChild(FE.restoreBtn);
-  FE.restoreAllBtn=el('button',{cls:'fe-rst',style:{marginTop:'10px',marginLeft:'10px'}},'\u21BA Restore ALL scales to defaults');
-  FE.restoreAllBtn.onclick=function(){
-    if(!confirm('Restore ALL scales to defaults? This will reset every stored fingering for every scale.'))return;
-    FING=JSON.parse(JSON.stringify(DEF));
-    persist();if(FE.key)loadEditorScale(FE.key,true);update();
-  };
-  wrap.appendChild(FE.restoreAllBtn);
+  FE.saveBtn=el('button',{cls:'fe-save'},'Save');
+  FE.saveBtn.onclick=feSave;
+  wrap.appendChild(FE.kbBox);wrap.appendChild(FE.pad);
   return wrap;
 }
+// ⋯ menu beside the scale's name, the same as the Tempo Trainer's. Back button or a tap elsewhere closes it.
+function feMenu(head){
+  var menu=null;
+  var outside=function(ev){if(menu&&!menu.contains(ev.target)&&!FE.menuBtn.contains(ev.target))close();};
+  var step=function(){close();};
+  function close(){if(!menu)return;menu.remove();menu=null;FE.menuBtn.style.color='';document.removeEventListener('pointerdown',outside,true);popModalHistory(step);}
+  function item(label,on,fn){
+    var b=el('button',{role:'menuitem',cls:'fe-mi'},label);b.disabled=!on;
+    b.addEventListener('click',function(){close();glossAfterPop(fn);});menu.appendChild(b);
+  }
+  FE.menuBtn.addEventListener('click',function(){
+    if(menu){close();return;}
+    menu=el('div',{role:'menu',cls:'fe-menu'});
+    item('Reset this scale',feOwn(FE.key)||FE.dirty,feResetOne);
+    item('Reset all scales',feOwnCount()>0,feResetAll);
+    head.appendChild(menu);FE.menuBtn.style.color='var(--text)';
+    document.addEventListener('pointerdown',outside,true);pushModalHistory(step);
+  });
+}
+function feResetOne(){
+  var nm=feName(FE.key);
+  feAsk('Reset '+nm+'?','This puts '+nm+' back to the standard fingering.',[['Cancel'],['Reset',function(){
+    FING[FE.key]=JSON.parse(JSON.stringify(DEF[FE.key]));FE.dirty=false;persist();loadEditorScale(FE.key,true);update();},true]]);
+}
+function feResetAll(){
+  var n=feOwnCount();
+  feAsk('Reset all scales?','This removes your own fingering from '+n+(n===1?' scale':' scales')+' and goes back to the standard fingering. It can’t be undone.',[['Cancel'],['Reset all',function(){
+    FING=JSON.parse(JSON.stringify(DEF));FE.dirty=false;persist();loadEditorScale(FE.key,true);update();},true]]);
+}
+function feSave(){
+  if(!FE.key||!FE.dirty)return;
+  FING[FE.key]={lh:FE.draft.lh.slice(),rh:FE.draft.rh.slice()};
+  FE.dirty=false;persist();update();updateFEStatus();
+  fxCheck('Fingering saved');
+}
+function feTap(hand,midi){
+  var pos=feMidis(hand).indexOf(midi);
+  if(pos<0){FE.padLbl.textContent='That note isn’t in this scale. Tap a coloured key.';return;}
+  feSelect(hand,pos);
+}
+function feSelect(hand,pos){
+  FE.sel={hand:hand,pos:pos};
+  var ms=feMidis(hand),kb=hand==='rh'?FE.rhKb:FE.lhKb,other=hand==='rh'?FE.lhKb:FE.rhKb;
+  kb.select(ms[pos]);other.select(null);kb.reveal(ms[pos]);
+  FE.padLbl.innerHTML='';
+  FE.padLbl.appendChild(document.createTextNode((hand==='rh'?'Right hand, ':'Left hand, ')));
+  FE.padLbl.appendChild(el('b',{},feNoteName(pos)));
+  FE.padLbl.appendChild(document.createTextNode(': which finger?'));
+  var cur=(hand==='rh'?FE.draft.rh:FE.draft.lh)[pos];
+  FE.numBtns.forEach(function(b,i){b.classList.toggle('on',i+1===cur);b.setAttribute('aria-pressed',i+1===cur?'true':'false');});
+}
+function feSetFinger(v){
+  if(!FE.sel||!FE.draft)return;
+  var hand=FE.sel.hand,pos=FE.sel.pos,arr=hand==='rh'?FE.draft.rh:FE.draft.lh,len=feLen(FE.key);
+  if(arr[pos]!==v){
+    arr[pos]=v;
+    // Chromatic and pentatonic also store the way down: keep it a mirror of the way up
+    if(len===25||len===6){var up=arr.slice(0,len),dn=up.slice().reverse().slice(1);
+      if(arr.length>len)for(var i=0;i<dn.length;i++)arr[len+i]=dn[i];}
+    FE.dirty=!feSame(FE.draft,FING[FE.key]||DEF[FE.key]);
+    feDraw();
+  }
+  playNoteNow(feMidis(hand)[pos]);
+  // On to the next key; after the right hand's last note, the left hand's first
+  if(pos+1<len)feSelect(hand,pos+1);
+  else if(hand==='rh')feSelect('lh',0);
+  else feSelect(hand,pos);
+  updateFEStatus();
+}
+function feDraw(){
+  FE.rhKb.upd(feMidis('rh'),FE.draft.rh.slice(0,feLen(FE.key)),rhHi(),rhDk());
+  FE.lhKb.upd(feMidis('lh'),FE.draft.lh.slice(0,feLen(FE.key)),lhHi(),lhDk());
+}
 function updateFEStatus(){
-  if(!FE.status)return;
-  if(FE.dirty){FE.status.textContent='\u25CF Unsaved';FE.status.style.color='#e0a040';}
-  else{FE.status.textContent='\u2713 Saved';FE.status.style.color='var(--active-color)';}
+  if(!FE.status||!FE.key)return;
+  var own=feOwn(FE.key);
+  FE.status.textContent=FE.dirty?'Not saved yet':(own?'Your fingering':'Standard fingering');
+  FE.status.className='fe-status'+(FE.dirty?' dirty':(own?' own':''));
+  FE.saveBtn.disabled=!FE.dirty;
 }
 function loadEditorScale(key,force){
   if(!FE.rhKb)return;
   if(key===FE.key&&!force)return;
+  // Another scale was picked with changes not saved: ask, instead of quietly losing them
+  var left=(UI.feOpen&&FE.dirty&&FE.key&&key!==FE.key)?{key:FE.key,draft:FE.draft,st:FE.st,name:FE.title.textContent}:null;
   FE.key=key;
+  FE.st={tonic:S.tonic,scaleType:S.scaleType,melodicDir:S.melodicDir};
   var src=FING[key]||DEF[key];
   FE.draft={lh:src.lh.slice(),rh:src.rh.slice()};
   FE.dirty=false;
-  var _sp=key.indexOf(' ');
-  var _dispKey=keyRoot(tRow().semitone,key.slice(_sp+1))+key.slice(_sp);
-  FE.title.textContent=_dispKey;
+  if(key.indexOf('Chromatic')>=0)['rh','lh'].forEach(function(h){ // make sure the way down is there too
+    if(FE.draft[h].length<=25){var up=FE.draft[h].slice(0,25);FE.draft[h]=up.concat(up.slice().reverse().slice(1));}});
+  FE.title.textContent=feName(key);
+  feDraw();
+  if(FE.rhKb.cv.clientWidth){FE.rhKb.home(feMidis('rh')[0]);FE.lhKb.home(feMidis('lh')[0]);}
+  feSelect('rh',0);
   updateFEStatus();
-  var isDim7=key.indexOf('Dim 7')>=0,isArp=key.indexOf('Arpeggio')>=0,isChrom=key.indexOf('Chromatic')>=0,isPent=key.indexOf('Pentatonic')>=0;
-  var len=isDim7?9:isArp?7:isChrom?25:isPent?6:15;
-  // For chromatic: editor shows 25 (ascending only), descending is mirrored automatically
-  if(isChrom&&FE.draft){
-    // Ensure full 49 entries exist — mirror ascending if needed
-    if(FE.draft.rh.length<=25){
-      var rhAsc=FE.draft.rh.slice(0,25);
-      var rhDn=rhAsc.slice().reverse();if(rhDn[0]===rhAsc[rhAsc.length-1])rhDn=rhDn.slice(1);
-      FE.draft.rh=rhAsc.concat(rhDn);
-    }
-    if(FE.draft.lh.length<=25){
-      var lhAsc=FE.draft.lh.slice(0,25);
-      var lhDn=lhAsc.slice().reverse();if(lhDn[0]===lhAsc[lhAsc.length-1])lhDn=lhDn.slice(1);
-      FE.draft.lh=lhAsc.concat(lhDn);
-    }
-  }
-  // Populate input tables
-  if(FE.lh&&FE.rh){
-    for(var i=0;i<49;i++){
-      var show=i<len;
-      FE.lh.cells[i].style.display=show?'':'none';
-      FE.rh.cells[i].style.display=show?'':'none';
-      FE.lh.inputs[i].value=show?FE.draft.lh[i]:'';
-      FE.rh.inputs[i].value=show?FE.draft.rh[i]:'';
-    }
-  }
-  // Update keyboards
-  if(FE.rhKb&&FE.lhKb){
-    var sem=tRow().semitone;
-    var st=S.scaleType;
-    var dir=st==='Melodic Minor'?'ASC':(S.melodicDir||'ASC');
-    FE.rhKb.upd(midis(sem,st,dir,RS,RE,2),FE.draft.rh,rhHi(),rhDk());
-    FE.lhKb.upd(midis(sem,st,dir,LS,LE,2),FE.draft.lh,lhHi(),lhDk());
-    FE.rhKb.title.textContent='RIGHT HAND \u00B7 '+_dispKey+' (tap key to cycle finger)';
-    FE.lhKb.title.textContent='LEFT HAND \u00B7 '+_dispKey+' (tap key to cycle finger)';
-  }
+  if(left)setTimeout(function(){feAskLeft(left);},0);
+}
+function feAskLeft(left){
+  feAsk('Save your changes to '+left.name+'?','You picked another scale before saving.',[
+    ['Keep editing',function(){
+      S.tonic=left.st.tonic;S.scaleType=left.st.scaleType;S.melodicDir=left.st.melodicDir;
+      update();loadEditorScale(left.key,true);
+      FE.draft=left.draft;FE.dirty=true;feDraw();feSelect('rh',0);updateFEStatus();}],
+    ['Discard'],
+    ['Save',function(){FING[left.key]={lh:left.draft.lh.slice(),rh:left.draft.rh.slice()};persist();updateFEStatus();fxCheck('Fingering saved');},true]
+  ],0);
+}
+// Small question box. btns: [label, action, main]. The back button does the same as btns[backIdx||0].
+function feAsk(title,text,btns,backIdx){
+  var ov=el('div',{cls:'fe-ask'}),box=el('div',{cls:'fe-askbox',role:'dialog','aria-label':title});
+  box.appendChild(el('div',{cls:'fe-askt'},title));box.appendChild(el('div',{cls:'fe-askp'},text));
+  var row=el('div',{cls:'fe-askr',style:{gridTemplateColumns:'repeat('+btns.length+',1fr)'}});
+  var done=false,step=function(){run(btns[backIdx||0][1]);};
+  function run(fn){if(done)return;done=true;ov.remove();popModalHistory(step);glossAfterPop(function(){if(fn)fn();});}
+  btns.forEach(function(b){var x=el('button',{cls:b[2]?'main':''},b[0]);x.addEventListener('click',function(){run(b[1]);});row.appendChild(x);});
+  box.appendChild(row);ov.appendChild(box);document.body.appendChild(ov);
+  glossAfterPop(function(){if(!done)pushModalHistory(step);});
 }
 
 // ── SETTINGS PANEL (slide-in sheet) ───────────────────────────────────────────
@@ -4327,9 +4485,9 @@ function buildSettingsSheet(){
   var thSec=el('div',{cls:'sett-section'});
   thSec.appendChild(el('div',{cls:'sett-label'},'Appearance'));
   // Three theme buttons instead of binary toggle
-  var themeRow=el('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'5px',marginTop:'2px'}});
+  var themeRow=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:'5px',marginTop:'2px'}});
   var themeBtns={};
-  [{id:'midnight',label:'Midnight'},{id:'dark',label:'Dark'},{id:'hc',label:'High Contrast'},{id:'light',label:'Light'}].forEach(function(th){
+  [{id:'midnight',label:'Midnight'},{id:'dark',label:'Dark'},{id:'light',label:'Light'}].forEach(function(th){
     var b=el('button',{style:{
       padding:'6px 4px',borderRadius:'9px',fontFamily:JF,fontSize:'0.64rem',whiteSpace:'nowrap',lineHeight:'1.2',
       fontWeight:'600',border:'1px solid var(--border)',cursor:'pointer',
@@ -4681,7 +4839,7 @@ function buildSettingsSheet(){
     pciBarsCtrl.querySelectorAll('button').forEach(function(btn,i){
       var on=(i+1)===SETTINGS.playCountInBars;
       btn.style.background=on?'var(--active-bg)':'var(--ov-bg)';
-      btn.style.color=on?'var(--active-color)':'#666';
+      btn.style.color=on?'var(--active-color)':'var(--sub)';
       btn.style.border=on?'1px solid var(--active-border)':'1px solid var(--ov-border)';
     });
   }
@@ -4717,14 +4875,14 @@ function buildSettingsSheet(){
     var btn=el('button',{style:{padding:'6px 2px',borderRadius:'8px',fontFamily:JF,fontSize:'0.58rem',
       textAlign:'center',cursor:'pointer',
       background:SETTINGS.defaultKey===t.label?t.color:'var(--ov-bg)',
-      color:SETTINGS.defaultKey===t.label?'#fff':'#888',
+      color:SETTINGS.defaultKey===t.label?'#fff':'var(--sub)',
       border:SETTINGS.defaultKey===t.label?'none':'1px solid var(--ov-border)'}},short);
     btn.addEventListener('click',function(){
       SETTINGS.defaultKey=t.label;persist();
       keyGrid.querySelectorAll('button').forEach(function(b,i){
         var ti=TONICS[i];
         b.style.background=SETTINGS.defaultKey===ti.label?ti.color:'var(--ov-bg)';
-        b.style.color=SETTINGS.defaultKey===ti.label?'#fff':'#888';
+        b.style.color=SETTINGS.defaultKey===ti.label?'#fff':'var(--sub)';
         b.style.border=SETTINGS.defaultKey===ti.label?'none':'1px solid var(--ov-border)';
       });
     });
@@ -4740,9 +4898,9 @@ function buildSettingsSheet(){
   var stGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:'5px'}});
   var stOrder=['Major','Natural Minor','Harmonic Minor','Melodic Minor','Chromatic','Major Arpeggio','Minor Arpeggio',DIM7,'Major Pentatonic','Minor Pentatonic'];
   function paintStBtn(b){var on=SETTINGS.defaultScaleType===b._st;
-    b.style.background=on?'rgba(160,100,240,0.3)':'var(--ov-bg)';
-    b.style.color=on?'#c090e8':'#888';
-    b.style.border=on?'1px solid rgba(160,100,240,0.6)':'1px solid var(--ov-border)';}
+    b.style.background=on?'var(--active-bg)':'var(--ov-bg)';
+    b.style.color=on?'var(--active-color)':'var(--sub)';
+    b.style.border=on?'1px solid var(--active-border)':'1px solid var(--ov-border)';}
   stOrder.forEach(function(st){
     var btn=el('button',{style:{padding:'6px 1px',borderRadius:'8px',fontFamily:JF,fontSize:'min(0.55rem,2.5vw)',letterSpacing:'0',
       cursor:'pointer',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',minWidth:'0',textAlign:'center'}},SHORT[st]||st);
@@ -4758,7 +4916,7 @@ function buildSettingsSheet(){
 
   // Default Metro Sound
   var defSndRow=el('div',{style:{marginBottom:'6px'}});
-  defSndRow.appendChild(el('div',{cls:'sett-name',style:{marginBottom:'8px'}},'Default Metro Sound'));
+  defSndRow.appendChild(el('div',{cls:'sett-name',style:{marginBottom:'8px'}},'Default Metronome Sound'));
   var defSndGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'5px'}});
   [{id:'loud',label:'Default'},{id:'sine',label:'Click'},{id:'wood',label:'Beep'},{id:'rimshot',label:'Rimshot'}].forEach(function(s){
     var act=SETTINGS.defaultMetroSound===s.id;
@@ -4789,6 +4947,15 @@ function buildSettingsSheet(){
   defSndRow.appendChild(defSndGrid);
   defSec.appendChild(defSndRow);
   body.appendChild(defSec);
+  themeRow.className=fontGrid.className=defSndGrid.className='spills';stGrid.className='spills sst';keyGrid.className='skeys';
+  // Default Key and Default Scale Type read as a pair: both selected in the default key's colour, as on the Scales page
+  UI._paintDefs=function(){
+    var dk=TONICS.filter(function(t){return t.label===SETTINGS.defaultKey;})[0]||TONICS[0],ks=keySel(dk.color);
+    function paint(b,on){b.classList.toggle('on',on);b.style.background=on?ks.bg:'var(--ov-bg)';b.style.color=on?ks.text:'var(--sub)';b.style.border='1px solid '+(on?ks.border:'var(--ov-border)');}
+    keyGrid.querySelectorAll('button').forEach(function(b,i){paint(b,TONICS[i].label===SETTINGS.defaultKey);});
+    stGrid.querySelectorAll('button').forEach(function(b){paint(b,b._st===SETTINGS.defaultScaleType);});
+  };
+  keyGrid.addEventListener('click',UI._paintDefs);stGrid.addEventListener('click',UI._paintDefs);UI._paintDefs();
 
 
   // Privacy Policy + Contact + version → About popup
@@ -5044,12 +5211,13 @@ function showUpdatePopup(availableVersionCode){
 // android/app/build.gradle; bump it, and rewrite items, with every release that
 // should show the popup. Order items New, then Improved, then Fixed, always. SETTINGS.whatsNewSeen remembers the last build shown.
 var WHATS_NEW={build:36,version:'1.3.0',items:[
+  {tag:'New',text:'A fresh, cleaner design throughout, with clearer controls and less clutter.'},
   {tag:'New',text:'Glossary: every marking you\u2019ll meet in your music, from pp to rallentando, explained in one place. Search it, or tap a tempo marking to set the metronome.'},
   {tag:'New',text:'Make it yours in Settings: pick from four built-in fonts and five accent colours.'},
-  {tag:'Improved',text:'The circle of fifths now shows each key\u2019s signature on a staff, and starts playing straight away.'},
-  {tag:'Improved',text:'A tidier Scales page: the fingering editor opens from \u270F Edit, and presets live in the \u22EF menu by the Tempo Trainer.'},
-  {tag:'Improved',text:'A fresh, calmer Light theme with clearer chord highlights, and High Contrast is now properly easy to read everywhere.'},
-  {tag:'Improved',text:'Confetti when you reach your Tempo Trainer target, plus a few other small touches.'}
+  {tag:'New',text:'A full screen fingering editor: tap a key, then pick a finger from 1 to 5.'},
+  {tag:'Improved',text:'A simpler Tempo Trainer, with Scale Cycle built in just below the Start button.'},
+  {tag:'Improved',text:'Chords and Progressions now sit side by side, and the circle of fifths shows each key\u2019s signature on a staff.'},
+  {tag:'Improved',text:'A calmer Light theme. High Contrast has been retired, so if you used it you\u2019ll now see Dark.'}
 ]};
 function showWhatsNew(){
   if(window._whatsNewOpen)return; // already open (e.g. double tap)
@@ -5139,7 +5307,7 @@ function buildTonePanel(){
 
   // Presets
   body.appendChild(el('div',{cls:'sett-label'},'Presets'));
-  var presetRow=el('div',{style:{display:'flex',gap:'5px',flexWrap:'wrap',marginBottom:'10px'}});
+  var presetRow=el('div',{cls:'tone-presets',style:{display:'flex',gap:'5px',flexWrap:'wrap',marginBottom:'10px'}});
   var TONE_PRESETS=[
     {label:'Piano',   p:{wave:0.0, detune:0.0, modulation:0.0, vibratoRate:5.5, attack:0.006, decay:1.4, sustain:0.08, filterQ:0.15,noiseMix:0.0, stereoWidth:0.5}},
     {label:'E.Piano', p:{wave:0.2, detune:0.3, modulation:0.05,vibratoRate:5.2, attack:0.012,decay:1.25,sustain:0.6, filterQ:0.5,noiseMix:0.0, stereoWidth:0.35}},
@@ -5161,7 +5329,7 @@ function buildTonePanel(){
       color:isActive?'var(--active-color)':'var(--sub)',
       cursor:'pointer',letterSpacing:'0.04em',
       boxShadow:isActive?'0 0 6px rgba(var(--acc-soft-rgb),0.25)':'none'
-    }},tp.label);
+    }},({'E.Piano':'Electric piano',Harpsi:'Harpsichord'})[tp.label]||tp.label);
     b.onclick=function(){
       Object.assign(SYNTH,tp.p);
       SYNTH._preset=tp.label;
@@ -5213,12 +5381,7 @@ function buildTonePanel(){
     col.appendChild(sl);col.appendChild(val);row.appendChild(col);body.appendChild(row);
   });
 
-  var previewKey2=el('button',{style:{padding:'7px 14px',borderRadius:'10px',
-    background:'linear-gradient(180deg,#f8f8f8 0%,#e4e4e4 100%)',border:'1px solid #b0b0b0',
-    boxShadow:'inset 0 -2px 0 #aaa',cursor:'pointer',fontFamily:JF,fontSize:'0.62rem',
-    color:'#555',display:'flex',flexDirection:'column',alignItems:'center',gap:'2px'}});
-  previewKey2.appendChild(el('span',{style:{fontSize:'0.72rem',fontWeight:'700',color:'#333'}},'♩'));
-  previewKey2.appendChild(el('span',{},'Test C4'));
+  var previewKey2=el('button',{cls:'testnote'});previewKey2.innerHTML=MT_PLAY_SVG+'<span>Play a test note</span>';
   previewKey2.addEventListener('pointerdown',function(e){
     e.preventDefault();haptic();
     var ac=getAC();
@@ -5343,23 +5506,16 @@ function showAllChordsOverlay(){
   var invBtns=[];
   function buildInvBar(){
     invBar.innerHTML='';invBtns=[];
-    invBar.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.55rem',color:'var(--sub)',letterSpacing:'0.08em',marginRight:'2px'}},'INVERSION'));
+    invBar.className='invbar';invBar.appendChild(el('span',{},'Inversion'));
     invLabels.forEach(function(lbl,i){
-      var b=el('button',{style:{padding:'5px 8px',borderRadius:'8px',fontFamily:JF,fontSize:'0.55rem',
-        letterSpacing:'0.04em',cursor:'pointer',whiteSpace:'nowrap',minWidth:'36px',textAlign:'center'}},lbl);
+      var b=el('button',{cls:'mini'},lbl);
       b.addEventListener('click',function(){inv=i;ALLC_GINV=i;paintInv();renderRows();});
       invBtns.push(b);invBar.appendChild(b);
     });
     paintInv();
   }
   function paintInv(){
-    var cols=window._ALLC_INV_COLORS||[];
-    invBtns.forEach(function(b,i){
-      var on=i===inv,c=cols[i]||{bg:'var(--active-bg)',border:'var(--border)',text:'var(--active-color)'};
-      b.style.border='1px solid '+(on?c.border:'var(--border)');
-      b.style.background=on?c.bg:'transparent';
-      b.style.color=on?c.text:'var(--sub)';
-    });
+    invBtns.forEach(function(b,i){b.className='mini'+(i===inv?' on':'');});
   }
   overlay.appendChild(invBar);
 
@@ -5389,7 +5545,7 @@ function showAllChordsOverlay(){
     lay.whites.forEach(function(wk){
       var on=mids.indexOf(wk.midi)>=0;
       box.appendChild(el('div',{style:{position:'absolute',left:(wk.wi*ww)+'%',top:'0',width:'calc('+ww+'% - 1px)',height:'100%',
-        background:on?'linear-gradient(180deg,'+hw+' 0%,'+hw+' 65%,'+dk+'55 100%)':'var(--wkey)',
+        background:on?'linear-gradient(180deg,'+hw+' 0%,'+hw+' 65%,'+hexMix(hw,dk,0.26)+' 100%)':'var(--wkey)',
         border:'1px solid '+(on?dk+'88':'var(--wborder)'),borderRadius:'0 0 4px 4px',boxSizing:'border-box',
         boxShadow:on?'inset 0 -3px 0 '+dk:'inset 0 -2px 4px rgba(0,0,0,.1)',zIndex:'1'}}));
     });
@@ -5405,7 +5561,7 @@ function showAllChordsOverlay(){
       lay.whites.forEach(function(wk){
         var inS=mids.indexOf(wk.midi)>=0;
         lr.appendChild(el('div',{style:{position:'absolute',left:(wk.wi*ww)+'%',width:ww+'%',textAlign:'center',
-          fontSize:'0.36rem',fontFamily:JF,color:inS?dk:'var(--note-num)',fontWeight:inS?'700':'400',whiteSpace:'nowrap',overflow:'hidden'}},
+          fontSize:'0.44rem',fontFamily:JF,color:inS?(isLight()||SETTINGS.theme==='hc'?dk:hexMix(dk,hw,0.55)):'var(--note-num)',fontWeight:inS?'700':'400',whiteSpace:'nowrap',overflow:'hidden'}},
           PC[pcOf(wk.midi)].replace(SH,'#')+ocOf(wk.midi)));
       });
       outer.appendChild(lr);
@@ -6271,78 +6427,58 @@ function openFingeringEditor(){
   if(UI.feOpen||!UI.feWrap)return;
   UI.feOpen=true;
   if(UI.stopAllPlayback)UI.stopAllPlayback();
-  var overlay=el('div',{cls:'fe-overlay',style:{position:'fixed',inset:'0',zIndex:'9999',background:'var(--main-bg)',display:'flex',flexDirection:'column',
-    transform:'translateX(100%)',transition:'transform .28s cubic-bezier(.2,.8,.2,1)',willChange:'transform'}});
-  var hdr=el('div',{style:{flexShrink:'0',display:'flex',alignItems:'center',justifyContent:'space-between',
-    padding:'calc(10px + env(safe-area-inset-top)) 14px 8px',borderBottom:'1px solid var(--border)'}});
+  var overlay=el('div',{cls:'fe-overlay',style:{transform:'translateX(100%)'}});
+  var hdr=el('div',{cls:'fe-hdr'});
   hdr.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.85rem',fontWeight:'700',color:'var(--text)',letterSpacing:'0.04em'}},'Fingering editor'));
   var xBtn=el('button',{'aria-label':'Close fingering editor',style:{background:'transparent',border:'1px solid var(--border)',color:'var(--sub)',
     borderRadius:'8px',width:'32px',height:'32px',fontSize:'1rem',cursor:'pointer',lineHeight:'1'}},'✕');
-  hdr.appendChild(xBtn);overlay.appendChild(hdr);
-  var body=el('div',{style:{flex:'1',overflowY:'auto',padding:'0 0 calc(24px + env(safe-area-inset-bottom))'}});
-  var inner=el('div',{style:{maxWidth:'900px',margin:'0 auto'}});
-  body.appendChild(inner);overlay.appendChild(body);
+  var hb=el('div',{cls:'fe-hbtns'});hb.appendChild(FE.saveBtn);hb.appendChild(xBtn);hdr.appendChild(hb);overlay.appendChild(hdr);
+  var body=el('div',{cls:'fe-body'}),scr=el('div',{cls:'fe-scroll'}),pick=el('div',{cls:'fe-pick'});
+  var work=el('div',{cls:'fe-work'});
+  [FE.kbBox,FE.pad].forEach(function(n){work.appendChild(n);});
+  scr.appendChild(pick);scr.appendChild(work);body.appendChild(scr);
+  // The real scale type and key buttons are moved in while this is open, and go back on close
   var moved=[];
   function adopt(node,into){
     if(!node||!node.parentNode)return;
     var ph=document.createComment('fe');node.parentNode.insertBefore(ph,node);
     into.appendChild(node);moved.push({node:node,ph:ph});
   }
-  adopt(UI.scaleTypeBlock,inner);adopt(UI.melWrap,inner);adopt(UI.keyBlock,inner);
-  var edHold=el('div',{style:{padding:'14px 14px 0'}});inner.appendChild(edHold);
-  edHold.appendChild(UI.feWrap);
+  adopt(UI.scaleTypeBlock,pick);adopt(UI.melWrap,pick);adopt(UI.keyBlock,pick);
+  overlay.appendChild(body);
   var cofDisp=UI.cofBtn?UI.cofBtn.style.display:'';
-  if(UI.cofBtn)UI.cofBtn.style.display='none'; // the circle of fifths stays on the Scales page
+  if(UI.cofBtn)UI.cofBtn.style.display='none';
+  document.body.appendChild(overlay);
   var ek=fkey(S.tonic,S.scaleType,S.melodicDir);if(ek)loadEditorScale(ek,true);
-  if(FE.rhKb)FE.rhKb.cv.scrollLeft=0;if(FE.lhKb)FE.lhKb.cv.scrollLeft=0;
-
-  // "Save your changes?" box
-  var dlg=null;
-  var dlgStep=function(){hideDlg();popModalHistory(dlgStep);}; // back button = keep editing
-  function hideDlg(){if(dlg){dlg.remove();dlg=null;}}
-  function showDlg(){
-    if(dlg)return;
-    dlg=el('div',{style:{position:'absolute',inset:'0',background:'rgba(0,0,0,0.55)',display:'flex',alignItems:'center',justifyContent:'center',padding:'20px',zIndex:'2'}});
-    var box=el('div',{cls:'fe-save-dlg',style:{background:'var(--main-bg)',border:'1px solid var(--border)',borderRadius:'14px',padding:'18px',maxWidth:'320px',width:'100%',fontFamily:JF,color:'var(--text)'}});
-    box.appendChild(el('div',{style:{fontSize:'0.9rem',fontWeight:'700',marginBottom:'6px'}},'Save your changes?'));
-    box.appendChild(el('div',{style:{fontSize:'0.74rem',color:'var(--sub)',lineHeight:'1.5',marginBottom:'14px'}},'You’ve changed the fingering for '+(FE.title?FE.title.textContent:'this scale')+' without saving.'));
-    var row=el('div',{style:{display:'flex',gap:'8px',flexWrap:'wrap',justifyContent:'flex-end'}});
-    function b(t,main){return el('button',{style:{padding:'9px 14px',borderRadius:'10px',fontFamily:JF,fontSize:'0.74rem',fontWeight:'700',cursor:'pointer',
-      background:main?'var(--active-color)':'transparent',color:main?'var(--main-bg)':'var(--text)',border:main?'none':'1px solid var(--border)'}},t);}
-    var keep=b('Keep editing'),disc=b('Discard'),save=b('Save',true);
-    keep.onclick=function(){hideDlg();popModalHistory(dlgStep);};
-    disc.onclick=function(){if(FE.key)loadEditorScale(FE.key,true);finish();};
-    save.onclick=function(){if(FE.saveBtn)FE.saveBtn.onclick();finish();};
-    row.appendChild(keep);row.appendChild(disc);row.appendChild(save);box.appendChild(row);
-    dlg.appendChild(box);overlay.appendChild(dlg);
-    pushModalHistory(dlgStep);
-  }
-  var done=false;
+  var done=false,asking=false;
   var closeFn=function(){
     if(done)return;
     if(FE.dirty){
-      // Back button or ✕ with unsaved changes: stay open and ask. (A browser back has already used up this
-      // window's history step, so put it back first.)
+      // Leaving with changes not saved: stay open and ask. (The back button has already used up this window's step, so put it back.)
       if(_modalCloseStack.lastIndexOf(closeFn)===-1)pushModalHistory(closeFn);
-      showDlg();return;
+      if(asking)return;asking=true;
+      feAsk('Save your changes to '+FE.title.textContent+'?','You haven’t saved this fingering yet.',[
+        ['Keep editing',function(){asking=false;}],
+        ['Discard',function(){FE.dirty=false;loadEditorScale(FE.key,true);finish();}],
+        ['Save',function(){feSave();finish();},true]]);
+      return;
     }
     finish();
   };
   function finish(){
     if(done)return;done=true;UI.feOpen=false;
-    hideDlg();
-    popModalHistoryMany([dlgStep,closeFn]);
+    popModalHistory(closeFn);
     moved.slice().reverse().forEach(function(m){if(m.ph.parentNode)m.ph.parentNode.insertBefore(m.node,m.ph);m.ph.remove();});
-    if(UI.feWrap.parentNode)UI.feWrap.parentNode.removeChild(UI.feWrap);
     if(UI.cofBtn)UI.cofBtn.style.display=cofDisp;
     update();
     overlay.style.transform='translateX(100%)';setTimeout(function(){overlay.remove();},290);
   }
   xBtn.addEventListener('click',closeFn);
-  document.body.appendChild(overlay);pushModalHistory(closeFn);
+  pushModalHistory(closeFn);
   overlay.getBoundingClientRect();
   overlay.style.transform='translateX(0)';
 }
+
 function showCircleOverlay(){
   if(UI.cofOverlayRefresh)return; // already open (e.g. double tap)
   // Entering stops anything looping on the Scales page.
@@ -6360,6 +6496,7 @@ function showCircleOverlay(){
     var ph=document.createComment('cof');node.parentNode.insertBefore(ph,node);
     into.appendChild(node);moved.push({node:node,ph:ph});
   }
+  UI.cofOpen=true; // the play bar belongs to this screen until it closes
   var closing=false,onResize=function(){layout();renderCircle();};
   var rpPad=UI.relRow?UI.relRow.style.padding:'';
   var rhTitleDisp=UI.rhKb?UI.rhKb.title.style.display:'';
@@ -6378,6 +6515,7 @@ function showCircleOverlay(){
     if(UI.stopAllPlayback)UI.stopAllPlayback(); // leaving stops playback started here
     window.removeEventListener('resize',onResize);UI.cofOverlayRefresh=null;popModalHistory(closeFn);
     moved.slice().reverse().forEach(function(m){if(m.ph.parentNode)m.ph.parentNode.insertBefore(m.node,m.ph);m.ph.remove();});
+    UI.cofOpen=false;UI._homeSig=null;setTimeout(kbHome,60);
     if(UI.relRow)UI.relRow.style.padding=rpPad;
     if(UI.rhKb){UI.rhKb.title.style.display=rhTitleDisp;if(origRhUpd){UI.rhKb.upd=origRhUpd;}}
     if(UI.handStack)UI.handStack.style.display='';
@@ -6435,32 +6573,57 @@ function showCircleOverlay(){
 }
 
 function buildChordPage(){
-  var wrap=el('div',{style:{display:'flex',flexDirection:'column',height:'100%',overflow:'hidden'}});
+  var wrap=el('div',{cls:'cp-in',style:{display:'flex',flexDirection:'column',height:'100%',overflow:'hidden'}});
 
   // ── Frozen keyboard header ──────────────────────────────────────────────────
-  var kbHeader=el('div',{style:{
+  var kbHeader=el('div',{cls:'cp-kb',style:{
     flexShrink:'0',
     background:'var(--main-bg)',
     padding:'10px 14px 6px',
     borderBottom:'1px solid var(--border)'
   }});
   UI.chKb=mkKb('Chords',KS,KE);
+  // The heading always names the chord that is on the keys, during a progression too
+  (function(){var u=UI.chKb.upd;UI.chKb.upd=function(m,f,h,d){u(m,f,h,d);if(m&&m.length){UI.chMids=m.slice();if(UI.chordTitle)UI.chordTitle();}};})();
   kbHeader.appendChild(UI.chKb.wrap);
   wrap.appendChild(kbHeader);
 
   // ── Scrollable list (portrait: height set by JS; landscape: flex:1) ──
   var listBody=el('div',{cls:'chord-list-body'});
-  UI.chordList=el('div',{cls:'chord-list'});
+  // Two views of the page: the chords in the key, or progressions
+  UI.chView=UI.chView||'chords';
+  UI.chSeg=el('div',{cls:'vtabs'});
+  UI.chSegBtns={};
+  [['chords','Chords'],['prog','Progressions']].forEach(function(v){
+    var b=el('button',{},v[1]);
+    b.addEventListener('click',function(){if(UI.chView===v[0])return;UI.chView=v[0];UI.syncChordView();
+      if(v[0]==='chords'&&!CP.active)refreshChordPage();
+      var m=document.getElementById('main'),y=v[0]==='prog'?UI.cP.offsetTop-m.offsetTop:0;
+      if(m.scrollTo)m.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      listBody.scrollTop=0;});
+    UI.chSegBtns[v[0]]=b;UI.chSeg.appendChild(b);
+  });
+  var allKeysLink=el('button',{cls:'linkbtn'});allKeysLink.innerHTML=icon('all')+'<span>All 12 keys</span>';
+  allKeysLink.addEventListener('click',showAllChordsOverlay);UI.chSeg.appendChild(allKeysLink);
+  listBody.appendChild(UI.chSeg);
+  UI.syncChordView=function(){
+    var none=CS.chordMode==='dom7'||CS.chordMode==='dim7'||CS.chordMode==='dim'||CS.chordMode==='aug'; // these have no progressions
+    var v=none?'chords':UI.chView;
+    UI.chSeg.style.setProperty('--key',tRow().color);UI.chSegBtns.prog.style.display=none?'none':'';
+    UI.chordList.style.display=v==='chords'?'':'none';
+    UI.progSection.style.display=v==='prog'?'':'none';
+    Object.keys(UI.chSegBtns).forEach(function(k){UI.chSegBtns[k].className=k===v?'on':'';});
+    if(UI.chordTitle)UI.chordTitle();
+  };
+  UI.chordList=el('div',{cls:'chord-list',style:{display:'block'}});
   listBody.appendChild(UI.chordList);
   UI.progSection=el('div');
-  var progHdr=el('div',{style:{display:'flex',alignItems:'center',gap:'8px',marginTop:'14px',marginBottom:'0'}});
-  progHdr.appendChild(el('div',{cls:'prog-label',style:{flex:'1',marginTop:'0'}},'Common Chord Progressions'));
+  var progHdr=el('div',{style:{display:'flex',alignItems:'center',gap:'8px',marginTop:'0',marginBottom:'0'}});
   // BPM control for progressions only — independent of scales BPM. Same
   // colours as the Scales page slider; small -10 -5 +5 +10 buttons sit
   // directly underneath it.
-  var cpBpmBox=el('div',{style:{display:'flex',flexDirection:'column',gap:'3px',flexShrink:'0'}});
+  var cpBpmBox=el('div',{cls:'cpbpm',style:{display:'flex',flexDirection:'column',gap:'3px',flexShrink:'0'}});
   var cpBpmWrap=el('div',{cls:'bpm-wrap',style:{display:'flex',alignItems:'center',gap:'4px'}});
-  cpBpmWrap.appendChild(el('span',{style:{fontSize:'0.52rem',color:'var(--sub)',fontFamily:JF}},'BPM'));
   UI.cpBpmSlider=el('input',{type:'range',min:'40',max:'200',value:String(CP.tempo)});
   UI.cpBpmVal=el('div',{cls:'bpm-val',style:{cursor:'pointer',userSelect:'none',minWidth:'36px'}},CP.tempo+' BPM');
   UI.cpBpmSlider.addEventListener('input',function(){
@@ -6505,7 +6668,6 @@ function buildChordPage(){
   cpBpmBox.appendChild(cpNudgeRow);
   progHdr.appendChild(cpBpmBox);
   UI.progSection.appendChild(progHdr);
-  UI.progSection.appendChild(el('div',{style:{fontSize:'0.6rem',color:'var(--sub)',fontFamily:JF,marginBottom:'6px',marginTop:'4px',lineHeight:'1.5'}},'Tap \u25B6 to play a progression. Tap individual chords to preview them.'));
   UI.progList=el('div',{cls:'prog-list'});
   UI.progSection.appendChild(UI.progList);
   listBody.appendChild(UI.progSection);
@@ -6532,20 +6694,10 @@ function refreshChordPage(){
   // near-black is nearly invisible on a near-white background).
   var _invIsLight=(SETTINGS.theme==='light');
   var _invIsHC=(SETTINGS.theme==='hc');
-  var _rootText=_invIsLight?'#555':(_invIsHC?'#ffcc00':'#888');
-  var INV_COLORS=_invIsLight?[
-    {bg:'#F0F0F0',border:'#B3B3B3',text:_rootText}, // R - grey, solid so it looks the same on a white card and on the selected (gold) row
-    {bg:'rgba(124,77,230,0.18)',border:'rgba(124,77,230,0.55)',text:'#4a1fa8'}, // 1st - purple
-    {bg:'rgba(40,100,220,0.18)',border:'rgba(40,100,220,0.55)',text:'#0f3a8a'}, // 2nd - blue
-    {bg:'rgba(180,140,0,0.18)',border:'rgba(180,140,0,0.6)',text:'#5c4400'}  // 3rd - gold
-  ]:[
-    {bg:'var(--ov-bg)',border:'rgba(255,255,255,0.12)',text:_rootText}, // R - grey (original, hardcoded)
-    {bg:'rgba(167,139,250,0.35)',border:'rgba(167,139,250,0.6)',text:'#c9b8fa'}, // 1st - purple
-    {bg:'rgba(122,162,247,0.35)',border:'rgba(122,162,247,0.6)',text:'#9db8f7'}, // 2nd - blue
-    {bg:'rgba(230,200,60,0.35)',border:'rgba(230,200,60,0.6)',text:'#f0d968'}  // 3rd - yellow
-  ];
-
-  window._ALLC_INV_COLORS=INV_COLORS; // reused by the All Chords overlay so its inversion buttons match
+  var _rootText=_invIsLight?'var(--sub)':(_invIsHC?'#ffcc00':'var(--sub)');
+  // Root is plain; any other inversion uses the app's one selected colour
+  var _invOn={bg:'var(--active-bg)',border:'var(--active-border)',text:'var(--active-color)'};
+  var INV_COLORS=[{bg:'var(--ov-bg)',border:'var(--ov-border)',text:_rootText},_invOn,_invOn,_invOn];
 
   function getChordMidis(deg,inv,qOverride){
     var rootPc=(sem+steps[deg])%12;
@@ -6588,79 +6740,53 @@ function refreshChordPage(){
     renderChordList();
   }
 
+  // The seven chords as buttons, with one inversion control for the chosen one. Each chord still remembers its own inversion.
+  function chordAt(di){
+    var c=cd[di],notes=chordNotes(sem,stType,di,c.q),n=(TRIAD_SEMI[c.q]||[0,4,7]).length;
+    return {c:c,di:di,uid:CS.chordMode+'|'+di,name:notes[0]+(TRIAD_LABEL[c.q]||''),notes:notes,n:n,inv:Math.min(getChordCardInv(stType,di),n-1)};
+  }
+  function pickChord(di,inv){
+    if(inv!=null)setChordCardInv(stType,di,inv);
+    var x=chordAt(di);
+    if(CP.active)cpStop();
+    CS.selUid=x.uid;CS.deg=di;CS.q=x.c.q;CS.inv=x.inv;CS.progIdx=-1;CS.progStep=-1;
+    var mids=getChordMidis(di,x.inv,x.c.q);
+    UI.chKb.upd(mids,[],rhHi(),rhDk());playChordNow(mids);
+    renderChordList();renderProgressions();
+  }
   function renderChordList(){
     UI.chordList.innerHTML='';
-    var isMinorCtx=(stType==='Natural Minor'||stType==='min7'||stType==='dim7'||stType==='dim');
+    var cur=null;cd.forEach(function(c,di){if(CS.selUid===CS.chordMode+'|'+di)cur=di;});
+    if(cur===null){cur=0;CS.selUid=CS.chordMode+'|0';}
+    var x=chordAt(cur),labels=['Root','1st','2nd','3rd'].slice(0,x.n),ks=keySel();
+    // Seven buttons like the KEY buttons, the chosen one in the key's own colour
+    var grid=el('div',{cls:'chord-tiles'});
     cd.forEach(function(c,di){
-      var rootPc=(sem+steps[di])%12;
-      var rootNotes=chordNotes(sem,stType,di,c.q);
-      var rootName=rootNotes[0];
-      var qual=TRIAD_LABEL[c.q]||'';
-      var chordName=rootName+qual;
-      var si=TRIAD_SEMI[c.q]||[0,4,7];
-      var invCount=si.length;
-      var invLabels=invCount===4?['Root','1st','2nd','3rd']:['Root','1st','2nd'];
-      var uid=CS.chordMode+'|'+di;
-      var isSel=CS.selUid===uid;
-      // Each chord's own persistent inversion — shown always, regardless
-      // of which chord is currently active on the keyboard diagram above.
-      var selInv=Math.min(getChordCardInv(stType,di),invCount-1);
-      var noteSets=[];
-      for(var ii2=0;ii2<invCount;ii2++){
-        var rotated=rootNotes.slice(ii2).concat(rootNotes.slice(0,ii2));
-        noteSets.push(rotated.join(' \u2013 '));
-      }
-      var row=el('div',{cls:'chord-row'+(isSel?' sel':'')});
-      var _csl=(SETTINGS.theme==='light')?chordSelLight():null;
-      var chordActiveCol=SETTINGS.theme==='hc'?'#ffff00':(_csl?_csl.text:rhHi());
-      if(isSel&&_csl){row.style.background=_csl.bg;row.style.borderColor=_csl.border;}
-      row.appendChild(el('div',{cls:'chord-numeral',style:{color:isSel?chordActiveCol:'#666',fontWeight:isSel?'700':'400'}},c.n));
-      var nameDiv=el('div',{cls:'chord-name'});
-      nameDiv.appendChild(el('div',{cls:'chord-name-main',style:{color:isSel?chordActiveCol:''}},chordName));
-      nameDiv.appendChild(el('div',{cls:'chord-notes-txt'},noteSets[selInv]));
-      row.appendChild(nameDiv);
-      var invDiv=el('div',{style:{display:'flex',gap:'4px',padding:'6px 8px',alignItems:'center'}});
-      invLabels.forEach(function(lbl,ii){
-        var isSI=selInv===ii;
-        var invC=INV_COLORS[ii];
-        var ib=el('button',{style:{
-          padding:'5px 8px',borderRadius:'8px',fontFamily:JF,fontSize:'0.55rem',
-          letterSpacing:'0.04em',border:'1px solid '+(isSI?invC.border:'var(--border)'),
-          background:isSI?(isSel&&_csl?invSolid(invC.bg):invC.bg):(isSel&&_csl?'#FFFFFF':'transparent'),
-          color:isSI?invC.text:'var(--sub)',
-          cursor:'pointer',whiteSpace:'nowrap',minWidth:'36px',textAlign:'center'
-        }},lbl);
-        (function(invIdx,uidKey,diIdx,cDef){
-          ib.addEventListener('click',function(e){
-            e.stopPropagation();
-            setChordCardInv(stType,diIdx,invIdx);
-            CS.selUid=uidKey;CS.deg=diIdx;CS.q=cDef.q;
-            CS.progIdx=-1;CS.progStep=-1;
-            var mids=getChordMidis(diIdx,invIdx,cDef.q);
-            UI.chKb.upd(mids,[],rhHi(),rhDk());
-            playChordNow(mids);
-            renderChordList();
-            renderProgressions();
-          });
-        })(ii,uid,di,c);
-        invDiv.appendChild(ib);
-      });
-      row.appendChild(invDiv);
-      (function(diIdx,uidKey,cDef){
-        row.addEventListener('click',function(){
-          var thisInv=getChordCardInv(stType,diIdx);
-          CS.selUid=uidKey;CS.deg=diIdx;CS.q=cDef.q;
-          CS.progIdx=-1;CS.progStep=-1;
-          var mids=getChordMidis(diIdx,thisInv,cDef.q);
-          UI.chKb.upd(mids,[],rhHi(),rhDk());
-          playChordNow(mids);
-          renderChordList();
-          renderProgressions();
-        });
-      })(di,uid,c);
-      UI.chordList.appendChild(row);
+      var y=chordAt(di),on=di===cur,b=el('button',{cls:'ctile'+(on?' sel':'')+(y.name.length>4?' long':'')});
+      if(on){b.style.background=ks.bg;b.style.borderColor=ks.border;b.style.color=ks.text;}
+      b.appendChild(el('span',{},y.name));b.appendChild(el('small',{},c.n));
+      b.addEventListener('click',function(){pickChord(di);});
+      grid.appendChild(b);
     });
+    UI.chordList.appendChild(grid);
+    var row=el('div',{cls:'invrow'});row.appendChild(el('span',{},'Inversion'));
+    labels.forEach(function(l,i){var b=el('button',{cls:'mini'+(i===x.inv?' on':'')},l);b.addEventListener('click',function(){pickChord(cur,i);});row.appendChild(b);});
+    UI.chordList.appendChild(row);
+    if(UI.chordTitle)UI.chordTitle();
   }
+  UI.chordTitle=function(){
+    var m=UI.chMids;if(!m||!m.length)return;
+    var pcs=function(a){return a.map(function(v){return ((v%12)+12)%12;}).sort(function(p,q){return p-q;}).join();},want=pcs(m);
+    var cur=parseInt((CS.selUid||'').split('|')[1],10)||0,order=[cur].concat(cd.map(function(_,i){return i;})),hit=null;
+    order.some(function(di){if(di>=cd.length)return false;var x=chordAt(di);
+      if(pcs(getChordMidis(di,0,x.c.q))===want){hit=x;return true;}return false;});
+    if(!hit)return;
+    var low=((Math.min.apply(null,m)%12)+12)%12,rt=getChordMidis(hit.di,0,hit.c.q),at=0;
+    rt.forEach(function(v,i){if(v%12===low)at=i;});
+    UI.chKb.name.textContent='';UI.chKb.name.appendChild(document.createTextNode(hit.notes[0]));
+    UI.chKb.name.appendChild(document.createTextNode({maj:' major',min:' minor',dim:' diminished',aug:' augmented',maj7:' major 7',min7:' minor 7',dom7:' dominant 7',dim7:' diminished 7',hdim7:' half diminished 7'}[hit.c.q]||''));
+    UI.chKb.side.textContent=hit.notes.slice(at).concat(hit.notes.slice(0,at)).join(' \u2013 ');
+  };
 
   // Expose getChordMidis for the progression player so it uses identical logic
   CP.getChordMidis=getChordMidis;
@@ -6684,8 +6810,8 @@ function refreshChordPage(){
       stepBtns.forEach(function(sb){
         var si=parseInt(sb.getAttribute('data-si'),10);
         var isLit=CP.active&&CP.progIdx===pi&&CS.progStep===si;
-        var hcC=SETTINGS.theme==='hc'?'#ffff00':rhHi(),_sl=SETTINGS.theme==='light'?chordSelLight():null;
-        sb.style.color=isLit?(_sl?_sl.text:hcC):'var(--text)';
+        var hcC=SETTINGS.theme==='hc'?'#ffff00':rhHi(),_sl=keySel();
+        sb.style.color=isLit?(_sl?_sl.text:hcC):'var(--sub)';
         sb.style.background=isLit?(_sl?_sl.bg:hcC+'22'):'var(--ov-bg)';
         sb.style.borderColor=isLit?(_sl?_sl.border:hcC+'88'):'var(--ov-border)';
       });
@@ -6727,7 +6853,7 @@ function refreshChordPage(){
 
     if(isCustom){
       var editBtn=el('button',{style:{background:'transparent',border:'none',
-        color:'var(--sub)',fontSize:'0.75rem',cursor:'pointer',padding:'2px 4px'}},'\u270F\uFE0F');
+        color:'var(--sub)',fontSize:'0.75rem',cursor:'pointer',padding:'2px 4px'}});editBtn.innerHTML=icon('pen','0.95rem');
       editBtn.title='Edit this progression';
       editBtn.addEventListener('click',function(e){
         e.stopPropagation();
@@ -6782,20 +6908,20 @@ function refreshChordPage(){
       var numeral=(cd[di]||{n:'?'}).n;
       var qual=TRIAD_LABEL[(cd[di]||{}).q||'maj']||'';
       var isLit=pi===CS.progIdx&&si===CS.progStep;
-      var hcC2=SETTINGS.theme==='hc'?'#ffff00':rhHi(),_sl2=SETTINGS.theme==='light'?chordSelLight():null;
+      var hcC2=SETTINGS.theme==='hc'?'#ffff00':rhHi(),_sl2=keySel();
       var stepInv=getStepInv(pi,si,isCustom,customIdx);
       var wrap=el('div',{style:{display:'flex',flexDirection:'column',alignItems:'stretch',gap:'3px'}});
       var span=el('button',{cls:'prog-step'+(isLit?' lit':''),style:{
         cursor:'pointer',border:'1px solid '+(isLit?(_sl2?_sl2.border:hcC2+'88'):'var(--ov-border)'),
         background:isLit?(_sl2?_sl2.bg:hcC2+'22'):'var(--ov-bg)',
-        color:isLit?(_sl2?_sl2.text:hcC2):'var(--text)',padding:'5px 4px',borderRadius:'8px',
+        color:isLit?(_sl2?_sl2.text:hcC2):'var(--sub)',padding:'5px 4px',borderRadius:'8px',
         fontFamily:JF,fontSize:'0.62rem',fontWeight:'700',
         width:'54px',height:'36px',boxSizing:'border-box',
         display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'1px'
       }});
       span.setAttribute('data-si',si);
-      span.appendChild(el('span',{style:{fontSize:'0.68rem',fontWeight:'700'}},numeral));
-      span.appendChild(el('span',{style:{fontSize:'0.5rem',fontWeight:'400',opacity:'0.7'}},chordNotes(sem,stType,di,(cd[di]||cd[0]).q)[0]+qual));
+      span.appendChild(el('span',{style:{fontSize:'0.84rem',fontWeight:'700'}},chordNotes(sem,stType,di,(cd[di]||cd[0]).q)[0]+qual));
+      span.appendChild(el('span',{style:{fontSize:'0.62rem',fontWeight:'400',opacity:'0.75'}},numeral));
       span.addEventListener('click',function(e){
         e.stopPropagation();
         CS.progIdx=pi;CS.progStep=si;
@@ -6815,7 +6941,7 @@ function refreshChordPage(){
       var chordQ=(cd[di]||{}).q||'maj';
       var noteCount=(TRIAD_SEMI[chordQ]||TRIAD_SEMI['maj']).length;
       var maxInv=noteCount-1; // 2 for triads, 3 for 7th chords
-      var invLabels=['R','1st','2nd','3rd'];
+      var invLabels=['Root','1st','2nd','3rd'];
       var clampedInv=Math.min(stepInv,maxInv);
       var invLabel=invLabels[clampedInv];
       var invC=INV_COLORS[clampedInv];
@@ -6874,7 +7000,7 @@ function refreshChordPage(){
     var createBtn=el('button',{style:{width:'100%',marginTop:'8px',padding:'9px',
       borderRadius:'10px',fontFamily:JF,fontSize:'0.65rem',fontWeight:'600',cursor:'pointer',
       background:'var(--ov-bg)',color:'var(--sub)',
-      border:'1px dashed var(--ov-border)'}},'+ Create Custom Pattern');
+      border:'1px dashed var(--ov-border)'}},'+ Make your own progression');
     createBtn.addEventListener('click',function(e){
       e.stopPropagation();
       showCustomProgEditor(null);
@@ -6926,7 +7052,7 @@ function refreshChordPage(){
     closeBtn.onclick=closeFn;
     box.appendChild(closeBtn);
     box.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.7rem',letterSpacing:'0.1em',
-      color:'var(--sub)'}},isEdit?'EDIT CUSTOM PATTERN':'CREATE CUSTOM PATTERN'));
+      color:'var(--sub)'}},isEdit?'EDIT PROGRESSION':'MAKE YOUR OWN PROGRESSION'));
 
     var titleInp=el('input',{type:'text',placeholder:'e.g. My Progression',value:draftTitle,
       style:{width:'100%',background:'var(--faint)',border:'1px solid var(--border)',
@@ -6997,7 +7123,7 @@ function refreshChordPage(){
 
     function renderChordPicker(){
       chordsContainer.innerHTML='';
-      var hcC=SETTINGS.theme==='hc'?'#ffff00':rhHi(),_sl3=SETTINGS.theme==='light'?chordSelLight():null;
+      var hcC=SETTINGS.theme==='hc'?'#ffff00':rhHi(),_sl3=keySel();
       cd.forEach(function(c,di){
         var qual=TRIAD_LABEL[c.q]||'';
         var rootPc=(sem+steps[di])%12;
@@ -7031,7 +7157,7 @@ function refreshChordPage(){
     var demoBtn=el('button',{style:{flex:'1',padding:'9px',borderRadius:'10px',
       fontFamily:JF,fontSize:'0.68rem',fontWeight:'700',cursor:'pointer',
       background:'rgba(122,162,247,0.35)',color:'#9db8f7',
-      border:'1px solid rgba(122,162,247,0.75)'}},'\u25B6 Demo');
+      border:'1px solid rgba(122,162,247,0.75)'}},'Play it');
     demoBtn.addEventListener('click',function(){
       var filledDegrees=draftSteps.filter(function(d){return d!==null;});
       if(filledDegrees.length===0)return;
@@ -7063,7 +7189,7 @@ function refreshChordPage(){
     });
     var saveBtn=el('button',{style:{flex:'1',padding:'9px',borderRadius:'10px',
       fontFamily:JF,fontSize:'0.68rem',fontWeight:'700',cursor:'pointer',
-      background:'var(--active-color)',color:'#fff',border:'none'}},'Save');
+      background:'var(--active-color)',color:'var(--acc-on)',border:'none'}},'Save');
     var saveMsg=el('div',{style:{fontSize:'0.62rem',color:'#f87',textAlign:'center',display:'none'}});
     saveBtn.addEventListener('click',function(){
       var title=(titleInp.value||'').trim();
@@ -7205,17 +7331,14 @@ function refreshChordPage(){
   // modes (maj7/min7/dom7/dim7) aren't alternate scales — they're a
   // chord-quality override applied within the current scale — so those
   // still correctly show the underlying scale name.
-  var chordHeadingName=(CS.chordMode==='Major'||CS.chordMode==='Natural Minor')?
-    (keyRoot(tRow().semitone,CS.chordMode)+' '+CS.chordMode):sName();
-  UI.chKb.title.textContent=chordHeadingName+' \u00B7 Chords';
-  // Hide progressions for Dom7 and Dim7 — they don't have meaningful diatonic progressions
   var hideProgs=CS.chordMode==='dom7'||CS.chordMode==='dim7'||CS.chordMode==='dim'||CS.chordMode==='aug';
-  if(UI.progSection)UI.progSection.style.display=hideProgs?'none':'';
   if(hideProgs&&CP.active)cpStop();
   // Render everything fresh
   renderChordList();
   if(!hideProgs)renderProgressions();
-  var initMids=getChordMidis(CS.deg,CS.inv,CS.q||null);
+  if(UI.syncChordView)UI.syncChordView();
+  var _sd=Math.min(parseInt((CS.selUid||'').split('|')[1],10)||0,cd.length-1),_sx=chordAt(_sd);
+  var initMids=getChordMidis(_sd,_sx.inv,_sx.c.q);
   UI.chKb.upd(initMids,[],rhHi(),rhDk());
 }
 
@@ -7223,10 +7346,10 @@ function refreshChordPage(){
 var UI={};
 function mkScaleSelectionGrid(){
   var gi=el('div',{style:{paddingTop:'10px'}});
-  gi.appendChild(el('p',{style:{textAlign:'center',fontSize:'0.52rem',color:'#444',fontFamily:JF,letterSpacing:'0.12em',margin:'0 0 6px'}},'SCALE SELECTION'));
+  gi.appendChild(el('p',{style:{textAlign:'center',fontSize:'0.52rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.12em',margin:'0 0 6px'}},'SCALE SELECTION'));
   var gh=el('div',{style:{display:'grid',gridTemplateColumns:'36px repeat(6,1fr)',gap:'2px',marginBottom:'2px'}});
   gh.appendChild(el('div',{}));
-  STYPES.forEach(function(t){gh.appendChild(el('div',{style:{textAlign:'center',fontSize:'0.42rem',color:'#555',fontFamily:JF,padding:'1px'}},(SHORT[t]||t).slice(0,5)));});
+  STYPES.forEach(function(t){gh.appendChild(el('div',{style:{textAlign:'center',fontSize:'0.42rem',color:'var(--sub)',fontFamily:JF,padding:'1px'}},(SHORT[t]||t).slice(0,5)));});
   gi.appendChild(gh);
   if(!UI.gridBtns)UI.gridBtns={};
   TONICS.forEach(function(r){
@@ -7235,7 +7358,7 @@ function mkScaleSelectionGrid(){
     STYPES.forEach(function(t){
       var btnKey=r.label+'|'+t;
       var a=S.tonic===r.label&&S.scaleType===t;
-      var b=el('button',{style:{padding:'3px 1px',borderRadius:'4px',background:a?r.color:'var(--ov-bg)',color:a?'#fff':'#555',border:a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)',fontSize:'0.4rem',fontFamily:JF,fontWeight:'400',boxShadow:a?'0 1px 6px '+r.color+'55':'none',overflow:'hidden'},onclick:function(){S.tonic=r.label;S.scaleType=t;update();}},r.label.split('/')[0]+' '+(SHORT[t]||t).replace(' ','').slice(0,4));
+      var b=el('button',{style:{padding:'3px 1px',borderRadius:'4px',background:a?r.color:'var(--ov-bg)',color:a?'#fff':'var(--sub)',border:a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)',fontSize:'0.4rem',fontFamily:JF,fontWeight:'400',boxShadow:a?'none':'none',overflow:'hidden'},onclick:function(){S.tonic=r.label;S.scaleType=t;update();}},r.label.split('/')[0]+' '+(SHORT[t]||t).replace(' ','').slice(0,4));
       if(!UI.gridBtns[btnKey])UI.gridBtns[btnKey]=[];
       UI.gridBtns[btnKey].push(b);
       gr.appendChild(b);
@@ -7284,15 +7407,15 @@ function buildUI(){
 
   // Scale-specific sidebar content — hidden on metro tab
   UI.sbScaleContent=el('div',{id:'sb-scale-content'});
-  var pw=el('div',{style:{padding:'8px 14px 0'}});
-  UI.scaleTypeLabel=el('div',{style:{fontSize:'0.48rem',fontFamily:JF,letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--sub)',marginBottom:'4px'}},'Scale Type');
+  var pw=el('div',{style:{padding:'6px 14px 0'}});
+  UI.scaleTypeLabel=el('div',{style:{fontSize:'0.48rem',fontFamily:JF,letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--sub)',marginBottom:'3px'}},'Scale Type');
   pw.appendChild(UI.scaleTypeLabel);
   var pp=el('div',{cls:'stype-wrap',style:{display:'flex',flexWrap:'wrap',columnGap:'5px',rowGap:'3px'}});
   UI.typeBtns={};UI.stypeWrap=pp;
   STYPES.forEach(function(t){
     var a=S.scaleType===t;
     var stIdx=STYPES.indexOf(t);var stOrd=(t==='Chromatic')?4:(stIdx>=4?stIdx+1:stIdx); // Chromatic joins the scale row; arpeggios + pentatonics form row 2
-    var b=el('button',{cls:'pill',style:{order:String(stOrd),fontWeight:'400',background:a?color:'var(--ov-bg)',color:a?'#fff':'#666',border:a?'none':'1px solid var(--ov-border)',boxShadow:a?'0 2px 10px '+color+'55':'none'},onclick:function(){
+    var b=el('button',{cls:'pill',style:{order:String(stOrd),fontWeight:'400',background:a?color:'var(--ov-bg)',color:a?'#fff':'var(--sub)',border:a?'none':'1px solid var(--ov-border)',boxShadow:a?'none':'none'},onclick:function(){
       if(TR.active&&TR.loop){
         // Clicking the type that's already playing cancels any pending
         // change and resolves this pill back to solid — it's not staging
@@ -7314,9 +7437,9 @@ function buildUI(){
       display:'none',
       fontWeight:'400',
       background:a?color:'var(--ov-bg)',
-      color:a?'#fff':'#666',
+      color:a?'#fff':'var(--sub)',
       border:a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)',
-      boxShadow:a?'0 2px 10px '+color+'55':'none'
+      boxShadow:a?'none':'none'
     }},m.label);
     b.addEventListener('click',function(){
       CS.chordMode=m.id;
@@ -7336,17 +7459,17 @@ function buildUI(){
   UI.melBtns={};
   ['ASC','DESC'].forEach(function(d){
     var on=S.melodicDir===d,asc=d==='ASC';
-    var b=el('button',{style:{flex:'1',padding:'5px 6px',borderRadius:'12px',fontFamily:JF,fontSize:'0.66rem',background:on?(asc?'var(--asc-bg)':'var(--desc-bg)'):'var(--ov-bg)',color:on?(asc?'var(--asc-color)':'var(--desc-color)'):'#555',border:on?'1px solid '+(asc?'var(--asc-border)':'var(--desc-border)'):'1px solid var(--ov-border)'},onclick:function(){S.melodicDir=d;update();}},asc?'\u2191 Asc':'\u2193 Desc');
+    var b=el('button',{style:{flex:'1',padding:'5px 6px',borderRadius:'12px',fontFamily:JF,fontSize:'0.66rem',background:on?(asc?'var(--asc-bg)':'var(--desc-bg)'):'var(--ov-bg)',color:on?(asc?'var(--asc-color)':'var(--desc-color)'):'var(--sub)',border:on?'1px solid '+(asc?'var(--asc-border)':'var(--desc-border)'):'1px solid var(--ov-border)'},onclick:function(){S.melodicDir=d;update();}},asc?'\u2191 Asc':'\u2193 Desc');
     UI.melBtns[d]=b;UI.melWrap.appendChild(b);
   });
   UI.sbScaleContent.appendChild(UI.melWrap);
 
-  var tw=el('div',{style:{padding:'12px 14px 0'}});
-  var keyHdr=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'4px'}});
+  var tw=el('div',{style:{padding:'7px 14px 0'}});
+  var keyHdr=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'2px'}});
   keyHdr.appendChild(el('div',{style:{fontSize:'0.48rem',fontFamily:JF,letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--sub)'}},'Key'));
   var cofBtn=el('button',{cls:'fe-open-btn',style:{borderWidth:'1px',borderStyle:'solid',fontWeight:'700',fontFamily:JF,fontSize:'0.52rem',
     letterSpacing:'0.08em',cursor:'pointer',padding:'3px 9px',borderRadius:'999px'}},'\u25D4 Circle of fifths \u203A');
-  cofBtn.addEventListener('click',showCircleOverlay);
+  cofBtn.className='linkbtn';cofBtn.innerHTML=icon('circ')+'<span>Circle of fifths</span>';cofBtn.addEventListener('click',showCircleOverlay);
   UI.cofBtn=cofBtn; // only shown on the Scales page
   // Chords page: the same spot opens the current chord type in all 12 keys
   var allKeysBtn=el('button',{cls:'fe-open-btn',style:{borderWidth:'1px',borderStyle:'solid',fontWeight:'700',fontFamily:JF,fontSize:'0.52rem',
@@ -7359,7 +7482,7 @@ function buildUI(){
   UI.tonicBtns={};
   TONICS.forEach(function(r){
     var a=S.tonic===r.label;
-    var b=el('button',{style:{padding:'8px 3px',borderRadius:'8px',background:a?r.color:'var(--ov-bg)',color:a?'#fff':'#777',border:a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)',fontFamily:JF,fontSize:r.label.length>2?'0.6rem':'0.8rem',fontWeight:'400',boxShadow:a?'0 3px 12px '+r.color+'55':'none'},onclick:function(){
+    var b=el('button',{style:{padding:'8px 3px',borderRadius:'8px',background:a?r.color:'var(--ov-bg)',color:a?'#fff':'var(--sub)',border:a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)',fontFamily:JF,fontSize:r.label.length>2?'0.6rem':'0.8rem',fontWeight:'400',boxShadow:a?'none':'none'},onclick:function(){
       if(TR.active&&TR.loop){
         var sameKey=r.label===S.tonic;
         var pendingType=TR._pendingType;
@@ -7389,7 +7512,7 @@ function buildUI(){
   });
   tw.appendChild(tg);UI.sbScaleContent.appendChild(tw);UI.keyBlock=tw;
 
-  var rp=el('div',{style:{padding:'10px 14px 0',display:'flex',gap:'6px'}});
+  var rp=el('div',{cls:'rprow',style:{padding:'10px 14px 0',display:'flex',gap:'6px'}});
   UI.relBtn=el('button',{style:{flex:'2',padding:'7px 4px',borderRadius:'8px',background:'var(--sub-btn-bg,rgba(240,196,60,.07))',border:'1px solid var(--rel-border)',color:'var(--rel-color,#c8a840)',fontFamily:JF,fontSize:'0.62rem',letterSpacing:'0.04em',textAlign:'center',lineHeight:'1.3'},onclick:function(){
       if(TR.active&&TR.loop&&UI.relBtn._v){
         // Parse target e.g. "A Natural Minor" → queue tonic + scale type change
@@ -7447,7 +7570,7 @@ function buildUI(){
     scaleKcBtn.style.borderColor=isQueued?(_lt?"rgba(160,110,0,0.55)":"rgba(255,200,60,0.4)"):"var(--kc-border)";
     scaleKcBtn.appendChild(el("div",{style:{fontSize:"0.42rem",letterSpacing:"0.08em",marginBottom:"1px",color:isQueued?(_lt?"rgba(138,95,0,0.75)":"rgba(255,200,60,0.6)"):"var(--kc-label,rgba(160,100,240,0.5))"}},"KEY"));
     var _pk=isQueued?pendingKeyInfo():null;
-    scaleKcBtn.appendChild(document.createTextNode(isQueued?"⏳ "+((_pk&&!_pk.plus3)?cofKeyName(_pk.sem,_pk.minor).split('/')[0]:"+3"):"⬆+3"));
+    if(!isQueued){var _u=el('span',{style:{display:'inline-flex',alignItems:'center',gap:'2px',fontSize:'0.66rem'}});_u.innerHTML=icon('up','0.78rem')+'+3';scaleKcBtn.appendChild(_u);}else scaleKcBtn.appendChild(document.createTextNode(isQueued?"Next "+((_pk&&!_pk.plus3)?cofKeyName(_pk.sem,_pk.minor).split('/')[0]:"+3"):"⬆+3"));
     if(UI.cofOverlayRefresh)UI.cofOverlayRefresh();
   }
   updateScaleKcBtn();
@@ -7495,7 +7618,7 @@ function buildUI(){
     {id:'chords', label:'Chords',ico:'chords'},
     {id:'info',   label:'Info',ico:'info'},
     {id:'gloss',  label:'Glossary',ico:'gloss'},
-    {id:'metro',  label:'Metro',ico:'metro'},
+    {id:'metro',  label:'Metronome',ico:'metro'},
   ];
 
   // Portrait tab bar — sits in sidebar just below the header, hidden in landscape
@@ -7504,7 +7627,7 @@ function buildUI(){
     bar.className=cls;
     TABS.forEach(function(t){
       var on=S.tab===t.id;
-      var b=el('button',{style:{flex:'1',padding:'9px 4px',background:'none',fontFamily:JF,fontSize:'0.55rem',letterSpacing:'0.03em',color:on?color:'#555',borderBottom:on?'2px solid '+color:'2px solid transparent',fontWeight:on?'700':'400'},onclick:function(){
+      var b=el('button',{style:{flex:'1',padding:'9px 4px',background:'none',fontFamily:JF,fontSize:'0.55rem',letterSpacing:'0.03em',color:on?color:'var(--sub)',borderBottom:on?'2px solid '+color:'2px solid transparent',fontWeight:on?'700':'400'},onclick:function(){
         // Reset trainer if navigating away from scales
         if(S.tab==='scales'&&t.id!=='scales'&&window.ST&&(ST.active||ST.goalReached)){
           ST.active=false;ST.goalReached=false;ST.loopCount=0;
@@ -7513,7 +7636,7 @@ function buildUI(){
           if(UI.stStopTick)UI.stStopTick();
           trStop();
           var goBtn=document.querySelector('.st-go-btn');
-          if(goBtn){goBtn.textContent='▶ Start Trainer';goBtn.style.background='linear-gradient(135deg,var(--active-color),var(--acc-dk2))';}
+          if(goBtn){goBtn.textContent='Start Trainer',goBtn.removeAttribute('data-on');goBtn.style.background='linear-gradient(135deg,var(--active-color),var(--acc-dk2))';}
           var stStat=document.querySelector('.st-status');
           if(stStat)stStat.style.display='none';
         }
@@ -7521,7 +7644,7 @@ function buildUI(){
         // Choosing a tab yourself drops the "back to the glossary" step left by its Set Metro button
         if(UI.glossBackStep){var _gbs=UI.glossBackStep;UI.glossBackStep=null;popModalHistory(_gbs);}
         S.tab=t.id;update();
-      }});b.innerHTML=icon(t.ico)+' '+t.label;
+      }});b.innerHTML=icon(t.ico)+'<span>'+t.label+'</span>';
       if(!UI.tabBtns[t.id])UI.tabBtns[t.id]=[];
       UI.tabBtns[t.id].push(b);
       bar.appendChild(b);
@@ -7571,9 +7694,9 @@ function buildUI(){
   UI.placeScaleContent=placeScaleContent;
 
   // Tab panels
-  UI.kP=el('div',{style:{padding:'12px 14px 0',display:S.tab==='scales'?'block':'none'}});
+  UI.kP=el('div',{style:{padding:'9px 14px 0',display:S.tab==='scales'?'block':'none'}});
   // Chords panel — flex column: frozen keyboard header + scrollable content
-  UI.cP=el('div',{style:{
+  UI.cP=el('div',{cls:'cp-wrap',style:{
     display:S.tab==='chords'?'flex':'none',
     flexDirection:'column',
     flex:'1',             // fills remaining height inside flex #main
@@ -7584,8 +7707,8 @@ function buildUI(){
   UI.mP=el('div',{style:{padding:'0',display:S.tab==='metro'?'block':'none',overflowY:'auto'}});
 
   // ── SCALES TAB ──
-  UI.rhKb=mkKb('RIGHT HAND \u00B7 '+sName(),curRS(),curRE());
-  UI.lhKb=mkKb('LEFT HAND \u00B7 '+sName(),curLS(),curLE());
+  UI.rhKb=mkKb('Right hand',curRS(),curRE());
+  UI.lhKb=mkKb('Left hand',curLS(),curLE());
   UI.kP.appendChild(UI.rhKb.wrap);
   UI.kP.appendChild(UI.lhKb.wrap);
 
@@ -7611,7 +7734,7 @@ function buildUI(){
     var oldKb=UI.lhKb;
     var oldWrap=oldKb.wrap;
     var targetScrollLeft=KBS.sync?UI.rhKb.cv.scrollLeft:UI.lhKb.cv.scrollLeft;
-    var newKb=mkKb('LEFT HAND \u00B7 '+sName(),curLS(),curLE());
+    var newKb=mkKb('Left hand',curLS(),curLE());
     var row2=tRow(),sem2=row2.semitone;
     var lm2=midis(sem2,S.scaleType,S.melodicDir,curLS(),curLE());
     var f2=gf(S.tonic,S.scaleType,S.melodicDir);
@@ -7621,7 +7744,7 @@ function buildUI(){
     UI.lhKb=newKb;
     // Four octaves uses a wider right-hand range too: swap that keyboard the same way.
     if(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())){
-      var oldRh=UI.rhKb,newRh=mkKb('RIGHT HAND \u00B7 '+sName(),curRS(),curRE());
+      var oldRh=UI.rhKb,newRh=mkKb('Right hand',curRS(),curRE());
       var rm2=midis(sem2,S.scaleType,S.melodicDir,curRS(),curRE());
       newRh.upd(rm2,f2?f2.rh:[],rhHi(),rhDk());
       if(oldRh.wrap.parentNode)oldRh.wrap.parentNode.replaceChild(newRh.wrap,oldRh.wrap);
@@ -7648,7 +7771,7 @@ function buildUI(){
     // If a Tempo Trainer session is running, stop it via its own button so
     // everything it manages (status display, countdown, wake lock, button
     // text/colour) unwinds correctly — not just the raw note playback.
-    if(UI.stGoBtn&&window.ST&&(ST.active||UI.stGoBtn.textContent==='\u25A0 Stop Trainer')){
+    if(UI.stGoBtn&&window.ST&&(ST.active||UI.stGoBtn.textContent==='Stop Trainer')){
       UI.stGoBtn.click();
     } else if(TR.active){
       trStop();
@@ -7672,10 +7795,10 @@ function buildUI(){
   UI.kP.appendChild(stBar);
 
   // Combined row: Parallel Motion toggle (left) + Scroll Sync (right)
-  var syncRow=el('div',{style:{display:'flex',justifyContent:'space-between',padding:'4px 0 2px',alignItems:'center',gap:'6px'}});
+  var syncRow=el('div',{cls:'optrow',style:{display:'flex',justifyContent:'space-between',padding:'4px 0 2px',alignItems:'center',gap:'6px'}});
 
   var contraryGroup=el('div',{style:{display:'flex',alignItems:'center',gap:'6px'}});
-  contraryGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'CONTRARY'));
+  contraryGroup.appendChild(el('span',{cls:'l'},'Contrary'));
   var contraryTogWrap=el('label',{cls:'tog-wrap-sm'});
   var contraryInp=el('input',{type:'checkbox'});
   var contraryTogSlider=el('span',{cls:'tog-slider-sm'});
@@ -7729,7 +7852,7 @@ function buildUI(){
   // Octaves: 1, 2 or 4. Four isn't offered with contrary motion.
   function nextOct(cur,contrary){return cur===1?2:cur===2?(contrary?1:4):1;}
   var octGroup=el('div',{style:{display:'flex',alignItems:'center',gap:'6px'}});
-  octGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'OCTAVES'));
+  octGroup.appendChild(el('span',{cls:'l'},'Octaves'));
   function octLabel(){return String(S.octaves);}
   UI.octBtn=el('button',{cls:'kb-sync-btn',style:{whiteSpace:'nowrap'}},'');
   // Shows the chosen octave count; amber while a change is waiting for the end
@@ -7738,19 +7861,7 @@ function buildUI(){
     var pend=TR.pendingOctaves!=null;
     var shown=pend?TR.pendingOctaves:S.octaves;
     UI.octBtn.textContent=String(shown);
-    // Each setting has its own colour: 1 yellow, 2 green (the usual active colour), 4 purple.
-    // A pending change while playing keeps the faint amber "queued" look.
-    var lt=SETTINGS.theme==='light';
-    var OCT_COL={
-      1:lt?{c:'#8a6d00',bg:'rgba(200,160,0,0.14)',b:'rgba(160,120,0,0.45)'}:{c:'#e8c547',bg:'rgba(232,197,71,0.13)',b:'rgba(232,197,71,0.42)'},
-      4:lt?{c:'#6a4bc4',bg:'rgba(110,80,200,0.12)',b:'rgba(110,80,200,0.45)'}:{c:'#b49cf0',bg:'rgba(160,130,240,0.15)',b:'rgba(160,130,240,0.45)'}
-    };
-    var oc=!pend&&OCT_COL[shown];
-    UI.octBtn.className='kb-sync-btn'+(shown===2&&!pend?' active':'');
-    UI.octBtn.style.background=pend?'rgba(255,180,0,0.07)':(oc?oc.bg:'');
-    UI.octBtn.style.color=pend?'#aa8822':(oc?oc.c:'');
-    UI.octBtn.style.border=pend?'1px solid rgba(255,180,0,0.15)':(oc?'1px solid '+oc.b:'');
-    UI.octBtn.style.boxShadow='none';
+    UI.octBtn.className='chip'+(pend?' queued':'');UI.octBtn.style.cssText='';
   }
   UI.updateOctBtnUI=updateOctBtnUI;
   UI.octBtn.onclick=function(){
@@ -7784,22 +7895,16 @@ function buildUI(){
   syncRow.appendChild(octGroup);
 
   var syncGroup=el('div',{style:{display:'flex',alignItems:'center',gap:'6px'}});
-  syncGroup.appendChild(el('span',{style:{fontSize:'0.5rem',color:'var(--sub)',fontFamily:JF,letterSpacing:'0.04em',whiteSpace:'nowrap'}},'SYNC'));
-  UI.syncBtn=el('button',{cls:'kb-sync-btn'+(KBS.sync?' active':'')},KBS.sync?'Bound':'Unbound');
-  UI.syncBtn.onclick=function(){
-    KBS.sync=!KBS.sync;
-    UI.syncBtn.className='kb-sync-btn'+(KBS.sync?' active':'');
-    UI.syncBtn.textContent=KBS.sync?'Bound':'Unbound';
-    if(FE.syncBtn){FE.syncBtn.className='kb-sync-btn'+(KBS.sync?' active':'');FE.syncBtn.textContent=KBS.sync?'Bound':'Unbound';}
-    if(KBS.sync){
-      // Immediately synchronise both to leftmost position
-      UI.rhKb.cv.scrollLeft=0;
-      UI.lhKb.cv.scrollLeft=0;
-    }
-  };
-  syncGroup.appendChild(UI.syncBtn);
+  syncGroup.appendChild(el('span',{cls:'l'},'Sync scroll'));
+  var syncTog=el('label',{cls:'tog-wrap-sm'}),syncInp=el('input',{type:'checkbox','aria-label':'Scroll both keyboards together'});
+  syncInp.checked=KBS.sync;
+  syncInp.addEventListener('change',function(){
+    KBS.sync=syncInp.checked;
+    if(KBS.sync)UI.lhKb.cv.scrollLeft=UI.rhKb.cv.scrollLeft; // line them up straight away
+  });
+  syncTog.appendChild(syncInp);syncTog.appendChild(el('span',{cls:'tog-slider-sm'}));syncGroup.appendChild(syncTog);
   syncRow.appendChild(syncGroup);
-  UI.feOpenBtn=el('button',{cls:'kb-sync-btn fe-open-btn','aria-label':'Edit fingering',style:{whiteSpace:'nowrap'}},'\u270F Edit');
+  UI.feOpenBtn=el('button',{cls:'chip','aria-label':'Edit fingering'});UI.feOpenBtn.innerHTML=icon('pen')+'<span>Edit</span>';
   UI.feOpenBtn.onclick=function(){openFingeringEditor();};
   syncRow.appendChild(UI.feOpenBtn);
   UI.kP.appendChild(syncRow);
@@ -7810,7 +7915,7 @@ function buildUI(){
   UI.trBtns={};
   // Stops whatever is playing (scale loop, chord progression, tempo trainer) exactly as the main Play/Stop button would.
   UI.stopAllPlayback=function(){
-    if(UI.stGoBtn&&window.ST&&(ST.active||UI.stGoBtn.textContent==='\u25A0 Stop Trainer')){UI.stGoBtn.click();} // Tempo Trainer, including its count-in
+    if(UI.stGoBtn&&window.ST&&(ST.active||UI.stGoBtn.textContent==='Stop Trainer')){UI.stGoBtn.click();} // Tempo Trainer, including its count-in
     else if(TR.active&&UI.trPlayBtn&&UI.trPlayBtn.onclick)UI.trPlayBtn.onclick();
     else if(_countInOv)trStop(); // a count-in that has not started playing yet
     if(typeof CP!=='undefined'&&CP.active&&typeof cpStop==='function')cpStop();
@@ -7826,10 +7931,10 @@ function buildUI(){
   tPlay.onclick=function(){
     if(TR.active){
       trStop();
-      if(window.ST&&(ST.active||ST.goalReached||stGoBtn.textContent==='■ Stop Trainer')){
+      if(window.ST&&(ST.active||ST.goalReached||stGoBtn.textContent==='Stop Trainer')){
         ST.active=false;ST.goalReached=false;ST.loopCount=0;
         ST._sessionStartMs=null;ST._sessionTotalMs=null;
-        stGoBtn.textContent='▶ Start Trainer';
+        stGoBtn.textContent='Start Trainer',stGoBtn.removeAttribute('data-on');
         stGoBtn.style.background='linear-gradient(135deg,var(--active-color),var(--acc-dk2))';
         var stStat=document.querySelector('.st-status');
         if(stStat)stStat.style.display='none';
@@ -7862,7 +7967,7 @@ function buildUI(){
   bothBtn.onclick=function(){TR.handMode='both';setTransportUI();};
   UI.handBtns['both']=bothBtn;
   var rhLhRow=el('div',{style:{display:'flex',gap:'2px'}});
-  [{k:'rh',lbl:'R.H'},{k:'lh',lbl:'L.H'}].forEach(function(hm){
+  [{k:'rh',lbl:'Right'},{k:'lh',lbl:'Left'}].forEach(function(hm){
     var b=el('button',{cls:'hand-btn'+(TR.handMode===hm.k?' active':'')},hm.lbl);
     b.title=hm.k==='rh'?'Right hand only':'Left hand only';
     b.style.flex='1';
@@ -7928,7 +8033,30 @@ function buildUI(){
   });
   bpmStack.appendChild(nudgeRow);
   transRow1.appendChild(bpmStack);
+  // Same controls, laid out for the pinned bar: Play, Loop, tempo, slider, hands
+  transRow1.innerHTML='';transRow1.className='tbgrid';transRow1.removeAttribute('style');
+  trans.className='transport tbar';trans.removeAttribute('style');
+  handStack.innerHTML='';handStack.className='hands';handStack.removeAttribute('style');
+  ['both','rh','lh'].forEach(function(h){UI.handBtns[h].removeAttribute('style');handStack.appendChild(UI.handBtns[h]);});
+  // Tempo gets the room: the number with its steps either side, then a long slider. Hands are small, beside the slider.
+  var tbTempo=el('div',{cls:'tbtempo'}),tbLow=el('div',{cls:'tblow'}),nb=[].slice.call(nudgeRow.children);
+  nb.forEach(function(x){x.removeAttribute('style');});
+  [nb[0],nb[1],UI.bpmVal,nb[2],nb[3]].forEach(function(n){tbTempo.appendChild(n);});
+  tbLow.appendChild(UI.bpmSlider);tbLow.appendChild(handStack);
+  [tPlay,tbTempo,tLoop,tbLow].forEach(function(n){transRow1.appendChild(n);});
   trans.appendChild(transRow1);
+  // Pinned under the page in portrait and at the foot of the side panel in landscape, on the Scales tab only
+  UI.placeTransport=function(){
+    if(!UI.transBar||UI.cofOpen)return; // the Circle of fifths screen is borrowing it
+    var land=window.matchMedia('(orientation:landscape)').matches,host=document.getElementById(land?'sidebar':'shell'),sh=document.getElementById('shell');
+    if(!host)return;
+    // turned the phone on another tab: line the keyboards up again on return
+    if(UI._kbLand!==land){UI._kbLand=land;UI._kbStale=true;}
+    if(UI._kbStale&&S.tab==='scales'){UI._kbStale=false;setTimeout(kbHome,80);}
+    if(trans.parentNode!==host||trans.nextSibling)host.appendChild(trans);
+    trans.style.display=S.tab==='scales'?'':'none';
+    sh.classList.toggle('has-tbar',S.tab==='scales'&&!land);
+  };
 
   // ── TEMPO TRAINER ──────────────────────────────────────────────────────────
   var ST=window.ST||{active:false,startBpm:60,targetBpm:120,increment:5,everyLoops:2,loopCount:0,metroOnly:false,countIn:true,countInBars:1,goalReached:false,goalLoopCount:0,overlayModes:['bpm','time','next'],countdownMs:null,lastLoopMs:0,
@@ -7983,13 +8111,13 @@ function buildUI(){
       userSelect:'none',WebkitUserSelect:'none',webkitTouchCallout:'none'}});
     row.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',
       letterSpacing:'0.06em',whiteSpace:'nowrap'}},label));
-    var ctrl=el('div',{style:{display:'flex',alignItems:'center',gap:'4px'}});
+    var ctrl=el('div',{cls:'st-step',style:{display:'flex',alignItems:'center',gap:'4px'}});row.classList.add('st-rowx');
     var dec=el('button',{style:{width:'24px',height:'24px',borderRadius:'6px',
       background:'var(--ov-bg)',border:'1px solid var(--ov-border)',
       color:'var(--text)',fontFamily:JF,fontSize:'0.85rem',cursor:'pointer',
       userSelect:'none',WebkitUserSelect:'none',
       display:'flex',alignItems:'center',justifyContent:'center'}},'−');
-    var val=el('div',{style:{fontFamily:JF,fontSize:'0.7rem',color:'var(--text)',
+    var val=el('div',{cls:'v',style:{fontFamily:JF,fontSize:'0.7rem',color:'var(--text)',
       minWidth:'36px',textAlign:'center',fontWeight:'600'}},String(ST[key]));
     var inc=el('button',{style:{width:'24px',height:'24px',borderRadius:'6px',
       background:'var(--ov-bg)',border:'1px solid var(--ov-border)',
@@ -8010,17 +8138,17 @@ function buildUI(){
   }
 
   var stStartRow=stMkRow('Start BPM','startBpm',40,280);
-  var stTargetRow=stMkRow('Target BPM','targetBpm',45,300);
-  var stIncrRow=stMkRow('Increment BPM','increment',5,20);
-  var stLoopsRow=stMkRow('Every N loops','everyLoops',1,8);
+  var stTargetRow=stMkRow('Finish BPM','targetBpm',45,300);
+  var stIncrRow=stMkRow('Increase BPM by','increment',5,20);
+  var stLoopsRow=stMkRow('Repeats at each speed','everyLoops',1,8);
   // Store val references for preset loading
   UI.stValEls={startBpm:stStartRow.val,targetBpm:stTargetRow.val,increment:stIncrRow.val,everyLoops:stLoopsRow.val};
   // Replace plain label with text + ? inline
   var loopsLabelSpan=stLoopsRow.row.querySelector('span');
   var loopsLabelWrap=el('div',{style:{display:'flex',alignItems:'center',gap:'5px'}});
   var loopsLabelTxt=el('span',{style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',
-    letterSpacing:'0.06em',whiteSpace:'nowrap'}},'Every N loops');
-  var loopsHelp=el('button',{style:{width:'14px',height:'14px',borderRadius:'50%',
+    letterSpacing:'0.06em',whiteSpace:'nowrap'}},'Repeats at each speed');
+  var loopsHelp=el('button',{'aria-label':'What are repeats?',style:{width:'20px',height:'20px',borderRadius:'50%',
     fontFamily:JF,fontSize:'0.55rem',fontWeight:'700',cursor:'pointer',flexShrink:'0',
     background:'var(--faint)',color:'var(--sub)',
     border:'1px solid var(--border)',lineHeight:'1',padding:'0'}},'?');
@@ -8031,15 +8159,15 @@ function buildUI(){
       padding:'22px 18px',maxWidth:'300px',width:'85%',
       border:'1px solid var(--ov-border)'}});
     hBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.7rem',fontWeight:'700',
-      color:'var(--text)',letterSpacing:'0.06em',marginBottom:'10px'}},'Every N Loops'));
+      color:'var(--text)',letterSpacing:'0.06em',marginBottom:'10px'}},'Repeats at each speed'));
     var d=el('div',{style:{fontFamily:JF,fontSize:'0.62rem',color:'var(--sub)',
       lineHeight:'1.6',marginBottom:'14px'}});
     var intro=el('p',{style:{marginBottom:'10px'}});
     intro.textContent='How many times the scale plays at each tempo before the speed increases.';
     d.appendChild(intro);
-    [['1 loop','Tempo increases after each run.'],
-     ['2 loops','Completes 2 runs before moving to next tempo.'],
-     ['3 loops','More time to settle in before tempo increases.']].forEach(function(r){
+    [['1 repeat','Tempo increases after each run.'],
+     ['2 repeats','Completes 2 runs before moving to next tempo.'],
+     ['3 repeats','More time to settle in before tempo increases.']].forEach(function(r){
       var row=el('div',{style:{marginBottom:'4px'}});
       var strong=el('span',{style:{color:'var(--text)',fontWeight:'600'}},r[0]+': ');
       row.appendChild(strong);
@@ -8069,7 +8197,7 @@ function buildUI(){
   stPanel.appendChild(stLoopsRow.row);
 
   // Session duration estimate
-  var stDurationEl=el('div',{style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',
+  var stDurationEl=el('div',{cls:'st-dur',style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',
     textAlign:'center',letterSpacing:'0.06em',paddingTop:'2px'}});
   stPanel.appendChild(stDurationEl);
 
@@ -8079,7 +8207,7 @@ function buildUI(){
     var _playSt=(TR.active&&TR.loop&&TR.keyChangeQueued&&TR.keyChangeOrigScaleType)?TR.keyChangeOrigScaleType:S.scaleType;
     var estType=_playSt;
     var start=ST.startBpm,target=ST.targetBpm,incr=ST.increment,loops=ST.everyLoops;
-    if(start>=target||incr<=0){stDurationEl.textContent='';return;}
+    if(start>=target||incr<=0){stDurationEl.textContent='';if(UI.stGoBtn)UI.stGoBtn.removeAttribute('data-time');return;}
 
     // Build lightweight schedule matching the real schedule builder exactly
     var estKeys=ST.cycleMode?stCycleList():[];
@@ -8112,6 +8240,8 @@ function buildUI(){
     var mins=Math.floor(totalSec/60);
     var secs=totalSec%60;
     stDurationEl.textContent='Estimated session: '+(mins>0?mins+'m ':'')+secs+'s';
+    if(UI.stLines)UI.stLines();
+    if(UI.stGoBtn)UI.stGoBtn.setAttribute('data-time',(mins>0?mins+'m ':'')+secs+'s');
   }
   stUpdateDuration();
   UI.stUpdateDuration=stUpdateDuration;
@@ -8119,7 +8249,7 @@ function buildUI(){
   // Metro only toggle
   var stMetroRow=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between'}});
   stMetroRow.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',
-    letterSpacing:'0.06em'}},'Metro only (silent keys)'));
+    letterSpacing:'0.06em'}},'Clicks only, no piano'));
   var stMetroTogWrap=el('label',{cls:'tog-wrap-sm'});
   var stMetroInp=el('input',{type:'checkbox'});
   if(ST.metroOnly)stMetroInp.checked=true;
@@ -8156,14 +8286,14 @@ function buildUI(){
     var b=el('button',{style:{padding:'4px 10px',borderRadius:'6px',fontFamily:JF,
       fontSize:'0.6rem',cursor:'pointer',
       background:ST.countInBars===n?'var(--active-bg)':'var(--ov-bg)',
-      color:ST.countInBars===n?'var(--active-color)':'#666',
+      color:ST.countInBars===n?'var(--active-color)':'var(--sub)',
       border:ST.countInBars===n?'1px solid var(--active-border)':'1px solid var(--ov-border)'}},n+' bar'+(n>1?'s':''));
     b.addEventListener('click',function(){
       ST.countInBars=n;
       stCiBarsCtrl.querySelectorAll('button').forEach(function(btn,i){
         var ni=[1,2,3][i];
         btn.style.background=ni===n?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=ni===n?'var(--active-color)':'#666';
+        btn.style.color=ni===n?'var(--active-color)':'var(--sub)';
         btn.style.border=ni===n?'1px solid var(--active-border)':'1px solid var(--ov-border)';
       });
     });
@@ -8235,8 +8365,8 @@ function buildUI(){
 
   var stOvRow=el('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'6px'}});
   var stOvLabelWrap=el('div',{style:{display:'flex',flexDirection:'column',gap:'2px'}});
-  stOvLabelWrap.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',letterSpacing:'0.06em'}},'Training info'));
-  stOvLabelWrap.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.52rem',color:'var(--sub)',opacity:'0.5'}},'multi-select'));
+  stOvLabelWrap.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.6rem',color:'var(--sub)',letterSpacing:'0.06em'}},'Show while training'));
+  stOvLabelWrap.appendChild(el('span',{style:{fontFamily:JF,fontSize:'0.52rem',color:'var(--sub)',display:'none'}},''));
   stOvRow.appendChild(stOvLabelWrap);
 
   var stOvCtrl=el('div',{style:{display:'flex',gap:'4px',flexWrap:'wrap'}});
@@ -8247,7 +8377,7 @@ function buildUI(){
     Object.keys(stOvBtns).forEach(function(m){
       var active=modes.indexOf(m)>=0;
       stOvBtns[m].style.background=active?'var(--active-bg)':'var(--ov-bg)';
-      stOvBtns[m].style.color=active?'var(--active-color)':'#666';
+      stOvBtns[m].style.color=active?'var(--active-color)':'var(--sub)';
       stOvBtns[m].style.border=active?'1px solid var(--active-border)':'1px solid var(--ov-border)';
     });
   }
@@ -8261,7 +8391,7 @@ function buildUI(){
     var m=pair[0],label=pair[1];
     var b=el('button',{style:{padding:'4px 8px',borderRadius:'6px',fontFamily:JF,
       fontSize:'0.58rem',cursor:'pointer',display:m==='next'&&!ST.cycleMode?'none':'',
-      background:'var(--ov-bg)',color:'#666',
+      background:'var(--ov-bg)',color:'var(--sub)',
       border:'1px solid var(--ov-border)'}},label);
     b.addEventListener('click',function(){
       var modes=ST.overlayModes||[];
@@ -8292,12 +8422,12 @@ function buildUI(){
     background:'linear-gradient(135deg,var(--active-color),var(--acc-dk2))',
     color:SETTINGS.theme==='hc'?'#000000':'#fff',
     fontFamily:JF,fontSize:'0.65rem',fontWeight:'700',letterSpacing:'0.06em',
-    boxShadow:'0 2px 8px rgba(var(--acc-rgb),0.3)',cursor:'pointer'},'class':'st-go-btn'},'▶ Start Trainer');
+    boxShadow:'0 2px 8px rgba(var(--acc-rgb),0.3)',cursor:'pointer'},'class':'st-go-btn'},'Start Trainer');
   UI.stGoBtn=stGoBtn;
   stGoBtn.addEventListener('click',function(){
-    if(ST.active||stGoBtn.textContent==='■ Stop Trainer'){
+    if(ST.active||stGoBtn.textContent==='Stop Trainer'){
       // Stop training and playback
-      ST.active=false;stGoBtn.textContent='▶ Start Trainer';
+      ST.active=false;stGoBtn.textContent='Start Trainer',stGoBtn.removeAttribute('data-on');
       stGoBtn.style.background='linear-gradient(135deg,var(--active-color),var(--acc-dk2))';
       stStatus.style.display='none';ST.loopCount=0;ST.countdownMs=null;ST.goalReached=false;ST.goalLoopCount=0;
       ST._sessionStartMs=null;ST._sessionTotalMs=null;
@@ -8322,11 +8452,11 @@ function buildUI(){
         var warnBox=el('div',{style:{background:'var(--sb-bg)',borderRadius:'14px',
           padding:'24px 20px',maxWidth:'280px',width:'80%',textAlign:'center',
           border:'1px solid var(--ov-border)'}});
-        warnBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'1.2rem',marginBottom:'10px'}},'⚠️'));
+        warnBox.appendChild(el('div',{style:{fontFamily:JF,marginBottom:'10px',color:'#e0a040'}}));warnBox.firstChild.innerHTML=icon('warn','1.7rem');
         warnBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.75rem',fontWeight:'700',
-          color:'var(--text)',marginBottom:'8px',letterSpacing:'0.04em'}},'Scale Cycle is enabled'));
+          color:'var(--text)',marginBottom:'8px',letterSpacing:'0.04em'}},'Scale Cycle is on'));
         warnBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.65rem',color:'var(--sub)',
-          lineHeight:'1.5',marginBottom:'16px'}},'All the slots are empty. Open Scale Cycle Slots and fill at least one slot to practise.'));
+          lineHeight:'1.5',marginBottom:'16px'}},'No scales have been chosen yet. Tap Scale Cycle and choose at least one.'));
         var warnClose=el('button',{style:{fontFamily:JF,fontSize:'0.65rem',fontWeight:'600',
           padding:'8px 20px',borderRadius:'8px',background:'var(--ov-bg)',
           color:'var(--text)',border:'1px solid var(--ov-border)',cursor:'pointer'}},'OK');
@@ -8394,7 +8524,7 @@ function buildUI(){
       if(UI.bpmVal)UI.bpmVal.textContent=first.bpm+' BPM';
       if(first.key){S.tonic=first.key;S.scaleType=first.st||ST.cycleScaleType;}
       persist();
-      stGoBtn.textContent='■ Stop Trainer';
+      stGoBtn.textContent='Stop Trainer',stGoBtn.setAttribute('data-on','1');
       stGoBtn.style.background='linear-gradient(135deg,#aa4444,#882222)';
       stStatus.style.display='block';
       stStatus.textContent=first.bpm+' BPM \u2192 '+ST.targetBpm+' BPM';
@@ -8473,6 +8603,7 @@ function buildUI(){
     stCycleEnInp2.checked=ST.cycleMode;
     if(UI.stUpdateDuration)UI.stUpdateDuration();
     popModalHistory(closeStCycle);
+    if(UI.stCycleClosed)UI.stCycleClosed();
   }
   stCycleDone.addEventListener('click',closeStCycle);
   stCycleHdr.appendChild(stCycleDone);
@@ -8490,7 +8621,7 @@ function buildUI(){
     var stIdx=STYPES.indexOf(t);var stOrd=(t==='Chromatic')?4:(stIdx>=4?stIdx+1:stIdx); // as on the Scales page
     var b=el('button',{cls:'pill',style:{order:String(stOrd),fontWeight:act?'700':'400',
       background:act?'var(--active-bg)':'var(--ov-bg)',
-      color:act?'var(--active-color)':'#666',
+      color:act?'var(--active-color)':'var(--sub)',
       border:act?'1px solid var(--active-border)':'1px solid var(--ov-border)'}},SHORT[t]);
     b.addEventListener('click',function(){
       ST.cycleScaleType=t;
@@ -8498,7 +8629,7 @@ function buildUI(){
         var ti=STYPES[i];
         btn.style.fontWeight=ti===t?'700':'400';
         btn.style.background=ti===t?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=ti===t?'var(--active-color)':'#666';
+        btn.style.color=ti===t?'var(--active-color)':'var(--sub)';
         btn.style.border=ti===t?'1px solid var(--active-border)':'1px solid var(--ov-border)';
       });
     });
@@ -8512,7 +8643,7 @@ function buildUI(){
   stCycleKeyLabelWrap.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.58rem',
     color:'var(--sub)',letterSpacing:'0.08em'}},'KEYS'));
   stCycleKeyLabelWrap.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.52rem',
-    color:'var(--sub)',opacity:'0.5'}},'tap a key to put it in the selected slot'));
+    color:'var(--sub)'}},'Tap a key to put it in the selected slot'));
   stCycleSheet.appendChild(stCycleKeyLabelWrap);
 
   var stCycleKeyGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',
@@ -8525,14 +8656,15 @@ function buildUI(){
   TONICS.forEach(function(r){
     var b=el('button',{style:{padding:'8px 4px',borderRadius:'8px',fontFamily:JF,
       fontSize:r.label.length>2?'0.6rem':'0.75rem',fontWeight:'400',
-      background:'var(--ov-bg)',color:'#777',border:'1px solid var(--ov-border)',cursor:'pointer'}},r.label);
+      background:'var(--ov-bg)',color:'var(--sub)',border:'1px solid var(--ov-border)',cursor:'pointer'}},r.label);
     b.addEventListener('click',function(){
       var idx=stCycleArmed;
       if(idx<0){ // nothing selected: use the first empty slot
         for(var i=0;i<ST.cycleSlots.length;i++){if(!ST.cycleSlots[i]){idx=i;break;}}
       }
-      if(idx<0)return; // every slot is full and none is selected
+      if(idx<0){fxShake(stSlotGrid);return;} // every slot is full and none is selected
       ST.cycleSlots[idx]={k:r.label,t:ST.cycleScaleType};
+      if(UI.stSetCycle)UI.stSetCycle(true); // choosing a scale turns Scale Cycle on
       // Move on to the next empty slot, so filling in a row is quick but editing
       // one slot never runs on into (and overwrites) the filled slots after it
       stCycleArmed=-1;
@@ -8585,7 +8717,7 @@ function buildUI(){
   stSlotHdr.appendChild(stSlotClear);
   stCycleSheet.appendChild(stSlotHdr);
   stCycleSheet.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.52rem',color:'var(--sub)',
-    opacity:'0.5',marginBottom:'8px'}},'Played in order. Tap a slot to select it, or × to empty it.'));
+    marginBottom:'8px'}},'Played in order. Tap a slot to select it, or × to empty it.'));
   var stSlotGrid=el('div',{style:{display:'grid',gridTemplateColumns:'repeat(6,1fr)',
     gap:'5px',marginBottom:'14px'}});
   stCycleSheet.appendChild(stSlotGrid);
@@ -8604,8 +8736,8 @@ function buildUI(){
       var box=el('button',{style:{position:'relative',minHeight:'36px',padding:'3px 1px',borderRadius:'7px',cursor:'pointer',minWidth:'0',overflow:'visible',
         fontFamily:JF,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'1px',
         background:sl?col:'var(--ov-bg)',color:sl?'#fff':'var(--sub)',
-        border:armed?'2px solid #7aa2f7':(sl?'1px solid transparent':'1px dashed var(--ov-border)'),
-        boxShadow:armed?'0 0 8px rgba(122,162,247,0.6)':(sl?'0 2px 8px '+col+'55':'none')}});
+        border:armed?'2px solid var(--active-color)':(sl?'1px solid transparent':'1px dashed var(--ov-border)'),
+        boxShadow:armed?'none':(sl?'0 2px 8px '+col+'55':'none')}});
       if(sl){
         box.appendChild(el('span',{style:{fontSize:sl.k.length>2?'0.5rem':'0.66rem',fontWeight:'700',whiteSpace:'nowrap'}},sl.k));
         box.appendChild(el('span',{style:{fontSize:'0.44rem',opacity:'0.9',whiteSpace:'nowrap'}},SHORT[sl.t]||sl.t));
@@ -8616,7 +8748,7 @@ function buildUI(){
         // Selected and filled: × empties just this slot (it stays selected to refill)
         // Sits on the corner like a badge so it never covers the key name
         var x=el('span',{style:{position:'absolute',top:'-7px',right:'-5px',width:'16px',height:'16px',
-          borderRadius:'50%',background:'#7aa2f7',color:'#fff',fontSize:'0.6rem',zIndex:'1',
+          borderRadius:'50%',background:'var(--active-color)',color:'var(--acc-on)',fontSize:'0.6rem',zIndex:'1',
           lineHeight:'16px',textAlign:'center',fontWeight:'700',boxShadow:'0 1px 4px rgba(0,0,0,0.5)'}},'\u00D7');
         x.setAttribute('aria-label','Empty this slot');
         x.addEventListener('click',function(e){
@@ -8723,7 +8855,7 @@ function buildUI(){
     var b=el('button',{style:{flex:'1',padding:'6px 8px',borderRadius:'8px',fontFamily:JF,
       fontSize:'0.58rem',cursor:'pointer',lineHeight:'1.4',
       background:active?'var(--active-bg)':'var(--ov-bg)',
-      color:active?'var(--active-color)':'#666',
+      color:active?'var(--active-color)':'var(--sub)',
       border:active?'1px solid var(--active-border)':'1px solid var(--ov-border)'}},label);
     b.addEventListener('click',function(){
       ST.cycleSmooth=mode==='smooth';
@@ -8731,7 +8863,7 @@ function buildUI(){
         var m=['full','smooth'][i];
         var a=m==='smooth'?ST.cycleSmooth:!ST.cycleSmooth;
         btn.style.background=a?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=a?'var(--active-color)':'#666';
+        btn.style.color=a?'var(--active-color)':'var(--sub)';
         btn.style.border=a?'1px solid var(--active-border)':'1px solid var(--ov-border)';
       });
       // Show/hide pause toggle
@@ -8746,8 +8878,7 @@ function buildUI(){
   // Done button at bottom
   var stCycleDoneBtn=el('button',{style:{width:'100%',marginTop:'16px',padding:'10px',
     borderRadius:'10px',background:'var(--active-color)',border:'none',
-    color:'#fff',fontFamily:JF,fontSize:'0.8rem',fontWeight:'700',cursor:'pointer'}},'Done');
-  stCycleDoneBtn.addEventListener('click',closeStCycle);
+    color:'var(--acc-on)',fontFamily:JF,fontSize:'0.8rem',fontWeight:'700',cursor:'pointer'}},'Done');
   stCycleSheet.appendChild(stCycleDoneBtn);
 
   stCycleMod.appendChild(stCycleSheet);
@@ -8858,8 +8989,8 @@ function buildUI(){
         if(UI.lhKb&&UI.rebuildLhKeyboardDom&&(UI.lhKb.sM!==curLS()||UI.lhKb.eM!==curLE()||(UI.rhKb&&(UI.rhKb.sM!==curRS()||UI.rhKb.eM!==curRE())))){
           UI.rebuildLhKeyboardDom();
         }
-        if(UI.lhKb){UI.lhKb.upd(midis(sem4,S.scaleType,dir4,curLS(),curLE()),f4?f4.lh:[],lhHi(),lhDk());UI.lhKb.title.textContent='LEFT HAND \u00B7 '+sName();}
-        if(UI.rhKb){UI.rhKb.upd(midis(sem4,S.scaleType,dir4,curRS(),curRE()),f4?f4.rh:[],rhHi(),rhDk());UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+sName();}
+        if(UI.lhKb){UI.lhKb.upd(midis(sem4,S.scaleType,dir4,curLS(),curLE()),f4?f4.lh:[],lhHi(),lhDk());}
+        if(UI.rhKb){UI.rhKb.upd(midis(sem4,S.scaleType,dir4,curRS(),curRE()),f4?f4.rh:[],rhHi(),rhDk());}
         refreshScaleHeader();updateTonicBtnStates();
         if(UI.melWrap)UI.melWrap.style.display=(S.scaleType==='Melodic Minor'&&S.tab!=='chords')?'flex':'none';
       };
@@ -8895,7 +9026,6 @@ function buildUI(){
   };
 
 
-  UI.kP.appendChild(trans);
   UI.transBar=trans; // reparented into the Circle of fifths screen while it is open
   // ⋯ menu: Save preset / Load preset. Back button or a tap elsewhere closes it.
   (function(){
@@ -8930,7 +9060,49 @@ function buildUI(){
       pushModalHistory(menuStep);
     });
   })();
+  // The four settings that matter, the exact session time and Start. Everything else is on two rows underneath.
+  stPanel.innerHTML='';stPanel.classList.add('st-card');stPanel.style.marginTop='0';stPanel.style.padding='';
+  [stStartRow.row,stTargetRow.row,stIncrRow.row,stLoopsRow.row,stDurationEl,stStatus,stGoBtn].forEach(function(n){stPanel.appendChild(n);});
   stSection.appendChild(stPanel);
+  (function(){
+    var more=el('div',{cls:'st-more'});
+    function line(label,ic){var b=el('button',{cls:'st-line'});b.appendChild(el('span',{},label));var v=el('span',{cls:'val'}),t=el('span',{},'');v.appendChild(t);
+      var i=el('span',{style:{display:'inline-flex'}});i.innerHTML=icon(ic);v.appendChild(i);b.appendChild(v);more.appendChild(b);return {b:b,t:t};}
+    var cyc=line('Scale Cycle','right');
+    // Tapping the row chooses the scales; the switch beside it turns Scale Cycle on and off
+    var cycRow=el('div',{cls:'st-cyc'});more.appendChild(cycRow);cycRow.appendChild(cyc.b);
+    stCycleEnWrap2.style.marginLeft='0';stCycleEnWrap2.className='tog-wrap-sm';stCycleEnWrap2.lastChild.className='tog-slider-sm';
+    stCycleEnInp2.setAttribute('aria-label','Scale Cycle on or off');cycRow.appendChild(stCycleEnWrap2);
+    var opt=line('Count-in, sound and display','down');
+    function setCyc(on){if(ST.cycleMode===on)return;stCycleEnInp2.checked=on;stCycleEnInp2.dispatchEvent(new Event('change'));}
+    UI.stSetCycle=setCyc;
+    cyc.b.addEventListener('click',function(){stCycleBtn.click();});
+    // Switched on with nothing chosen yet: go straight to choosing
+    stCycleEnInp2.addEventListener('change',function(){if(ST.cycleMode&&!stCycleList().length&&stCycleMod.style.display==='none')stCycleBtn.click();});
+    // Done always leaves it on if there are scales to play. Closing with none chosen leaves it off.
+    // Done always means "use these": on if there are scales to play. With none chosen it says so, instead of quietly staying off.
+    stCycleDoneBtn.addEventListener('click',function(){
+      if(stCycleList().length){closeStCycle();setCyc(true);return;}
+      feAsk('No scales chosen yet','Scale Cycle needs at least one scale to play. Tap a key to add it.',[
+        ['Leave it off',closeStCycle],
+        ['Choose scales',function(){stCycleSheet.scrollTop=0;},true]],1);
+    });
+    UI.stCycleClosed=function(){if(!stCycleList().length)setCyc(false);};
+    var box=el('div',{cls:'st-opts',style:{display:'none'}});
+    [stCiRow,stCiBarsRow,stMetroRow,stOvRow].forEach(function(n){box.appendChild(n);});
+    more.appendChild(box);
+    opt.b.setAttribute('aria-expanded','false');
+    opt.b.addEventListener('click',function(){var o=box.style.display==='none';box.style.display=o?'':'none';opt.b.classList.toggle('open',o);opt.b.setAttribute('aria-expanded',o?'true':'false');});
+    UI.stLines=function(){
+      var n=stCycleList().length;
+      cyc.t.textContent=n?n+(n===1?' scale':' scales'):'Choose scales';cycRow.classList.toggle('on',!!ST.cycleMode);stCycleEnInp2.checked=!!ST.cycleMode;
+      opt.t.textContent=ST.countIn?ST.countInBars+(ST.countInBars===1?' bar':' bars'):'No count-in';
+    };
+    box.addEventListener('click',function(){setTimeout(UI.stLines,0);});
+    UI.stLines();
+    stPanel.insertBefore(more,stDurationEl);stPanel.appendChild(cycRow); // one box: settings, Start, then Scale Cycle under it
+    stUpdateDuration();
+  })();
   var PRESET_KEY='psl_trainerPresets';
   function loadPresets(){
     try{
@@ -8960,7 +9132,7 @@ function buildUI(){
     var _nCyc=snap.cycleSlots?snap.cycleSlots.filter(function(x){return x&&x.k;}).length:(snap.cycleKeys||[]).length;
     if(snap.cycleMode&&_nCyc)
       parts.push('Cycle: '+_nCyc+' scale'+(_nCyc!==1?'s':''));
-    if(snap.metroOnly)parts.push('Metro only');
+    if(snap.metroOnly)parts.push('Clicks only');
     return parts.join(' \u00B7 ');
   }
 
@@ -8989,7 +9161,7 @@ function buildUI(){
     // Update stGoBtn text, colour and hide status if it exists
     var stGoBtn2=document.querySelector('.st-go-btn');
     if(stGoBtn2){
-      stGoBtn2.textContent='▶ Start Trainer';
+      stGoBtn2.textContent='Start Trainer',stGoBtn2.removeAttribute('data-on');
       stGoBtn2.style.background='linear-gradient(135deg,var(--active-color),var(--acc-dk2))';
       stGoBtn2.style.color=SETTINGS.theme==='hc'?'#000000':'#fff';
     }
@@ -9007,7 +9179,7 @@ function buildUI(){
       UI.stCiBarsCtrl.querySelectorAll('button').forEach(function(btn,i){
         var n=[1,2,3][i];
         btn.style.background=n===ST.countInBars?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=n===ST.countInBars?'var(--active-color)':'#666';
+        btn.style.color=n===ST.countInBars?'var(--active-color)':'var(--sub)';
         btn.style.border=n===ST.countInBars?'1px solid var(--active-border)':'1px solid var(--ov-border)';
       });
     }
@@ -9019,7 +9191,7 @@ function buildUI(){
         var mode=['full','smooth'][i];
         var active=mode==='smooth'?ST.cycleSmooth:!ST.cycleSmooth;
         btn.style.background=active?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=active?'var(--active-color)':'#666';
+        btn.style.color=active?'var(--active-color)':'var(--sub)';
         btn.style.border=active?'1px solid var(--active-border)':'1px solid var(--ov-border)';
       });
     }
@@ -9041,7 +9213,7 @@ function buildUI(){
         var act=ST.cycleScaleType===t;
         btn.style.fontWeight=act?'700':'400';
         btn.style.background=act?'var(--active-bg)':'var(--ov-bg)';
-        btn.style.color=act?'var(--active-color)':'#666';
+        btn.style.color=act?'var(--active-color)':'var(--sub)';
         btn.style.border=act?'1px solid var(--active-border)':'1px solid var(--ov-border)';
       });
     }
@@ -9095,7 +9267,7 @@ function buildUI(){
       stSummary(stSnapshot()));
     m.box.appendChild(preview);
     var saveBtn=el('button',{style:{width:'100%',padding:'10px',borderRadius:'10px',
-      background:'var(--active-color)',color:'#fff',border:'none',fontFamily:JF,
+      background:'var(--active-color)',color:'var(--acc-on)',border:'none',fontFamily:JF,
       fontSize:'0.8rem',fontWeight:'700',cursor:'pointer'}},'Save');
     saveBtn.onclick=function(){
       var name=(nameInp.value||'').trim()||'Untitled';
@@ -9381,12 +9553,16 @@ window.addEventListener('resize',function(){
   updatePortraitChordsClass();
   if(UI.placeMetroControls)UI.placeMetroControls();
   if(UI.placeScaleContent)UI.placeScaleContent();
+  if(UI.placeTransport)UI.placeTransport();
+  setTimeout(kbHome,60);
 });
 window.addEventListener('orientationchange',function(){
   setTimeout(function(){
     updatePortraitChordsClass();
     if(UI.placeMetroControls)UI.placeMetroControls();
     if(UI.placeScaleContent)UI.placeScaleContent();
+    if(UI.placeTransport)UI.placeTransport();
+    kbHome();
     },150);
 });
 
@@ -9450,21 +9626,21 @@ function update(){
     // Isolated entirely to this display element — no other functionality affected.
     var _spelled=spellScale(_hdrSem,_hdrScaleType,S.melodicDir);
     _spelled.slice(0,7).forEach(function(n,i){
-      UI.notes.appendChild(el('span',{style:{fontSize:'0.6rem',fontFamily:JF,color:(i===0?color:'#555'),fontWeight:(i===0?'700':'400')}},n));
+      UI.notes.appendChild(el('span',{style:{fontSize:'0.6rem',fontFamily:JF,color:(i===0?color:'var(--sub)'),fontWeight:(i===0?'700':'400')}},n));
     });
   }
   syncOctaveBtn();
   if(UI.scaleTypeLabel)UI.scaleTypeLabel.textContent=S.tab==='chords'?'Chord Type':'Scale Type';
   if(UI.cofBtn)UI.cofBtn.style.display=(S.tab==='scales'&&!UI.feOpen)?'':'none';
-  if(UI.allKeysBtn)UI.allKeysBtn.style.display=S.tab==='chords'?'':'none';
+  if(UI.allKeysBtn)UI.allKeysBtn.style.display='none'; // now the eighth button under the chords
   var CHORD_STYPES=['Major','Natural Minor'];
   if(UI.typeBtns)STYPES.forEach(function(t){
     var b=UI.typeBtns[t],a=S.scaleType===t;
     // On chords tab hide all scale type buttons — chord mode buttons take over
     b.style.display=S.tab==='chords'?'none':'';
-    b.style.background=a?color:'var(--ov-bg)';b.style.color=a?'#fff':'#666';
-    b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';b.style.fontWeight='400';if(a)lightSel(b,color);
-    b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'0 2px 10px '+color+'55':'none';
+    b.style.background=a?color:'var(--ov-bg)';b.style.color=a?onKey(color):'var(--sub)';
+    b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';b.style.fontWeight='400';if(a)lightSel(b,color);if(a)b.style.fontWeight='700';
+    b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'none':'none';
   });
   // On chords tab show chord mode buttons in the same pill row
   if(UI.stypeWrap)UI.stypeWrap.classList.toggle('chordtype',S.tab==='chords'); // chord types sit four to a row
@@ -9474,10 +9650,10 @@ function update(){
       var a=CS.chordMode===m.id;
       b.style.display=S.tab==='chords'?'':'none';
       b.style.background=a?color:'var(--ov-bg)';
-      b.style.color=a?'#fff':'#666';
+      b.style.color=a?onKey(color):'var(--sub)';
       b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';if(a)lightSel(b,color);
       b.style.fontWeight='400';
-      b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'0 2px 10px '+color+'55':'none';
+      b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'none':'none';
     });
   }
   if(UI.melWrap){
@@ -9485,15 +9661,15 @@ function update(){
     ['ASC','DESC'].forEach(function(d){
       var b=UI.melBtns[d],on=S.melodicDir===d,asc=d==='ASC';
       b.style.background=on?(asc?'var(--asc-bg)':'var(--desc-bg)'):'var(--ov-bg)';
-      b.style.color=on?(asc?'var(--asc-color)':'var(--desc-color)'):'#555';
+      b.style.color=on?(asc?'var(--asc-color)':'var(--desc-color)'):'var(--sub)';
       b.style.border=on?'1px solid '+(asc?'var(--asc-border)':'var(--desc-border)'):'1px solid var(--ov-border)';
     });
   }
   if(UI.tonicBtns)TONICS.forEach(function(r){
     var b=UI.tonicBtns[r.label],a=S.tonic===r.label;
-    b.style.background=a?r.color:'var(--ov-bg)';b.style.color=a?'#fff':'#777';
-    b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';b.style.fontWeight='400';if(a)lightSel(b,r.color);
-    b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'0 3px 12px '+r.color+'55':'none';
+    b.style.background=a?r.color:'var(--ov-bg)';b.style.color=a?onKey(r.color):'var(--sub)';
+    b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';b.style.fontWeight='400';if(a)lightSel(b,r.color);if(a)b.style.fontWeight='700';
+    b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'none':'none';
   });
   var _noRelPar=S.scaleType==='Chromatic'||S.scaleType===DIM7;
   if(UI.relTxt){UI.relTxt.textContent=_noRelPar?'\u2014':(rel||'\u2014');UI.relBtn._v=_noRelPar?'':rel;}
@@ -9520,7 +9696,7 @@ function update(){
     var btns=UI.tabBtns[id],on=S.tab===id;
     (Array.isArray(btns)?btns:[btns]).forEach(function(b){
       if(!b)return;
-      b.style.color=on?color:'#555';
+      b.style.color=on?color:'var(--sub)';
       b.style.borderBottom=on?'2px solid '+color:'2px solid transparent';
       b.style.fontWeight=on?'700':'400';
     });
@@ -9532,38 +9708,40 @@ function update(){
   if(UI.mP)UI.mP.style.display=S.tab==='metro'?'block':'none';
   if(UI.sbScaleContent)UI.sbScaleContent.style.display=(isMetro||isGloss)?'none':'';
   if(UI.placeScaleContent)UI.placeScaleContent();
+  if(UI.placeTransport)UI.placeTransport();
 
   // Keyboard highlighting
   if(UI.lhKb){
     UI.lhKb.upd(lm,lf,lhHi(),lhDk());
-    UI.lhKb.title.textContent='LEFT HAND \u00B7 '+name;
+    
   }
   if(UI.rhKb){
     UI.rhKb.upd(rm,rf,rhHi(),rhDk());
-    UI.rhKb.title.textContent='RIGHT HAND \u00B7 '+name;
+    
   }
+  kbHome();
 
   if(UI.gridBtns)TONICS.forEach(function(r){
     STYPES.forEach(function(t){
       var btns=UI.gridBtns[r.label+'|'+t],a=S.tonic===r.label&&S.scaleType===t;
       if(btns)btns.forEach(function(b){
-        b.style.background=a?r.color:'var(--ov-bg)';b.style.color=a?'#fff':'#555';
+        b.style.background=a?r.color:'var(--ov-bg)';b.style.color=a?onKey(r.color):'var(--sub)';
         b.style.border=a?(SETTINGS.theme==='light'?'2px solid rgba(0,0,0,0.35)':'none'):'1px solid var(--ov-border)';b.style.fontWeight=a?'700':'400';if(a)lightSel(b,r.color);
-        b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'0 1px 6px '+r.color+'55':'none';
+        b.style.boxShadow=a&&!isLight()&&SETTINGS.theme!=='hc'?'none':'none';
       });
     });
   });
 
   var DESCS2={
-    'Major':              'W-W-H-W-W-W-H. Bright and uplifting.',
-    'Natural Minor':      'W-H-W-W-H-W-W. Darker and melancholic.',
-    'Harmonic Minor':     'W-H-W-W-H-A-H. Exotic sound via raised 7th.',
-    'Melodic Minor':      'Ascending: W-H-W-W-W-W-H. The raised 6th and 7th remove a large interval gap, making the melody flow more naturally. Descending: W-H-W-W-H-W-W. It goes back to natural minor, as the raised notes aren\u2019t needed coming down.',
+    'Major':              'T-T-S-T-T-T-S. Bright and uplifting.',
+    'Natural Minor':      'T-S-T-T-S-T-T. Darker and melancholic.',
+    'Harmonic Minor':     'T-S-T-T-S-A2-S. Exotic sound via raised 7th.',
+    'Melodic Minor':      'Ascending: T-S-T-T-T-T-S. The raised 6th and 7th remove a large interval gap, making the melody flow more naturally. Descending: T-S-T-T-S-T-T. It goes back to natural minor, as the raised notes aren\u2019t needed coming down.',
     'Major Arpeggio':     'Root, major 3rd, perfect 5th, over one, two or four octaves.',
     'Minor Arpeggio':     'Root, minor 3rd, perfect 5th, over one, two or four octaves.',
     'Dim 7 Arpeggio':     'Four notes, each a minor 3rd apart (root, minor 3rd, diminished 5th, diminished 7th), over one, two or four octaves. The same four notes work from any of them. Starting on a white key the fingering is the 1-2-3-4 pattern; starting on a black key the thumbs stay on white keys. Change it in the Fingering tab if your teacher\'s differs.',
-    'Major Pentatonic':   'W-W-A-W-A. Major scale with 4th and 7th removed. Bright and versatile.',
-    'Minor Pentatonic':   'A-W-W-A-W. Natural minor with 2nd and 6th removed.',
+    'Major Pentatonic':   'T-T-m3-T-m3. Major scale with 4th and 7th removed. Bright and versatile.',
+    'Minor Pentatonic':   'm3-T-T-m3-T. Natural minor with 2nd and 6th removed.',
     'Chromatic':          'All 12 semitones. Every note one semitone apart.'
   };
   if(UI.abtTxt)UI.abtTxt.textContent=DESCS2[S.scaleType]||'';
@@ -9745,7 +9923,7 @@ IDB.load(function(saved){
     }
     if(saved.settings){
       var sv=saved.settings;
-      if(sv.theme==='dark'||sv.theme==='light'||sv.theme==='midnight'||sv.theme==='hc')SETTINGS.theme=sv.theme;
+      if(sv.theme==='dark'||sv.theme==='light'||sv.theme==='midnight')SETTINGS.theme=sv.theme;
       if(typeof sv.palette==='number'&&sv.palette>=0&&sv.palette<PALETTES.length)SETTINGS.palette=sv.palette;
       if(APP_FONTS.some(function(f){return f.id===sv.font;}))SETTINGS.font=sv.font;
       if(ACCENTS.some(function(a){return a.id===sv.accent;}))SETTINGS.accent=sv.accent;
