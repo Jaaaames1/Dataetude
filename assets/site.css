@@ -377,8 +377,17 @@ main.doc .section-head::after{content:"";position:absolute;left:0;bottom:-2px;wi
 html.vt .page-header>*,html.vt .hero>*,html.vt .hero-grid>div:first-child>*,html.vt .hero-grid .phones{animation:none}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
-/* App banners at the top of each app's page (the banner carries the name, so the heading is for screen readers only) */
+/* App banners: part of the page rather than a framed picture. The banner's own dark matches the page,
+   so its right and bottom edges fade into it and the intro text rises into the faded area.
+   The fades stop short of the title, the pink key and the pink pad. */
 .vh{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
-.hero .app-banner{display:block;max-width:1024px;margin:0 0 28px}
-.hero .app-banner img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2)}
-@media (max-width:860px){.hero .app-banner{margin:0 -6px 22px}.hero .app-banner img{border-radius:12px}}
+.app-hero{padding-top:8px;border-bottom:none}
+.app-hero .app-banner{display:block;max-width:1024px;margin:0 0 0 -30px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0,#000 4%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 80%,transparent 100%),linear-gradient(to right,transparent 0,#000 4%,#000 88%,transparent 100%);mask-composite:intersect}
+.app-hero .app-banner img{display:block;width:100%;height:auto}
+.app-hero>p:not(.free-line){position:relative;margin-top:-8px}
+@media (max-width:860px){
+  .app-hero{padding-top:0}
+  .app-hero .app-banner{max-width:none;margin:0 -22px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 74%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 74%,transparent 100%)}
+  .app-hero>p:not(.free-line){margin-top:-14px}
+}
