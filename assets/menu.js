@@ -10,8 +10,7 @@
       ['Glossary','/piano-scales-lab/glossary'],['Music Theory','/piano-scales-lab/info'],['Themes & Settings','/piano-scales-lab/settings']]},
     {name:'Pads Loop Lab',base:'/pads-lab',links:[
       ['About the app','/pads-lab/'],['Open web app','/Apps/Pads-App.html'],['User guide','/pads-lab/guide'],
-      ['Drums','/pads-lab/drums'],['Chords','/pads-lab/chords'],['Melody Loops','/pads-lab/melody-loops'],
-      ['Sample Pads','/pads-lab/samples'],['Themes & Settings','/pads-lab/settings']]},
+      ['Loops','/pads-lab/loops'],['Melody','/pads-lab/melody-loops'],['Chords','/pads-lab/chords'],['Loops','/pads-lab/loops'],['Melody','/pads-lab/melody-loops'],['Chords','/pads-lab/chords'],['Drums','/pads-lab/drums'],['Samples','/pads-lab/samples'],['Effects','/pads-lab/effects'],['Steps','/pads-lab/steps'],['Settings','/pads-lab/settings']]},
     {name:'Lyrics Lab',base:'/lyrics-lab',links:[
       ['About the app','/lyrics-lab/'],['Open web app','/Apps/Lyrics-App.html'],['User guide','/lyrics-lab/guide']]}
   ];

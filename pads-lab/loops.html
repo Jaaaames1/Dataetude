@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loops – Pads Loop Lab</title>
+  <style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:#000;color:#e8e8e8;min-height:100vh;line-height:1.6;}
+nav{background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,0.06);
+  padding:13px 24px;display:flex;justify-content:space-between;align-items:center;}
+nav .logo{font-size:0.88rem;font-weight:700;color:rgba(232,232,232,0.65);
+  letter-spacing:0.06em;text-decoration:none;}
+nav a.back{font-size:0.8rem;color:#f5aab1;text-decoration:none;}
+nav a.back:hover{color:#f8c4ca;}
+.page-header{max-width:720px;margin:0 auto;padding:48px 24px 36px;}
+.page-header .eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:0.16em;
+  text-transform:uppercase;color:#f5aab1;margin-bottom:14px;}
+.page-header h1{font-size:1.9rem;font-weight:800;line-height:1.15;
+  background:linear-gradient(135deg,#f5aab1,#f5c869);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:10px;}
+.page-header p{font-size:0.9rem;color:#555;line-height:1.65;}
+.divider{border:none;border-top:1px solid rgba(255,255,255,0.06);}
+main{max-width:720px;margin:0 auto;padding:40px 24px 80px;}
+h2{font-size:1rem;font-weight:700;color:#e8e8e8;margin:32px 0 10px;
+  padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06);}
+p{font-size:0.88rem;color:rgba(232,232,232,0.5);line-height:1.75;margin-bottom:14px;}
+ul.guide{list-style:none;margin-bottom:18px;}
+ul.guide li{font-size:0.86rem;color:rgba(232,232,232,0.45);
+  padding:7px 0 7px 18px;border-bottom:1px solid rgba(255,255,255,0.04);
+  position:relative;line-height:1.6;}
+ul.guide li:before{content:'→';position:absolute;left:0;color:#f5aab1;}
+ul.guide li strong{color:rgba(232,232,232,0.75);font-weight:600;}
+.tip{background:rgba(245,170,177,0.06);border:1px solid rgba(245,170,177,0.18);
+  border-radius:10px;padding:14px 16px;margin:18px 0;}
+.tip p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
+.nav-links{display:flex;justify-content:space-between;margin-top:56px;
+  padding-top:22px;border-top:1px solid rgba(255,255,255,0.06);}
+.nav-links a{color:#f5aab1;text-decoration:none;font-size:0.84rem;}
+.nav-links a:hover{color:#f8c4ca;}
+footer{text-align:center;padding:28px 24px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  color:#333;font-size:0.78rem;}
+footer a{color:#444;text-decoration:none;}
+footer a:hover{color:#666;}
+  </style>
+<link rel="preload" href="/assets/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261225b">
+<link rel="icon" type="image/png" href="/assets/icon-192.png">
+<meta name="theme-color" content="#0C0B12">
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt')})</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a href="/" class="site-name">Data Etude <span class="brand-pk">Studios</span></a>
+  <nav class="site-links" aria-label="Main"><a href="/#apps">Apps</a><a href="/piano-scales-lab/guide">Guides</a><a href="mailto:support@dataetude.co.uk">Support</a></nav>
+  <a class="btn-ghost" href="/Apps/Pads-App.html">Open web app</a>
+</div></header>
+<div class="page-header has-crumbs">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/pads-lab">Pads Loop Lab</a> &nbsp;/&nbsp; <span aria-current="page">Loops</span></nav>
+  <div class="eyebrow">Pads Loop Lab</div>
+  <h1>Loops</h1>
+  <p>Record, layer and switch loops on and off to make a track</p>
+</div>
+<div class="doc-layout">
+<aside class="side"><div class="side-label">Pads Loop Lab</div><nav aria-label="Pads Loop Lab pages"><a href="/pads-lab/guide">Full guide</a><a href="/pads-lab/loops" aria-current="page">Loops</a><a href="/pads-lab/melody-loops">Melody</a><a href="/pads-lab/chords">Chords</a><a href="/pads-lab/drums">Drums</a><a href="/pads-lab/samples">Samples</a><a href="/pads-lab/effects">Effects</a><a href="/pads-lab/steps">Steps</a><a href="/pads-lab/settings">Settings</a></nav></aside>
+<main class="doc">
+<p>Loops are the heart of the app. There are 24 loop pads in two sets of 12. Swipe sideways, or tap the small grids above them, to move between the sets. Each loop is named after what is in it and coloured by type, and melody, chords, drums, samples and effects all sit side by side.</p>
+
+<h2>Recording a Loop</h2>
+<ul class="guide">
+  <li>Choose how long the new loop will be: 4, 8, 16 or 32 beats</li>
+  <li>Go to the tab you want to play, then tap <strong>Record</strong>, or any empty loop pad</li>
+  <li>Wait for the count, then play. The start of each note snaps to the beat, and notes last as long as you hold them</li>
+  <li>It stops by itself at the end and starts looping. Tap the red pad while it is recording to cancel</li>
+</ul>
+
+<h2>Bring the Rest In</h2>
+<p>If you press Record while the track is stopped, you only hear the beat (or a click) and yourself, so you can concentrate. When you are happy, tap <strong>Bring the rest in</strong> and your other loops start together from the top. If music is already playing when you press Record, it carries on.</p>
+
+<h2>Turning Loops On and Off</h2>
+<p>Tap a loop to turn it on or off. If music is playing, it changes on the next bar so it always lands in time, and the loop shows a countdown. In Settings you can choose <strong>Let it finish first</strong>, so a loop plays to its end before it changes.</p>
+
+<h2>Volume</h2>
+<p>Slide up or down on a loop to change its volume. The bar on its right shows how loud it is.</p>
+
+<h2>The Loop Menu</h2>
+<p>Tap the three dots on a loop, or hold it, for its menu:</p><ul class="guide">
+  <li><strong>Edit</strong>: rename it, or change its volume, length and octave. Chord loops also have Strum</li>
+  <li><strong>Play on its own</strong>: hear just that loop. Bring the rest in brings everything else back</li>
+  <li><strong>Record again</strong>: replace it with a new take. If you play nothing, the old loop comes back</li>
+  <li><strong>Sound</strong>: change the sound of just this loop. Melody and chord loops only</li>
+  <li><strong>Steps</strong>: see and edit every note</li>
+  <li><strong>Effects</strong>: add effects to just this loop</li>
+  <li><strong>Copy and Remove</strong>: Remove gives you a few seconds to undo</li>
+</ul><div class="tip"><p>Ready made chord patterns have <strong>Change chords</strong> in place of Record again.</p></div>
+
+<h2>Moving Loops</h2>
+<p>Hold a loop, then drag it to another place. Drag it to the edge of the screen to reach the other set of 12, or down to Remove.</p>
+
+<h2>More Ways to Start a Loop</h2>
+<p>Hold an empty loop pad to record, pick ready made chords, build your own chords or write a loop in steps.</p>
+
+<h2>Saving a Track</h2>
+<p>Tap the folder at the top to open Tracks. Your work is kept when you close the app, but save it if you want to come back to it after starting something new.</p><ul class="guide">
+  <li><strong>Save</strong>: give the track a name and save it. Save again to update it</li>
+  <li><strong>Record the mix</strong>: plays your track and records everything you hear. Tap loops and use effects as it plays, then tap Stop to listen back, name it and save it as a sound file</li>
+  <li><strong>New track</strong>: starts fresh. You are asked first if there is anything unsaved</li>
+  <li><strong>Saved</strong>: tap a track to open it, or tap the bin to delete it</li>
+</ul><div class="tip"><p>Used an earlier version? Your old setups, settings and recorded samples are copied into Tracks the first time you open the new version on the same device. Nothing old is deleted.</p></div>
+
+<div class="nav-links"><a href="/pads-lab/guide">← Full guide</a><a href="/pads-lab/melody-loops">Melody →</a></div>
+</main>
+</div>
+<footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/pads-lab/guide">Full Guide</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
+<script>(function(){var a=document.querySelector(".side nav a[aria-current]");if(a&&window.innerWidth<=860){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2;}})();</script>
+<script src="/assets/menu.js?v=20261224j"></script>
+</body>
+</html>

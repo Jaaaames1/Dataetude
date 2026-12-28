@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sample Pads – Pads Loop Lab</title>
+  <title>Samples – Pads Loop Lab</title>
   <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
@@ -26,7 +26,6 @@ nav a.back:hover{color:#f8c4ca;}
 main{max-width:720px;margin:0 auto;padding:40px 24px 80px;}
 h2{font-size:1rem;font-weight:700;color:#e8e8e8;margin:32px 0 10px;
   padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06);}
-h3{font-size:0.92rem;font-weight:600;color:#e8e8e8;margin:22px 0 8px;}
 p{font-size:0.88rem;color:rgba(232,232,232,0.5);line-height:1.75;margin-bottom:14px;}
 ul.guide{list-style:none;margin-bottom:18px;}
 ul.guide li{font-size:0.86rem;color:rgba(232,232,232,0.45);
@@ -37,9 +36,6 @@ ul.guide li strong{color:rgba(232,232,232,0.75);font-weight:600;}
 .tip{background:rgba(245,170,177,0.06);border:1px solid rgba(245,170,177,0.18);
   border-radius:10px;padding:14px 16px;margin:18px 0;}
 .tip p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
-.highlight{background:rgba(90,170,130,0.06);border:1px solid rgba(90,170,130,0.18);
-  border-radius:10px;padding:14px 16px;margin:18px 0;}
-.highlight p{color:rgba(232,232,232,0.55);margin:0;font-size:0.84rem;}
 .nav-links{display:flex;justify-content:space-between;margin-top:56px;
   padding-top:22px;border-top:1px solid rgba(255,255,255,0.06);}
 .nav-links a{color:#f5aab1;text-decoration:none;font-size:0.84rem;}
@@ -63,51 +59,38 @@ footer a:hover{color:#666;}
   <a class="btn-ghost" href="/Apps/Pads-App.html">Open web app</a>
 </div></header>
 <div class="page-header has-crumbs">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/pads-lab">Pads Loop Lab</a> &nbsp;/&nbsp; <span aria-current="page">Sample Pads</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/pads-lab">Pads Loop Lab</a> &nbsp;/&nbsp; <span aria-current="page">Samples</span></nav>
   <div class="eyebrow">Pads Loop Lab</div>
-  <h1>Sample Pads</h1>
-  <p>Record, import or choose sounds, then loop your own performance</p>
+  <h1>Samples</h1>
+  <p>Your own sounds on pads, ready to play and loop</p>
 </div>
 <div class="doc-layout">
-<aside class="side"><div class="side-label">Pads Loop Lab</div><nav aria-label="Pads Loop Lab pages"><a href="/pads-lab/guide">Full guide</a><a href="/pads-lab/drums">Drums</a><a href="/pads-lab/chords">Chords</a><a href="/pads-lab/melody-loops">Melody Loops</a><a href="/pads-lab/samples" aria-current="page">Sample Pads</a><a href="/pads-lab/settings">Themes &amp; Settings</a></nav></aside>
+<aside class="side"><div class="side-label">Pads Loop Lab</div><nav aria-label="Pads Loop Lab pages"><a href="/pads-lab/guide">Full guide</a><a href="/pads-lab/loops">Loops</a><a href="/pads-lab/melody-loops">Melody</a><a href="/pads-lab/chords">Chords</a><a href="/pads-lab/drums">Drums</a><a href="/pads-lab/samples" aria-current="page">Samples</a><a href="/pads-lab/effects">Effects</a><a href="/pads-lab/steps">Steps</a><a href="/pads-lab/settings">Settings</a></nav></aside>
 <main class="doc">
-<p>The Samples page starts as a blank grid of 8 or 12 pads. Fill each one with your own recording, an imported audio file, or a sound from the built-in library, then perform and loop with them alongside Melody Loops and Chords.</p>
+<p>Samples are short sounds you can play like drums. The first eight pads are filled for you, with sounds such as Air Horn, Riser and Whoosh. Change them or add your own.</p>
 
 <h2>Adding a Sound</h2>
-<p>Tap any empty pad to open Add Sound, with three ways to fill it:</p>
-<ul class="guide">
-  <li><strong>Record</strong>: capture up to 3 seconds from your microphone, with a mandatory listen-back before it's committed to the pad, so a bad take never gets stuck there</li>
-  <li><strong>Import</strong>: bring in an audio file from your device</li>
-  <li><strong>Library</strong>: 36 built-in synthesized sounds across Drums, Percussion, FX, Musical, Texture and Fun, each with its own preview button separate from selecting it</li>
-</ul>
-<div class="tip"><p>The Drums category in the library is the exact same synthesis as the Drums page's own kit, so a Kick sample here sounds identical to the Drums page's Kick pad.</p></div>
-
-<h2>Playing Pads</h2>
-<p>Tap a loaded pad to play it instantly. Hold a loaded pad for Change sound or Clear pad.</p>
-
-<h2>Chord Pattern</h2>
-<p>If a chord pattern from Melody Loops or Chords is still playing, its name appears here with a stop button.</p>
-
-<h2>Loop Recorder</h2>
-<p>Eight loop slots record your pad taps and play them back on a seamless cycle, and they're the same 8 slots Melody Loops and Chords use too, not a separate set. Record a sample loop here and it plays alongside a chord loop recorded on the Chords page or a melody recorded on Melody Loops, all from the same shared recorder.</p>
-<ul class="guide">
-  <li>Tap an empty slot to arm it. Recording starts cleanly on the next bar</li>
-  <li>Tap a stopped slot to queue playback, or a playing slot to queue a clean stop</li>
-  <li>Hold any slot with something recorded for Re-record, Clear loop, or its own <strong>Vol</strong> slider</li>
-  <li>The <strong>1×/2×</strong> button sets whether each new recording lasts one cycle or two</li>
-  <li>The master Play/Stop button starts every recorded slot together, or queues a synchronized stop for everything currently playing, across all three pages</li>
+<p>Tap <strong>Add a sound</strong>, or tap an empty pad:</p><ul class="guide">
+  <li><strong>Record my own</strong>: allow the microphone, wait for the count of three, and record up to 3 seconds. Listen back, name it, then tap Use it or Try again. The music stops while you record</li>
+  <li><strong>Import a file</strong>: use a sound file from your device</li>
+  <li><strong>The library</strong>: 36 sounds in six groups: Fun, FX, Musical, Texture, Percussion and Drums. Tap one to hear it, then tap the button at the bottom to add it</li>
 </ul>
 
-<h2>Saving &amp; Loading Setups</h2>
-<p>Tap the three dots beside the page title on Melody, Samples or Chords to start a new setup, save the current one or load one you saved earlier. A setup covers everything in the shared recording environment at once: every loop across Melody Loops, Chords and Samples, every sample pad assignment, the current tone, key and drum pattern. Saving from the Samples page saves the whole setup, not just what's on this grid.</p>
-<ul class="guide">
-  <li><strong>New setup</strong>: clears every pad and loop across all three pages, with a confirmation first</li>
-  <li><strong>Save setup</strong>: stores the current setup under a name. Keep the name next time to update it, or change the name to save a new version</li>
-  <li><strong>Load setup</strong>: browse, load, rename, duplicate or delete saved setups, sorted by name or date. Loading a setup asks for confirmation first, since it replaces everything currently across all three pages</li>
-</ul>
-<div class="highlight"><p>Saved setups store references to your sounds, not duplicate copies of the audio itself, so saving many setups stays lightweight even when each one includes real recordings.</p></div>
+<h2>Changing a Pad</h2>
+<p>Tap the three dots on a pad, or hold it:</p><ul class="guide">
+  <li><strong>Edit</strong>: change its name, volume and pitch</li>
+  <li><strong>Change sound</strong>: swap it for another</li>
+  <li><strong>Copy</strong>: make a second pad with the same sound, handy for trying a different pitch</li>
+  <li><strong>Remove</strong>: clear the pad. You have a few seconds to undo</li>
+</ul><p>Hold a pad and drag it to move it.</p>
 
-<div class="nav-links"><a href="/pads-lab/drums">← Drums</a><a href="/pads-lab/settings">Settings →</a></div>
+<h2>Looping Samples</h2>
+<p>Tap <strong>Record</strong> in the loop pads and play your samples in time. A loop keeps the sounds it was recorded with, even if you change the pads afterwards.</p>
+
+<h2>Your Recordings</h2>
+<p>Sounds you record or import stay on your device. They are never uploaded.</p>
+
+<div class="nav-links"><a href="/pads-lab/drums">← Drums</a><a href="/pads-lab/effects">Effects →</a></div>
 </main>
 </div>
 <footer class="site-footer"><div class="wrap"><span>&#169; 2026 Data Etude Studios</span><a href="/">Home</a><a href="/pads-lab/guide">Full Guide</a><a href="/privacy">Privacy Policy</a><a class="push" href="mailto:support@dataetude.co.uk">support@dataetude.co.uk</a></div></footer>
@@ -115,4 +98,3 @@ footer a:hover{color:#666;}
 <script src="/assets/menu.js?v=20261224j"></script>
 </body>
 </html>
- 
