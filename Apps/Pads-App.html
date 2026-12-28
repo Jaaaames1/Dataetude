@@ -167,9 +167,9 @@ input{font-family:inherit}
 .placing .tile.empty{border:1.5px solid var(--active-border);color:var(--active-color)}
 .tile.take{border:1.5px solid var(--active-border);color:var(--active-color);font-size:.68rem}.tile.take .ico{opacity:1}
 /* ready-made chords on the pads */
-.pads.ready{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(54px,1fr);overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 9px;margin:-2px}
-.patp{--k:#7a5dc7;border-radius:13px;min-width:0;padding:4px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:pan-y;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);background:color-mix(in srgb,var(--k) 20%,var(--bg));color:var(--text)}
-.patp b{font-size:.74rem;line-height:1.1;text-align:center}.patp i{font-style:normal;font-size:.7rem;line-height:1.25;color:color-mix(in srgb,var(--k) 45%,var(--text));text-align:center}.patp sub{font-size:.56rem;margin-left:1px}
+.pads.ready{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(max-content,1fr);overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 9px;margin:-2px}
+.patp{--k:#7a5dc7;border-radius:13px;min-width:0;min-height:54px;padding:4px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:pan-y;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);background:color-mix(in srgb,var(--k) 20%,var(--bg));color:var(--text)}
+.patp b{font-size:.74rem;line-height:1.1;text-align:center}.patp i{font-style:normal;font-size:.7rem;line-height:1.25;color:color-mix(in srgb,var(--k) 45%,var(--text));text-align:center}.patp sub{font-size:.56rem;margin-left:1px;line-height:0}
 .patp.on{background:var(--k);border-color:transparent;color:#fff}.patp.on i{color:#fff}
 .patp.own{border-style:dashed;border-color:var(--ov-border);background:none}.patp.own i{color:var(--text)}
 /* tools open above the pads, and the pads stay playable */
