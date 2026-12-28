@@ -376,3 +376,9 @@ main.doc .section-head::after{content:"";position:absolute;left:0;bottom:-2px;wi
 /* Arriving by a morph: skip the title's own rise-in so the two don't fight */
 html.vt .page-header>*,html.vt .hero>*,html.vt .hero-grid>div:first-child>*,html.vt .hero-grid .phones{animation:none}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* App banners at the top of each app's page (the banner carries the name, so the heading is for screen readers only) */
+.vh{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+.hero .app-banner{display:block;max-width:1024px;margin:0 0 28px}
+.hero .app-banner img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2)}
+@media (max-width:860px){.hero .app-banner{margin:0 -6px 22px}.hero .app-banner img{border-radius:12px}}
