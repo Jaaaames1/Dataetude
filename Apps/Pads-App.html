@@ -146,7 +146,7 @@ input{font-family:inherit}
 .pad i{font-style:normal;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.4);max-width:94%;text-align:center;line-height:1.1}
 .pad .ico{width:1.5rem;height:1.5rem}
 .pad.dim{border:1px solid rgba(247,241,225,.08)}
-.pad.none{border:1px dashed var(--ov-border);background:none!important;color:var(--sub)}.pad.none i{color:var(--sub);text-shadow:none;font-weight:400}
+.pad.none{border:1px dashed var(--ov-border)!important;background:none!important;box-shadow:none;color:var(--sub)}.pad.none i{color:var(--sub);text-shadow:none;font-weight:400}
 .pad.pressed{filter:brightness(.72)}
 .pad.now{box-shadow:inset 0 0 0 2px #fff;filter:brightness(1.13)}
 .pad .wv{width:48%;height:36%;max-height:26px;overflow:visible}.wvb{display:flex;align-items:center;gap:14px;width:100%;height:64px;margin:10px 0 4px;padding:0 16px;border-radius:12px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--active-color)}.wvb svg:first-child{flex:1;height:38px;min-width:0}.wvb svg:last-child{color:var(--text);flex:none}
@@ -349,6 +349,35 @@ sup{font-size:.62em;font-weight:600;line-height:0;vertical-align:.52em;margin-le
 .wrw{display:flex;align-items:center;gap:13px;padding:9px 0}.wrw+.wrw{border-top:1px solid var(--border)}.wrw p{margin:0;min-width:0}.wrw b{display:block;font-size:.92rem}.wrw small{display:block;margin-top:2px;font-size:.78rem;color:var(--sub)}
 .wrw>span{flex:none;width:46px;height:40px;border-radius:10px;display:grid}.wp{grid-template-columns:1fr 1fr;gap:4px}.wp i{border-radius:5px;background:#5b9bd5}.wp i:nth-child(2){background:#5aab80}.wp i:nth-child(3){background:#d47b3a}.wp i:nth-child(4){background:#c85c8e}
 .wr{place-items:center;border:1px solid var(--border);color:var(--rec)}.wr .ico{width:20px;height:20px}.wl{background:linear-gradient(90deg,#5b9bd5 calc(50% - 2px),transparent 0 calc(50% + 2px),color-mix(in srgb,#5b9bd5 28%,transparent) 0)}.wel .g2 .wide{margin:0;padding:0 6px;font-size:.84rem}
+
+/* ---- how pads look: --pc is the pad's colour. Filled in, or plain with the colour as a thin border ---- */
+.pad{background:var(--pc);position:relative}
+[data-pads=line] .pad:not(.none){background:var(--sb-bg);border:1.5px solid var(--pc);color:var(--text)}
+[data-pads=line] .pad b,[data-pads=line] .pad:not(.none) i,[data-pads=line] .pad.fxp i{color:var(--text);text-shadow:none}
+[data-pads=line] .pad:not(.none) .ico,[data-pads=line] .pad .wv,[data-pads=line] .pad .fxg{color:var(--pc);filter:none}
+[data-pads=line] .pad.pressed,[data-pads=line] .pad.now,[data-pads=line] .pad.live{background:color-mix(in srgb,var(--pc) 42%,var(--sb-bg));filter:none!important}
+[data-pads=line] .pad.now{box-shadow:inset 0 0 0 1px var(--pc)}[data-pads=line] .pad.live *{color:var(--text)!important}
+[data-pads=line] .pw .dots{color:var(--text)}[data-pads=line] .lib .tk .ico{color:var(--pc);filter:none}
+/* the small piano */
+.pk{position:absolute;left:0;right:0;bottom:0;width:100%;height:var(--pkh);display:block;pointer-events:none}
+.keyed{--pkh:12px}.keyed .pad{padding-bottom:var(--pkh)}
+.pk .w{fill:rgba(255,255,255,.25)}.pk .b{fill:rgba(0,0,0,.52)}.pk .l{fill:#fff}
+[data-pads=line] .pk .w{fill:color-mix(in srgb,var(--text) 20%,var(--sb-bg))}[data-pads=line] .pk .b{fill:var(--sb-bg)}[data-pads=line] .pk .l{fill:var(--pc)}
+/* Settings: a preview, the colours */
+.pvw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.pvw .pad{height:46px;flex:none}
+.tints{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 0;justify-items:center;padding:2px 0 10px}.tints button{width:40px;height:36px;display:grid;place-items:center}.tints i{width:24px;height:24px;border-radius:50%;display:block}.tints .on i{box-shadow:0 0 0 2px var(--sb-bg),0 0 0 3.5px var(--text)}
+.tints .all{background:conic-gradient(#5b9bd5,#5aaa82,#d4a017,#d47a3a,#c7547a,#7a5dc7,#5b9bd5)}.tints+.srow{border-top:1px solid var(--border)}
+@media(max-height:690px){.pads.keyed .pad{flex-direction:row;gap:5px}.pads.keyed .pad i{max-width:none}}
+@media(max-height:600px){.pads.keyed{--pkh:9px}}
+@media(min-width:600px) and (min-height:600px){.pads.keyed{--pkh:20px}}
+
+/* effect pads: the picker and the editor */
+.fxm .fxg{width:52%;height:14px;max-height:none}.fxs .mysh{margin:2px 0 7px}
+.fxv{display:flex;gap:8px;flex:0 1 190px;min-height:92px;margin:7px 0 3px}.ov.lift .box.fxe{height:auto;max-height:100%;align-self:center;width:100%}.fxv .pad{flex:0 0 92px;width:92px;height:auto;min-height:0}.fxv .pad .fxg{width:74%;max-width:none;max-height:60%}.fxv .scp{margin:0;height:auto;max-height:none;flex:1 1 0;min-width:0}.fxe .scp::before,.fxe .scp::after{display:none}
+.fxe .kn{grid-template-columns:repeat(4,minmax(0,1fr));flex:0 1 auto;padding:12px 0 10px}.fxe .kn.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.fxe .kn.k2{grid-template-columns:repeat(2,minmax(0,1fr))}.fxe .kc .dial svg{width:54px;height:54px}.fxe .kc .dial span{font-size:.74rem}.fxe .kc small{font-size:.72rem;line-height:1.35}
+@media(min-height:720px){.fxe .kc .dial svg{width:62px;height:62px}.fxe .kn{padding:20px 0 18px}}
+@media(max-height:600px){.fxe .kc .dial svg{width:46px;height:46px}.fxe .kn{padding:5px 0 4px}.fxv{min-height:70px;flex-basis:150px}}
+@media(orientation:landscape) and (min-width:640px) and (max-height:480px){.fxv{grid-row:3;grid-column:1;min-height:60px}.fxe .kn{grid-column:2;grid-row:2/4;align-self:center}.fxe .kc .dial svg{width:50px;height:50px}}
 
 </style>
 </head>
@@ -1932,7 +1961,7 @@ function stab(notes,bright,len){return function(ac,t,dest){
   notes.forEach(function(n){[-1,1].forEach(function(d){out.push(tone1(ac,t,f,'sawtooth',[[0,n*(1+d*.0035)]],.13,len,.34).g);});});return out;
 };}
 LIB.synth_stab.gen=stab([130.8,261.6,329.6,392],4600,.5);LIB.stab_minor.gen=stab([130.8,261.6,311.1,392],4200,.5);LIB.stab_bright.gen=stab([261.6,523.2,659.2,784],9000,.44);LIB.sus_stab.gen=stab([130.8,261.6,349.2,392],4600,.5);
-var OPT={count:12,theory:false,swap:'bar',vibe:false,click:false,bt:0};  // swap: 'bar' = loops switch on the next bar, 'end' = when that loop comes round
+var OPT={count:12,look:'fill',tint:'',keys:true,theory:false,swap:'bar',vibe:false,click:false,bt:0};  // swap: 'bar' = loops switch on the next bar, 'end' = when that loop comes round
 var SLOTS=24,PER=12,PAGE=0;                         // two pages of twelve loops
 var E={g:0,run:false,t0:0,sched:0,q:[],rec:null,stopB:0,gains:[],live:{},loopGate:{}};
 var J=null;                                        // the track being played
@@ -2231,7 +2260,7 @@ function loopName(l,me){                           // named by what is in it: Be
 }
 function baseName(l){
   if(l.pat)return l.pat.n.length>11?l.pat.n.split(' / ')[0]:l.pat.n;            // short enough to read on a loop
-  if(l.k==='fx'){var u=l.ev.map(function(e){return e.p;}).filter(function(p,i,a){return a.indexOf(p)===i;});return !u.length?'Filter':u.length===1&&!l.mv?FX[u[0]][1]:'Effects';}
+  if(l.k==='fx'){var u=l.ev.map(function(e){return e.p;}).filter(function(p,i,a){return a.indexOf(p)===i;});return !u.length?'Filter':u.length===1&&!l.mv?fxName(fxAt(u[0])):'Effects';}
   if(l.k==='drum')return 'Drums';
   if(l.k==='sample'){var a=l.ev[0]&&sampleAt(l.ev[0].p);return a?a.name:'Samples';}
   return (l.ev[0]&&l.ev[0].tone._preset||l.tone&&l.tone._preset||'')||(l.k==='chord'?'Chords':'Melody');
@@ -2336,9 +2365,9 @@ function libSound(id){return {id:id,name:LIB[id].name};}
 function kit0(){var k=KIT0.map(libSound);while(k.length<12)k.push(null);return k;}
 function newJingle(name){
   var none=[];for(var i=0;i<SLOTS;i++)none.push(null);
-  return {v:7,id:null,name:name,minor:false,key:0,bpm:110,beat:'simple',tones:{melody:tone('Synth'),chord:tone('Synth')},octs:{melody:0,chord:0},
+  return {v:8,id:null,name:name,minor:false,key:0,bpm:110,beat:'simple',tones:{melody:tone('Synth'),chord:tone('Synth')},octs:{melody:0,chord:0},
     btOn:true,len:8,swing:0,strum:0,fill:null,home:null,loops:none,
-    samp:kit0(),kit:[0,1,2,3,4,5,6,7,9,10,11,8],gone:{8:1}};
+    samp:kit0(),kit:[0,1,2,3,4,5,6,7,9,10,11,8],gone:{8:1},fxp:fxPads0(),fxb:[]};
 }
 
 function retitle(j){if(j)j.name=String(j.name||'').replace(/^Jingle (\d+)$/,'Track $1');return j;}   // only the old default names, never one you typed
@@ -2349,241 +2378,21 @@ function spare(j){                                   // one drum pad left open, 
 function bare(p){return !!(J.gone&&J.gone[J.kit[p]]);}      // a drum pad with nothing on it
 function modern(j){                                  // open work from the last prototype: the chord pattern becomes a loop
   if(!j)return j;if(j.up3)j.home=mod(j.key-3,12);delete j.up3;if(j.v>=3){if(j.v<6)j.loops.forEach(function(l){if(l&&l.k==='fx')l.ev.forEach(function(e){e.p=FXWAS[e.p];});});var was=j.v;if(j.v===3)held(j);while(j.loops.length<SLOTS)j.loops.push(null);j.loops.forEach(function(l){if(l&&l.k==='fx'){l.to=tos(l);if(l.name==='Thin'&&!l.named)l.name='Radio';}});
-    if(was<6&&!(j.samp||[]).some(Boolean)&&/^old_/.test(j.id||''))j.samp=kit0();if(was<7)spare(j);j.v=7;return j;}var n=newJingle(j.name);
+    if(was<6&&!(j.samp||[]).some(Boolean)&&/^old_/.test(j.id||''))j.samp=kit0();if(was<7)spare(j);if(was<8)fxChosen(j);j.v=8;return j;}var n=newJingle(j.name);
   if(!j.loops.some(Boolean)&&!(j.steps||[]).length)return n;
   ['id','minor','key','bpm','beat','btOn','samp','kit'].forEach(function(k){if(j[k]!==undefined)n[k]=j[k];});
   j.loops.forEach(function(l,i){if(l){l.ph=0;delete l.org;n.loops[i]=l;}});
   if((j.steps||[]).length){var i=n.loops.indexOf(null);n.loops[i]=patLoop(j.pname,j.steps,2,j.ctone,j.chOct);n.loops[i].on=!!j.chOn;n.loops[i].vol=1;n.loops[i].name=j.pname;}
-  held(n);n.v=6;return n;
+  held(n);fxChosen(n);n.v=8;return n;
 }
 function held(j){                                    // effects that were simply left on become effect loops that run all the way through
   j.v=4;j.loops.forEach(function(l){if(l&&!l.id)l.id='l'+Math.random().toString(36).slice(2,9);});
   j.loops.slice().concat(null).forEach(function(l,n){
     var ids=n===j.loops.length?j.fx:l&&l.fx;if(l)delete l.fx;if(!ids||!ids.length)return;var i=j.loops.indexOf(null);if(i<0)return;
-    var ev=ids.map(function(id){return {p:FX.findIndex(function(f){return f[0]===id;}),o:0,tone:null,on:0,off:8};});
-    j.loops[i]={id:'f'+Math.random().toString(36).slice(2,9),k:'fx',ev:ev,len:8,ph:0,on:l?l.on:true,vol:1,name:ev.length===1?FX[ev[0].p][1]:'Effects',to:l?[l.id]:[]};
+    var ev=ids.map(function(id){return {p:FX7.indexOf(id),o:0,tone:null,on:0,off:8};});
+    j.loops[i]={id:'f'+Math.random().toString(36).slice(2,9),k:'fx',ev:ev,len:8,ph:0,on:l?l.on:true,vol:1,name:ev.length===1?FXD[FX7[ev[0].p]].n:'Effects',to:l?[l.id]:[]};
   });
   delete j.fx;return j;
-}
-
-// ---- effects. Hold a pad and you hear it while you hold. Record it, and it is a loop like any other: ----
-// ---- the same effects come round at the same moments, and it can be switched on and off, moved and edited ----
-// They sit after the sounds are made, so timing and recording never change.
-// the twelve on the pads, then three that have left them: Muffle is what the Filter dial does turned left, Radio is close to it turned right,
-// and Buzz was a third speed of Repeat. Tracks made with them still play them
-var FX=[['repeat','Repeat'],['stutter','Stutter'],['back','Reverse'],['scratch','Scratch'],['half','Half speed'],['stop','Tape stop'],['rise','Rise'],['wobble','Wobble'],['chop','Chop'],['crunch','Crunch'],['echo','Echo'],['space','Space'],['buzz','Buzz'],['muffle','Muffle'],['thin','Radio']];
-var FXWAS=[0,1,12,13,14,6,7,8,9,10,11,5];            // where each effect used to be, for tracks made before
-var ARM={back:1,scratch:1,half:2},LINE={repeat:1,stutter:1,buzz:1,back:1,scratch:1,half:1};   // these play the last few beats back in another way. How many beats each goes over at a time
-// Reverse, Scratch and Half speed: the music just heard is on a loop of tape, and this moves the playhead along it. Each beat it catches up with the present
-function armOff(X,t,now){
-  var A=X.arm;if(!A)return;X.arm=null;if(now){A.g.gain.cancelScheduledValues(t);A.g.gain.setValueAtTime(0,t);A.p.gain.cancelScheduledValues(t);A.p.gain.setValueAtTime(0,t);}else rest(A.g.gain,0,.003,t);
-  A.s.forEach(function(s){try{s.stop(t+.03);}catch(e){}});A.s[0].onended=function(){A.p.disconnect();A.g.disconnect();};
-}
-var REELS={};
-function reel(id){                                   // how far behind the playhead is, moment by moment, and a tiny dip where it jumps
-  var sr=AC.sampleRate,spb=60/J.bpm,n=Math.round(ARM[id]*spb*sr),k=id+n+'/'+sr;if(REELS[k])return REELS[k];
-  var p=AC.createBuffer(1,n,sr),g=AC.createBuffer(1,n,sr),P=p.getChannelData(0),W=g.getChannelData(0),f=.004*sr,A=.36*spb;
-  for(var i=0;i<n;i++){
-    var s=i/sr,u=i/n;W[i]=Math.min(1,i/f,(n-i)/f);
-    if(id==='back')P[i]=2*s;else if(id==='half')P[i]=s/2;
-    else{var c=u<.5?[0,.5,1]:u<.75?[.5,.25,.62]:[.75,.25,.62];P[i]=s+A-A*c[2]*(1-Math.cos(2*Math.PI*(u-c[0])/c[1]))/2;}      // a long push and pull, then two short ones
-  }
-  var ks=Object.keys(REELS);if(ks.length>12)delete REELS[ks[0]];return REELS[k]={p:p,g:g};
-}
-function armOn(X,id,t,x){
-  armOff(X,t,true);var R=reel(id),spb=60/J.bpm,o=Math.round(x*2)/2,ph=Math.max(0,x-o)*spb,go=t,A={p:AC.createGain(),g:AC.createGain(),s:[AC.createBufferSource(),AC.createBufferSource()]};
-  if(id!=='half'&&x<1){go=t+(1-x)*spb;ph=0;}         // at the very start there is nothing to play back yet, so let one beat through first
-  A.s[0].buffer=R.p;A.s[1].buffer=R.g;A.s[0].connect(A.p);A.s[1].connect(A.g);A.p.connect(X.line.delayTime);A.g.connect(X.wet.gain);
-  X.pre.delayTime.setValueAtTime(0,t);X.line.delayTime.setValueAtTime(0,t);X.fb.gain.setValueAtTime(0,t);ease(X.dry.gain,0,.003,go);A.s.forEach(function(s){s.loop=true;s.start(go,ph);});X.arm=A;
-}
-var CATCH={repeat:1,stutter:.25,buzz:.125};          // how many beats are caught and repeated
-var MIX=null,MIXOUT=null,ALL=null,ROOM=null,HISS=null,SPACE=3.4,RISE=4,RECFX=new WeakMap(),LIVEFX={};
-// some browsers add a hair of delay every time a sound goes round a repeat. Measure it once, then take it off, so repeats stay dead on the beat
-var LAG=0;
-function findLag(){
-  if(findLag.done||!window.OfflineAudioContext)return;findLag.done=1;
-  try{var sr=AC.sampleRate,D=1024,o=new OfflineAudioContext(1,D*3,sr),b=o.createBuffer(1,1,sr);b.getChannelData(0)[0]=1;var n=o.createBufferSource();n.buffer=b;var d=o.createDelay(1);d.delayTime.value=D/sr;var g=o.createGain();n.connect(d);d.connect(g);g.connect(d);d.connect(o.destination);n.start();
-    o.startRendering().then(function(r){var c=r.getChannelData(0),i=D+200;while(i<c.length&&Math.abs(c[i])<.3)i++;if(i<c.length)LAG=Math.max(0,Math.min(512,i-2*D));});}catch(e){}
-}
-function fxNew(){                                    // one set of effects, all resting. inp goes in, end comes out
-  findLag();
-  var G=function(v){var n=AC.createGain();n.gain.value=v;return n;},F=function(t,f){var n=AC.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=.7;return n;},i;
-  var X={inp:G(1),dry:G(1),feed:G(1),pre:AC.createDelay(1),line:AC.createDelay(4),fb:G(0),wet:G(0),tape:AC.createDelay(4),mute:G(1),muffle:F('lowpass',20000),wobble:F('lowpass',20000),wup:G(1),wdry:G(0),thru:G(1),mid:G(1),flat:G(1),rise:F('highpass',10),
-    clean:G(1),chop:G(1),eIn:G(0),eD:AC.createDelay(2),eF:G(.62),sIn:G(0),near:G(1),mix:G(1),by:G(0),end:G(1)};X.mix.connect(X.end);X.inp.connect(X.by);X.by.connect(X.end);
-  X.inp.connect(X.dry);X.inp.connect(X.feed);X.feed.connect(X.pre);X.pre.connect(X.line);X.line.connect(X.fb);X.fb.connect(X.line);X.line.connect(X.wet);
-  X.dry.connect(X.tape);X.wet.connect(X.tape);X.tape.connect(X.mute);X.mute.connect(X.muffle);X.muffle.connect(X.wobble);X.wobble.connect(X.wup);X.wup.connect(X.thru);X.muffle.connect(X.wdry);X.wdry.connect(X.thru);X.thru.connect(X.mid);X.mid.connect(X.flat);X.flat.connect(X.rise);
-  X.rise.connect(X.clean);X.clean.connect(X.chop);X.chop.connect(X.near);X.near.connect(X.mix);
-  X.chop.connect(X.eIn);X.eIn.connect(X.eD);X.eD.connect(X.eF);X.eF.connect(X.eD);X.eD.connect(X.mix);X.chop.connect(X.sIn);
-  return X;
-}
-// Radio and Crunch swap the sound for a remade one. Each is only built when first used
-function follow(from,out){                         // keep the remade sound as loud as the real one was, moment by moment
-  var a=AC.createWaveShaper(),lp=AC.createBiquadFilter(),v=AC.createGain();a.curve=follow.c||(follow.c=new Float32Array(1025).map(function(_,i){return Math.abs(i-512)/512;}));lp.type='lowpass';lp.frequency.value=45;lp.Q.value=.5;v.gain.value=0;
-  from.connect(a);a.connect(lp);lp.connect(v.gain);var g=AC.createGain();g.gain.value=0;v.connect(g);g.connect(out);return {inp:v,on:g};
-}
-function curve(steps,drive){return new Float32Array(4097).map(function(_,i){var y=Math.tanh((i-2048)/2048*drive);return steps?Math.round(y*steps)/steps:y;});}
-function radio(X){                                   // a tiny speaker: no bottom, no sparkle, a honk in the middle, pushed a bit too hard
-  if(X.rad)return;var n=X.wobble,F=function(t,f,q,g){var x=AC.createBiquadFilter();x.type=t;x.frequency.value=f;x.Q.value=q;if(g)x.gain.value=g;n.connect(x);n=x;};
-  F('highpass',1000,.9);F('highpass',1000,.9);var sh=AC.createWaveShaper();sh.curve=curve(0,100);n.connect(sh);n=sh;F('peaking',1700,2.2,16);F('lowpass',2300,1.2);F('lowpass',2300,.9);
-  X.rad=follow(X.wobble,X.mid);n.connect(X.rad.inp);
-}
-function crusher(X){                                 // an old game console: a handful of volume steps, and only every so many samples kept
-  if(X.dirt)return;var sr=AC.sampleRate,N=Math.round(sr/2700),sh=AC.createWaveShaper(),hold=AC.createGain(),lp=AC.createBiquadFilter(),k=AC.createBuffer(1,N*64,sr),d=k.getChannelData(0),s=AC.createBufferSource();
-  sh.curve=curve(2,24);for(var i=0;i<d.length;i+=N)d[i]=N;s.buffer=k;s.loop=true;hold.gain.value=0;s.connect(hold.gain);s.start(0);lp.type='lowpass';lp.frequency.value=6000;lp.Q.value=.7;
-  X.dirt=follow(X.rise,X.chop);X.rise.connect(sh);sh.connect(hold);hold.connect(lp);lp.connect(X.dirt.inp);
-}
-// everything climbs: the sound is read back a little faster and faster, from two taps that take turns so the join is never heard
-var CLIMB=null,WIN=.08,LOUD={radio:.52,crunch:.6,air:[.09,.42]};
-function climb(X,t,te,top){
-  var sr=AC.sampleRate,n=Math.round(WIN*sr),i,all=[],src=[],c=new Float32Array(33),out=AC.createGain();
-  if(!CLIMB||CLIMB.sr!==sr){CLIMB={sr:sr,saw:AC.createBuffer(1,n,sr),win:AC.createBuffer(1,n,sr)};var a=CLIMB.saw.getChannelData(0),w=CLIMB.win.getChannelData(0);for(i=0;i<n;i++){a[i]=1-i/n;w[i]=.5-.5*Math.cos(2*Math.PI*i/n);}}
-  for(i=0;i<33;i++)c[i]=(Math.pow(2,top*Math.pow(i/32,.6)/12)-1)*WIN;
-  [0,.5].forEach(function(o){
-    var D=AC.createDelay(.5),g=AC.createGain(),dg=AC.createGain(),s=AC.createBufferSource(),v=AC.createBufferSource();g.gain.value=0;D.delayTime.value=0;s.buffer=CLIMB.saw;v.buffer=CLIMB.win;s.loop=v.loop=true;
-    dg.gain.value=0;dg.gain.setValueCurveAtTime(c,t+.001,Math.max(.02,te-t-.004));s.connect(dg);dg.connect(D.delayTime);v.connect(g.gain);X.mid.connect(D);D.connect(g);g.connect(out);s.start(t,o*WIN);v.start(t,o*WIN);src.push(s,v);all.push(D,g,dg);
-  });
-  out.gain.value=0;out.connect(X.rise);all.push(out);ease(out.gain,1,.004,t);ease(X.flat.gain,0,.004,t);
-  return function(q){rest(out.gain,0,.004,q);src.forEach(function(s){try{s.stop(q+.05);}catch(e){}});src[0].onended=function(){X.mid.disconnect(all[0]);X.mid.disconnect(all[3]);all.forEach(function(x){x.disconnect();});};};
-}
-function tos(l){return !l.to?[]:[].concat(l.to);}     // what an effect loop works on: nothing listed means everything
-function recX(l,key){var m=RECFX.get(l);if(!m){m={};RECFX.set(l,m);}if(!m[key]){m[key]=fxNew();amount(m[key],l.amt===undefined?1:l.amt);}return m[key];}
-function recAll(l){var m=RECFX.get(l);return m?Object.keys(m).map(function(k){return m[k];}):[];}
-function liveX(key){if(!LIVEFX[key]){LIVEFX[key]=fxNew();amount(LIVEFX[key],AMT);}return LIVEFX[key];}
-// who goes through what: a loop, then effect loops made for it, then pads held on it. The beat and the whole mix work the same way
-function route(){
-  if(!MIX||!beatOut)return;var made=function(id){return J.loops.filter(function(l){return l&&l.k==='fx'&&(id==='all'?!tos(l).length:tos(l).indexOf(id)>=0);}).map(function(l){return recX(l,id);});};
-  var jobs=[[MIX,made('all').concat(J.loops.filter(function(l){return l&&l.k==='fx'&&l.mv;}).map(movesOf),ALL),MIXOUT],[beatOut,made('bt').concat(LIVEFX.bt||[]),drumOut]];
-  J.loops.forEach(function(l,i){if(l&&l.k!=='fx'&&E.gains[i])jobs.push([E.gains[i],made(l.id).concat(LIVEFX[l.id]||[]),loopBus(l)]);});
-  jobs=jobs.filter(function(j){var p=j[0]._via;return !p||p.length!==j[1].length||p.some(function(x,n){return x!==j[1][n];});});
-  var cut=function(n){if(n._to){n.disconnect(n._to);n._to=null;}},join=function(n,to){n.connect(to);n._to=to;};
-  jobs.forEach(function(j){cut(j[0]);(j[0]._via||[]).concat(j[1]).forEach(function(x){cut(x.end);});});
-  jobs.forEach(function(j){var n=j[0];j[1].forEach(function(x){join(n,x.inp);n=x.end;});join(n,j[2]);j[0]._via=j[1];});
-}
-function room(X){                                    // the big reverb is heavy, so it is only made when used
-  if(X.sp)return;if(!ROOM){
-    var sr=AC.sampleRate,n=Math.floor(sr*3);ROOM=AC.createBuffer(2,n,sr);
-    for(var h=0;h<2;h++){var d=ROOM.getChannelData(h),lp=0,pre=Math.floor(sr*(.018+h*.007));for(var i=pre;i<n;i++){var t=(i-pre)/sr,c=.75*Math.exp(-t*1.1)+.12;lp+=c*((Math.random()*2-1)-lp);d[i]=lp*Math.exp(-t*2.3);}}   // the highs fade first, as they do in a real hall
-  }
-  X.sp=AC.createConvolver();X.sp.buffer=ROOM;var g=AC.createGain();g.gain.value=SPACE;X.sIn.connect(X.sp);X.sp.connect(g);g.connect(X.mix);
-}
-var AMT=1,FILT=0,DIAL=null;
-function amount(X,v){var t=AC.currentTime;X.mix.gain.setTargetAtTime(v,t,.01);X.by.gain.setTargetAtTime(1-v,t,.01);}
-function setAmt(v){AMT=v;if(!AC)return;amount(ALL,v);Object.keys(LIVEFX).forEach(function(k){amount(LIVEFX[k],v);});}
-// the filter dial: left takes the top off, right takes the bottom out, middle leaves it alone
-function sweepNew(){var lp=AC.createBiquadFilter(),hp=AC.createBiquadFilter();lp.type='lowpass';hp.type='highpass';lp.frequency.value=20000;hp.frequency.value=10;lp.Q.value=hp.Q.value=.7;lp.connect(hp);return {inp:lp,end:hp};}
-function sweepTo(F,v,t,k){
-  var a=Math.abs(v)<.02?0:v,L=F.inp,H=F.end;k=k||.015;
-  L.frequency.setTargetAtTime(a<0?11000*Math.pow(180/11000,-a):20000,t,k);L.Q.setTargetAtTime(a<0?.7-a*4:.7,t,k);H.frequency.setTargetAtTime(a>0?60*Math.pow(6500/60,a):10,t,k);H.Q.setTargetAtTime(a>0?.7+a*4:.7,t,k);
-}
-function setFilt(v){
-  FILT=v;if(!AC)return;sweepTo(DIAL,v,AC.currentTime);
-  var r=E.rec;if(!r||r.done||!E.run||(r.k!=='fx'&&(r.ev.length||r.mv)))return;
-  var b=straight(beat())-r.from;r.f0=b<0?v:r.f0;if(b>=0&&b<r.to-r.from&&r.k==='fx'){r.mv=r.mv||[[0,r.f0||0]];var last=r.mv[r.mv.length-1];if(b-last[0]>.03)r.mv.push([+b.toFixed(3),v]);else last[1]=v;}
-}
-var MOVES=new WeakMap();
-function movesOf(l){var m=MOVES.get(l);if(!m){m=sweepNew();MOVES.set(l,m);}return m;}
-function moveAt(l,b){var x=mod(b-E.g-(l.ph||0),l.len),v=0;l.mv.forEach(function(m){if(m[0]<=x+1e-6)v=m[1];});return v;}
-function hiss(){if(!HISS){var n=AC.sampleRate*2;HISS=AC.createBuffer(1,n,AC.sampleRate);var d=HISS.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;}return HISS;}
-function ease(p,v,k,t){p.setTargetAtTime(v,t,k);}
-function rest(p,v,k,t){p.cancelScheduledValues(t);p.setTargetAtTime(v,t,k);}
-function catching(X,id,t){                           // repeat the slice just heard
-  ease(X.feed.gain,0,.002,t);ease(X.fb.gain,1,.002,t);ease(X.dry.gain,0,.003,t);ease(X.wet.gain,id==='buzz'?.6:1,.003,t);
-}
-// on at time t (beat x). d: how many beats it lasts, or nothing while a finger is still down. Played or recorded, it is the same sound
-function fxOn(X,id,t,x,d){
-  var spb=60/J.bpm,sr=AC.sampleRate;
-  if(ARM[id])armOn(X,id,t,x);
-  if(CATCH[id]){
-    armOff(X,t,true);X.pre.delayTime.setValueAtTime(LAG/sr,t);X.line.delayTime.setValueAtTime((Math.round(spb*CATCH[id]*sr)-LAG)/sr,t);
-    catching(X,id,x<CATCH[id]?t+CATCH[id]*spb:t);     // right at the start there is nothing to repeat yet, so let one slice through first
-  }
-  if(id==='muffle'){ease(X.muffle.frequency,380,.03,t);ease(X.muffle.Q,2,.03,t);}
-  if(id==='wobble'){
-    if(X.osc)try{X.osc.stop(t);}catch(e){}
-    var o=X.osc=AC.createOscillator(),g=AC.createGain();o.frequency.value=J.bpm/60*2;g.gain.value=2500;o.connect(g);g.connect(X.wobble.detune);o.start(t);X.wobble.frequency.setValueAtTime(2000,t);ease(X.wobble.Q,8,.03,t);ease(X.wup.gain,.8,.02,t);ease(X.wdry.gain,.25,.02,t);      // swings far enough up to let everything through once a turn, with a little of the plain sound under it, so nothing gets quieter
-  }
-  if(id==='thin'){radio(X);ease(X.thru.gain,0,.005,t);ease(X.rad.on.gain,LOUD.radio,.005,t);}
-  if(id==='rise'){                                   // the notes themselves climb an octave over four beats, the low end drains away and a rush of air climbs with them
-    var L=Math.min(RISE,d||RISE),k1=L/RISE,te=(d?timeOf(swung(x+L)):t+L*spb)-.006;if(te<t+.05)te=t+.05;
-    if(X.lift)X.lift(t);X.lift=climb(X,t,te,12*Math.pow(k1,.6));
-    X.rise.Q.setValueAtTime(3,t);X.rise.frequency.setValueAtTime(300,t);X.rise.frequency.exponentialRampToValueAtTime(300*Math.pow(8,k1),te);
-    if(X.air){try{X.air.stop(t);}catch(e){}X.air=null;}
-    if(!X.still){var a=X.air=AC.createBufferSource(),bp=AC.createBiquadFilter(),ag=X.airG=AC.createGain();a.buffer=hiss();a.loop=true;bp.type='bandpass';bp.Q.value=1.6;bp.frequency.setValueAtTime(1000,t);bp.frequency.exponentialRampToValueAtTime(1000*Math.pow(8,k1),te);
-      ag.gain.setValueAtTime(LOUD.air[0],t);ag.gain.exponentialRampToValueAtTime(LOUD.air[0]*Math.pow(LOUD.air[1]/LOUD.air[0],k1),te);a.connect(bp);bp.connect(ag);ag.connect(X.mix);a.start(t);}
-  }
-  if(id==='crunch'){crusher(X);ease(X.clean.gain,0,.005,t);ease(X.dirt.on.gain,LOUD.crunch,.005,t);}
-  if(id==='chop'&&!d)for(var i=0,b=Math.floor(x*4)/4;i<512;i++,b+=.25)ease(X.chop.gain,mod(Math.round(b*4),2)?0:1,.004,Math.max(t,timeOf(swung(b))));
-  if(id==='echo'){X.eD.delayTime.setValueAtTime(Math.min(1.9,spb*.75),t);ease(X.eIn.gain,1,.006,t);}
-  if(id==='space'){room(X);ease(X.sIn.gain,1,.02,t);ease(X.near.gain,.55,.03,t);}
-  if(id==='stop'){
-    var T=Math.min(2,spb*2),f=d?Math.min(1,d*spb/T):1,k=new Float32Array(65);for(i=0;i<65;i++)k[i]=Math.pow(i/64*f,2)*T/2;
-    X.tape.delayTime.setValueAtTime(0,t);X.tape.delayTime.setValueCurveAtTime(k,t+.001,T*f-.008);if(f===1)ease(X.mute.gain,0,T*.04,t+T*.86);
-  }
-}
-function fxOff(X,id,t){
-  if(ARM[id]){armOff(X,t);rest(X.dry.gain,1,.003,t);}
-  if(CATCH[id]){rest(X.feed.gain,1,.002,t);rest(X.fb.gain,0,.002,t);rest(X.dry.gain,1,.003,t);rest(X.wet.gain,0,.003,t);}
-  if(id==='muffle'){rest(X.muffle.frequency,20000,.02,t);rest(X.muffle.Q,.7,.02,t);}
-  if(id==='wobble'){if(X.osc){try{X.osc.stop(t);}catch(e){}X.osc=null;}rest(X.wobble.frequency,20000,.01,t);rest(X.wobble.Q,.7,.02,t);rest(X.wup.gain,1,.01,t);rest(X.wdry.gain,0,.01,t);}
-  if(id==='thin'&&X.rad){rest(X.thru.gain,1,.005,t);rest(X.rad.on.gain,0,.005,t);}
-  if(id==='rise'){if(X.lift){X.lift(t);X.lift=null;}rest(X.flat.gain,1,.004,t);rest(X.rise.frequency,10,.006,t);rest(X.rise.Q,.7,.006,t);if(X.air){try{rest(X.airG.gain,0,.012,t);X.air.stop(t+.08);}catch(e){}X.air=null;}}
-  if(id==='crunch'&&X.dirt){rest(X.clean.gain,1,.005,t);rest(X.dirt.on.gain,0,.005,t);}
-  if(id==='chop')rest(X.chop.gain,1,.004,t);
-  if(id==='echo')rest(X.eIn.gain,0,.006,t);
-  if(id==='space'){rest(X.sIn.gain,0,.02,t);rest(X.near.gain,1,.03,t);}
-  if(id==='stop'){X.tape.delayTime.cancelScheduledValues(t);X.tape.delayTime.setValueAtTime(0,t);rest(X.mute.gain,1,.004,t);}
-}
-function fxQuiet(X,t){FX.forEach(function(f){fxOff(X,f[0],t);});X.run=false;}
-function fxTouch(l){if(AC)recAll(l).forEach(function(X){if(X.run)fxQuiet(X,AC.currentTime);});}   // after an edit: settle, then pick up where it is
-function fxRest(){if(!AC)return;var t=AC.currentTime;fxQuiet(ALL,t);Object.keys(LIVEFX).forEach(function(k){fxQuiet(LIVEFX[k],t);});J.loops.forEach(function(l){if(!l)return;recAll(l).forEach(function(X){fxQuiet(X,t);});if(MOVES.has(l)&&movesOf(l).run){var F=movesOf(l);F.run=0;[F.inp,F.end].forEach(function(n){n.frequency.cancelScheduledValues(t);n.Q.cancelScheduledValues(t);});sweepTo(F,0,t);}});}
-function fxCovers(l,e,x){var p=mod(x-E.g-(l.ph||0)+1e-6,l.len);return e.on<l.len&&p>=e.on&&p<Math.min(e.off,l.len);}
-function fxLoop(l,a,b,T){
-  if(!l.on){recAll(l).forEach(function(X){if(X.run)fxQuiet(X,T(a));});if(MOVES.has(l)&&movesOf(l).run){movesOf(l).run=0;sweepTo(movesOf(l),0,T(a));}return;}
-  if(l.mv){var F=movesOf(l),o2=E.g+(l.ph||0);if(!F.run){F.run=1;sweepTo(F,moveAt(l,a),T(a));}l.mv.forEach(function(m){if(m[0]<l.len)each(a,b,l.len,o2+m[0],function(x){sweepTo(F,m[1],T(x));});});}
-  var to=tos(l);(to.length?to:['all']).forEach(function(key){var X=recX(l,key);X.still=/^l/.test(key)&&!J.loops.some(function(o){return o&&o.id===key&&o.on;});fxTurn(l,X,a,b,T);});   // a loop that is off stays silent, whatever its effects are doing
-}
-function fxTurn(l,X,a,b,T){                          // an effect loop's turn: each held stretch starts and ends exactly where it was played
-  var org=E.g+(l.ph||0),n=l.len,ev=l.ev.filter(function(e){return e.on<n;}),id=function(e){return FX[e.p][0];},D=function(e){return Math.min(e.off,n)-e.on;};
-  var join=function(e,x){var gone=mod(x-org+1e-6,n)-e.on;fxOn(X,id(e),T(x),x,Math.max(.05,D(e)-gone));};
-  if(!X.run){X.run=true;ev.forEach(function(e){if(fxCovers(l,e,a)&&mod(a-org+1e-6,n)-e.on>.01)join(e,a);});}
-  ev.forEach(function(e){if(D(e)<n-1e-6)each(a,b,n,org+e.on+D(e),function(x){
-    fxOff(X,id(e),T(x));
-    if(LINE[id(e)]){var o=ev.find(function(q){return q!==e&&LINE[id(q)]&&fxCovers(l,q,x)&&mod(x-org+1e-6,n)-q.on>.01;});if(o)join(o,x);}
-  });});
-  ev.forEach(function(e){each(a,b,n,org+e.on,function(x){fxOn(X,id(e),T(x),x,D(e));});});
-  if(ev.some(function(e){return id(e)==='chop';}))each(a,b,.25,0,function(x,k){if(ev.some(function(e){return id(e)==='chop'&&fxCovers(l,e,x);}))ease(X.chop.gain,mod(k,2)?0:1,.004,T(x));});
-}
-function fxRuns(ev,len){                             // tidy into whole half beats, joining stretches of the same effect that touch
-  var out=[];FX.forEach(function(f,p){
-    var c=[];ev.forEach(function(e){if(e.p===p)for(var s=Math.round(e.on*2);s<Math.round(Math.min(e.off,len)*2);s++)c[s]=1;});
-    for(var s=0;s<len*2;s++)if(c[s]&&!c[s-1]){for(var q=s;c[q];)q++;out.push({p:p,o:0,tone:null,on:s/2,off:q/2});}
-  });return out.sort(function(x,y){return x.on-y.on;});
-}
-function fxPress(p,ids){                             // finger down on an effect. ids: the loops it works on, or none for everything
-  getAC();if(!E.run){var L=J.loops.filter(function(l){return l&&ids.indexOf(l.id)>=0;});if(ids.indexOf('bt')>=0)J.btOn=true;if(L.length&&!L.some(function(l){return l.on;}))L.forEach(function(l){l.on=true;});start(0);}
-  var Xs=ids.length?ids.map(liveX):[ALL];if(ids.length)route();
-  var now=AC.currentTime+.003,b0=straight(beat(now)),r=E.rec,ev=null;Xs.forEach(function(X){fxOn(X,FX[p][0],now,b0);});
-  if(r&&!r.done&&!r.ev.length)r.k='fx';
-  if(r&&!r.done&&r.k!=='fx'&&App.other)App.other(r);
-  if(r&&!r.done&&r.k==='fx'&&b0<r.to){r.tgt=ids.slice();ev={p:p,on:Math.max(0,Math.min(r.to-r.from-.5,Math.round((b0-r.from)*2)/2)),off:null};r.ev.push(ev);}
-  return function(){                                 // both ends snap to the nearest half beat
-    var n2=AC.currentTime+.003,b1=E.run?straight(beat(n2)):E.stopB;Xs.forEach(function(X){fxOff(X,FX[p][0],n2);});
-    if(!ev||r.done)return;if(b1<r.from+.2&&b0<r.from-.3){r.ev.splice(r.ev.indexOf(ev),1);return;}
-    ev.off=Math.min(r.to-r.from,Math.max(ev.on+.5,Math.round((b1-r.from)*2)/2));
-  };
-}
-
-// one short sound through an effect, for choosing effects while everything is stopped. The track stays stopped.
-// it borrows the first sound of a loop the effect is for, so you hear it on your own music
-function fxTry(p,l){
-  getAC();route();if(fxTry.end)fxTry.end();
-  var id=FX[p][0],to=tos(l),spb=60/J.bpm,T=Math.min(1.7,spb*2),t=AC.currentTime+.02,ls=J.loops.filter(function(o){return o&&o.k!=='fx'&&o.ev.length&&(!to.length||to.indexOf(o.id)>=0);}),
-    src=['chord','melody','sample','drum'].map(function(k){return ls.find(function(o){return o.k===k;});}).filter(Boolean)[0],beatOnly=!src&&to.indexOf('bt')>=0,e=src&&src.ev.slice().sort(function(a,b){return a.on-b.on;})[0],k=src?src.k:beatOnly?'drum':'chord';
-  amount(ALL,l.amt===undefined?1:l.amt);fxOn(ALL,id,t,0);
-  if(id==='chop'){var X=ALL;X.chop.gain.cancelScheduledValues(t);for(var i=0;i*spb/4<T;i++)ease(X.chop.gain,i%2?0:1,.004,t+i*spb/4);}
-  if(k==='drum')[0,1,2,3].forEach(function(n){if(n*spb/2<T-.1)soundOn('drum',e?e.p:n%2,0,null,t+n*spb/2);});
-  else{var tn=k==='sample'?null:e?e.tone||J.tones[k]:J.tones.chord,n=soundOn(k,e?e.p:0,e?e.o||0:0,tn,t,null,null,0,e&&e.h);if(k!=='sample')soundOff(n,t+T-.05,tn);}
-  fxOff(ALL,id,t+T);var done=function(){clearTimeout(tm);fxTry.end=null;fxOff(ALL,id,AC.currentTime);amount(ALL,AMT);},tm=setTimeout(done,(T+(id==='echo'||id==='space'?1.6:.1))*1000);fxTry.end=done;
 }
 
 // ---- steps helpers: spread hits as evenly as they will go, or slide them round ----
@@ -2603,7 +2412,430 @@ function takeStart(){
   m.start(500);return true;
 }
 
-// ---- Pads Loop Lab, version 1.2.1 ----
+
+// ---- effects. Hold a pad and you hear it while you hold. Record it, and it is a loop like any other: ----
+// ---- the same effects come round at the same moments, and it can be switched on and off, moved and edited ----
+// They sit after the sounds are made, so timing and recording never change.
+// A pad holds one effect and how it is set: {id, name, set}. Only what differs from the usual setting is kept, so an untouched pad is just its id
+var FXN={'0.063':'\u00B9\u2044\u2081\u2086','0.083':'\u00B9\u2044\u2081\u2082','0.125':'\u215B','0.167':'\u2159','0.250':'\u00BC','0.333':'\u2153','0.500':'\u00BD','0.667':'\u2154','0.750':'\u00BE','1.500':'1\u00BD','0.042':'\u00B9\u2044\u2082\u2084','0.031':'\u00B9\u2044\u2083\u2082'};
+function fxNum(v){return FXN[v.toFixed(3)]||String(+v.toFixed(2));}
+function sayBeats(v){return fxNum(v)+(v>1?' beats':' beat');}
+function sayRate(v){return v>=1?fxNum(v)+' a beat':'every '+fxNum(1/v);}
+function sayStep(v){return v?(v>0?'+':'\u2212')+Math.abs(v):'0';}
+function sayTone(v){return Math.abs(v)<.02?'Off':(v<0?'\u2212':'+')+Math.round(Math.abs(v)*100)+'%';}
+var K3=1/3,K6=1/6;
+function kP(k,l,d,lo,hi){return {k:k,l:l,min:lo||0,max:hi===undefined?1:hi,d:d,st:.01};}                                    // a plain amount
+function kL(k,l,list,d,say){return {k:k,l:l,list:list,d:d,say:say||sayBeats};}                                              // one of a few set choices
+function kS(k,l,lo,hi,d){return {k:k,l:l,min:lo,max:hi,d:d,st:1,say:sayStep};}                                               // steps up or down
+var kT={k:'tone',l:'Tone',min:-1,max:1,d:0,st:.02,say:sayTone},kA=kP('amt','Amount',1);
+var CHOPS=[['Even',2,[0]],['Gallop',4,[0,2,3]],['Skip',8,[0,3,6]],['Off beat',2,[1]],['Clave',16,[0,3,6,10,12]]];           // name, how many cells before it comes round, where the hits land
+// what each effect is called, its colour, the family it belongs to (two of one family take turns) and its dials
+var FXD={
+  repeat:{n:'Repeat',c:2,g:'line',k:[kL('len','Length',[.25,K3,.5,.75,1,1.5,2],1),kP('fade','Fade',0),kT,kA]},
+  stutter:{n:'Stutter',c:3,g:'line',k:[kL('len','Length',[.125,K6,.25,K3,.5],.25),kP('fade','Fade',0),kT,kA]},
+  back:{n:'Reverse',c:0,g:'line',k:[kL('len','Length',[.5,1,2],1),kL('rate','Speed',[.5,1,1.5,2],1,function(v){return fxNum(v)+'\u00D7';}),kT,kA]},
+  scratch:{n:'Scratch',c:9,g:'line',k:[kL('len','Length',[.5,1,2],1),kP('deep','Reach',.5,.2),kT,kA]},
+  chop:{n:'Chop',c:10,k:[kL('pat','Pattern',[0,1,2,3,4],0,function(v){return CHOPS[v][0];}),kL('rate','Speed',[1,1.5,2,3,4,8],2,sayRate),kP('len','Length',.5,.1,.9),kA]},
+  pump:{n:'Pump',c:4,k:[kL('rate','Speed',[.5,1,2,4],1,sayRate),kP('deep','Depth',.85),kP('back','Bounce',.5)],hear:4},
+  stop:{n:'Tape stop',c:8,k:[kL('len','Time',[.5,1,2,3,4],2),kP('dark','Darken',0)]},
+  vinyl:{n:'Old record',c:5,k:[kP('warp','Warp',.5),kP('pops','Crackle',.5),kP('hiss','Hiss',.3),kP('dull','Worn',.5)],hear:4},
+  half:{n:'Half speed',c:7,g:'line',k:[kL('len','Length',[1,2,4],2),kL('rate','Speed',[.25,.5,.75],.5,function(v){return fxNum(v)+'\u00D7';}),kT,kA],hear:4},
+  twice:{n:'Double speed',c:10,g:'line',k:[kL('len','Length',[.5,1,2],1),kL('rate','Speed',[1.5,2,3,4],2,function(v){return fxNum(v)+'\u00D7';}),kT,kA],hear:4},
+  rise:{n:'Rise',c:4,g:'lift',k:[kS('st','Height',1,24,12),kL('len','Time',[1,2,4,8],4),kP('air','Air',.5),kP('thin','Thin',.5)],hear:4},
+  fall:{n:'Fall',c:1,g:'lift',k:[kS('st','Drop',1,24,12),kL('len','Time',[1,2,4,8],2),kP('dark','Darken',.4),kA],hear:3},
+  chip:{n:'Chipmunk',c:3,g:'lift',k:[kS('st','Pitch',1,24,12),kP('slide','Slide',0),kT,kA]},
+  deep:{n:'Giant',c:6,g:'lift',k:[kS('st','Pitch',-24,-1,-12),kP('slide','Slide',0),kT,kA]},
+  sea:{n:'Seasick',c:9,k:[kL('rate','Speed',[.25,.5,1,2,4,6],1,sayRate),kP('deep','Depth',.5),kA]},
+  robot:{n:'Robot',c:11,k:[kS('st','Pitch',0,36,12),kP('grit','Grit',.3),kT,kA]},
+  wobble:{n:'Wobble',c:6,k:[kL('rate','Speed',[.25,.5,1,2,3,4,6,8],2,sayRate),kP('deep','Depth',.7),kP('growl','Growl',.5),kA]},
+  talk:{n:'Talk',c:4,k:[kL('rate','Speed',[.25,.5,1,2,3,4],1,sayRate),kP('voice','Voice',0,-1),kP('mouth','Mouth',.6),kA]},
+  jet:{n:'Jet',c:1,k:[kL('rate','Speed',[.125,.25,.5,1,2],.5,sayRate),kP('deep','Depth',.7),kP('ring','Ring',.7),kA],hear:4},
+  fuzz:{n:'Fuzz',c:0,k:[kP('drive','Drive',.6),kP('fizz','Fizz',.5),kT,kA]},
+  crunch:{n:'Crunch',c:1,k:[kL('bits','Levels',[33,17,9,7,5,3],5,function(v){return String(v);}),kL('rate','Rate',[8000,6000,4000,2700,1800,1000],2700,function(v){return v/1000+'k';}),kT,kA]},
+  thin:{n:'Radio',c:7,k:[kP('tune','Tune',.5),kP('drive','Drive',.5),kP('hiss','Static',0),kA]},
+  muffle:{n:'Muffle',c:9,k:[kP('deep','Depth',.7),kP('ring','Ring',.2),kP('drift','Drift',0)]},
+  buzz:{n:'Buzz',c:0,g:'line',k:[kL('len','Length',[.125,.0833333,.0625,.0416667,.03125],.125),kP('fade','Fade',0),kT,kA]},
+  echo:{n:'Echo',c:5,k:[kL('len','Time',[.25,K3,.5,.75,1,1.5],.75),kP('again','Repeats',.62,0,.92),kT,kA]},
+  bounce:{n:'Bounce',c:2,k:[kL('len','Time',[.25,K3,.5,.75,1],.5),kP('again','Repeats',.6,0,.92),kT,kA]},
+  space:{n:'Space',c:11,g:'room',k:[kP('size','Size',.5),kP('far','Distance',.45),kT,kA]},
+  shimmer:{n:'Shimmer',c:3,g:'room',k:[kP('size','Size',.6),kP('shine','Shine',.7),kP('far','Distance',.4),kA],hear:4}
+};
+var FXSHELF=[['Rhythm','repeat stutter chop pump'],['Tape','back scratch stop vinyl'],['Speed and pitch','half twice rise fall chip deep sea robot'],['Tone','wobble talk jet fuzz crunch thin muffle buzz'],['Space','echo bounce space shimmer']].map(function(g){return [g[0],g[1].split(' ')];});
+var FX7='repeat stutter back scratch half stop rise wobble chop crunch echo space buzz muffle thin'.split(' ');             // the pads of tracks made before you could choose them
+var FXWAS=[0,1,12,13,14,6,7,8,9,10,11,5];            // and of the ones before that
+function fxPads0(){return 'repeat stutter back scratch stop rise wobble chop crunch echo space'.split(' ').map(function(id){return {id:id};}).concat([null]);}
+function fxAt(p){return p>=100?(J.fxb||[])[p-100]:J.fxp[p];}
+function fxName(f){return f?f.name||FXD[f.id].n:'Effect';}
+function fxSet(f){var o={};FXD[f.id].k.forEach(function(k){o[k.k]=k.d;});if(f.set)for(var k in f.set)if(k in o)o[k]=f.set[k];return o;}
+function fxFam(id){return FXD[id].g||id;}
+function fxPut(i,f){                                 // a new effect on a pad. Loops already using this pad hold on to the old one, as they do with samples
+  var old=J.fxp[i];J.fxp[i]=f;if(!old)return;J.fxb=J.fxb||[];var n=-1;
+  J.loops.forEach(function(l){if(l&&l.k==='fx')l.ev.forEach(function(e){if(e.p===i){if(n<0){n=J.fxb.length;J.fxb.push(old);}e.p=100+n;}});});
+}
+function fxChosen(j){                                // a track from before you could choose: its effects find their new pads, and any that have left the pads are kept for the loops that use them
+  j.fxp=fxPads0();j.fxb=[];var to={},find=function(id){
+    if(to[id]!==undefined)return to[id];var i=j.fxp.findIndex(function(f){return f&&f.id===id;});if(i<0&&FXSHELF.some(function(g){return g[1].indexOf(id)>=0;})&&(i=j.fxp.indexOf(null))>=0)j.fxp[i]={id:id};
+    if(i<0)i=99+j.fxb.push({id:id});return to[id]=i;};
+  j.loops.forEach(function(l){if(l&&l.k==='fx')l.ev.forEach(function(e){e.p=find(FX7[e.p]||'repeat');});});
+}
+
+// Reverse, Scratch, Half speed and Double speed: the music just heard is on a loop of tape, and this moves the playhead along it. Each time round it catches up with the present
+function armOff(X,t,now){
+  var A=X.arm;if(!A)return;X.arm=null;if(now){A.g.gain.cancelScheduledValues(t);A.g.gain.setValueAtTime(0,t);A.p.gain.cancelScheduledValues(t);A.p.gain.setValueAtTime(0,t);}else rest(A.g.gain,0,.003,t);
+  A.s.forEach(function(s){try{s.stop(t+.03);}catch(e){}});A.s[0].onended=function(){A.p.disconnect();A.g.disconnect();};
+}
+var REELS={},ARMS={back:1,scratch:1,half:1,twice:1};
+function armLen(id,s){                               // how many beats it goes over at a time. Very slow tracks get a shorter piece, so it always fits on the tape
+  var n=s.len,spb=60/J.bpm,far=id==='back'?1+s.rate:id==='twice'?2:1;while(far*n*spb>3.9)n/=2;return n;
+}
+function reel(id,s){                                 // how far behind the playhead is, moment by moment, and a tiny dip where it jumps
+  var sr=AC.sampleRate,spb=60/J.bpm,b=armLen(id,s),n=Math.round(b*spb*sr),k=[id,n,s.rate,s.deep,sr].join('/');if(REELS[k])return REELS[k];
+  var p=AC.createBuffer(1,n,sr),g=AC.createBuffer(1,n,sr),P=p.getChannelData(0),W=g.getChannelData(0),f=.004*sr,A=.72*(s.deep||0)*spb*b,r=s.rate,L=n/r,D=n/sr;
+  for(var i=0;i<n;i++){
+    var q=i/sr,u=i/n;W[i]=Math.min(1,i/f,(n-i)/f);
+    if(id==='back')P[i]=(1+r)*q;else if(id==='half')P[i]=q*(1-r);
+    else if(id==='twice'){var j=Math.floor(i/L+1e-9),at=i-j*L;P[i]=D+j*D-(r-1)*q;W[i]=Math.max(0,Math.min(1,at/f,(Math.min(n,(j+1)*L)-i)/f));}      // the last few beats, played through as often as they now fit
+    else{var c=u<.5?[0,.5,1]:u<.75?[.5,.25,.62]:[.75,.25,.62];P[i]=q+A-A*c[2]*(1-Math.cos(2*Math.PI*(u-c[0])/c[1]))/2;}      // a long push and pull, then two short ones
+  }
+  var ks=Object.keys(REELS);if(ks.length>12)delete REELS[ks[0]];return REELS[k]={p:p,g:g};
+}
+function armOn(X,id,s,t,x){
+  armOff(X,t,true);var R=reel(id,s),spb=60/J.bpm,o=Math.round(x*2)/2,ph=Math.max(0,x-o)*spb,go=t,A={p:AC.createGain(),g:AC.createGain(),s:[AC.createBufferSource(),AC.createBufferSource()]},need=armLen(id,s)*(id==='back'?s.rate:1);
+  if(id!=='half'&&x<need){go=t+(need-x)*spb;ph=0;}   // at the very start there is nothing to play back yet, so let some through first
+  A.s[0].buffer=R.p;A.s[1].buffer=R.g;A.s[0].connect(A.p);A.s[1].connect(A.g);A.p.connect(X.line.delayTime);A.g.connect(X.wet.gain);A.g.gain.value=s.amt;
+  X.pre.delayTime.setValueAtTime(0,t);X.line.delayTime.setValueAtTime(0,t);X.fb.gain.setValueAtTime(0,t);if(X.caught){X.caught=0;ease(X.feed.gain,1,.002,t);ease(X.wet.gain,0,.002,t);}ease(X.dry.gain,1-s.amt,.003,go);A.s.forEach(function(q){q.loop=true;q.start(go,ph);});X.arm=A;
+}
+var MIX=null,MIXOUT=null,ALL=null,ROOMS={},HISS=null,POPS=null,SPACE=3.4,RECFX=new WeakMap(),LIVEFX={};
+// some browsers add a hair of delay every time a sound goes round a repeat. Measure it once, then take it off, so repeats stay dead on the beat
+var LAG=0;
+function findLag(){
+  if(findLag.done||!window.OfflineAudioContext)return;findLag.done=1;
+  try{var sr=AC.sampleRate,D=1024,o=new OfflineAudioContext(1,D*3,sr),b=o.createBuffer(1,1,sr);b.getChannelData(0)[0]=1;var n=o.createBufferSource();n.buffer=b;var d=o.createDelay(1);d.delayTime.value=D/sr;var g=o.createGain();n.connect(d);d.connect(g);g.connect(d);d.connect(o.destination);n.start();
+    o.startRendering().then(function(r){var c=r.getChannelData(0),i=D+200;while(i<c.length&&Math.abs(c[i])<.3)i++;if(i<c.length)LAG=Math.max(0,Math.min(512,i-2*D));});}catch(e){}
+}
+function aGain(v){var n=AC.createGain();n.gain.value=v;return n;}
+function aFilt(t,f,q,g){var n=AC.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q===undefined?.7:q;if(g)n.gain.value=g;return n;}
+function chain(){for(var i=1;i<arguments.length;i++)arguments[i-1].connect(arguments[i]);return arguments[arguments.length-1];}
+var STAGES=['sea','fuzz','robot','talk','jet','vinyl'];
+function seat(X,id){                                 // some effects only join the line when first used, always in the same order. The plain sound walks past them through dry
+  if(X.at[id])return X.at[id];var S=X.at[id]={i:aGain(1),dry:aGain(1),o:aGain(1)},n=STAGES.indexOf(id),was=STAGES.filter(function(q,k){return k<n&&X.at[q];}).pop(),then=STAGES.find(function(q,k){return k>n&&X.at[q];}),a=was?X.at[was].o:X.post,z=then?X.at[then].i:X.chop;
+  a.disconnect(z);chain(a,S.i,S.dry,S.o,z);return S;
+}
+function fxNew(){                                    // one set of effects, all resting. inp goes in, end comes out
+  findLag();
+  var G=aGain,F=aFilt;
+  var X={inp:G(1),dry:G(1),feed:G(1),pre:AC.createDelay(1),line:AC.createDelay(4),fb:G(0),wet:G(0),tape:AC.createDelay(4),mute:G(1),muffle:F('lowpass',20000),wobble:F('lowpass',20000),wup:G(1),wdry:G(0),thru:G(1),mid:G(1),flat:G(1),rise:F('highpass',10),
+    clean:G(1),post:G(1),chop:G(1),pump:G(1),eIn:G(0),eD:AC.createDelay(2),eF:G(.62),sIn:G(0),near:G(1),mix:G(1),by:G(0),end:G(1),at:{},used:{}};X.mix.connect(X.end);X.inp.connect(X.by);X.by.connect(X.end);
+  X.inp.connect(X.dry);X.inp.connect(X.feed);X.feed.connect(X.pre);X.pre.connect(X.line);X.line.connect(X.fb);X.fb.connect(X.line);X.line.connect(X.wet);
+  X.dry.connect(X.tape);X.wet.connect(X.tape);X.tape.connect(X.mute);X.mute.connect(X.muffle);X.muffle.connect(X.wobble);X.wobble.connect(X.wup);X.wup.connect(X.thru);X.muffle.connect(X.wdry);X.wdry.connect(X.thru);X.thru.connect(X.mid);X.mid.connect(X.flat);X.flat.connect(X.rise);
+  X.rise.connect(X.clean);X.clean.connect(X.post);
+  chain(X.post,X.chop,X.pump,X.near,X.mix);
+  X.pump.connect(X.eIn);X.eIn.connect(X.eD);X.eD.connect(X.eF);X.eF.connect(X.eD);X.eD.connect(X.mix);X.pump.connect(X.sIn);
+  return X;
+}
+function ease(p,v,k,t){p.setTargetAtTime(v,t,k);}
+function rest(p,v,k,t){p.cancelScheduledValues(t);p.setTargetAtTime(v,t,k);}
+function tos(l){return !l.to?[]:[].concat(l.to);}     // what an effect loop works on: nothing listed means everything
+function recX(l,key){var m=RECFX.get(l);if(!m){m={};RECFX.set(l,m);}if(!m[key]){m[key]=fxNew();amount(m[key],l.amt===undefined?1:l.amt);}return m[key];}
+function recAll(l){var m=RECFX.get(l);return m?Object.keys(m).map(function(k){return m[k];}):[];}
+function liveX(key){if(!LIVEFX[key]){LIVEFX[key]=fxNew();amount(LIVEFX[key],AMT);}return LIVEFX[key];}
+// who goes through what: a loop, then effect loops made for it, then pads held on it. The beat and the whole mix work the same way
+function route(){
+  if(!MIX||!beatOut)return;var made=function(id){return J.loops.filter(function(l){return l&&l.k==='fx'&&(id==='all'?!tos(l).length:tos(l).indexOf(id)>=0);}).map(function(l){return recX(l,id);});};
+  var jobs=[[MIX,made('all').concat(J.loops.filter(function(l){return l&&l.k==='fx'&&l.mv;}).map(movesOf),ALL),MIXOUT],[beatOut,made('bt').concat(LIVEFX.bt||[]),drumOut]];
+  J.loops.forEach(function(l,i){if(l&&l.k!=='fx'&&E.gains[i])jobs.push([E.gains[i],made(l.id).concat(LIVEFX[l.id]||[]),loopBus(l)]);});
+  jobs=jobs.filter(function(j){var p=j[0]._via;return !p||p.length!==j[1].length||p.some(function(x,n){return x!==j[1][n];});});
+  var cut=function(n){if(n._to){n.disconnect(n._to);n._to=null;}},join=function(n,to){n.connect(to);n._to=to;};
+  jobs.forEach(function(j){cut(j[0]);(j[0]._via||[]).concat(j[1]).forEach(function(x){cut(x.end);});});
+  jobs.forEach(function(j){var n=j[0];j[1].forEach(function(x){join(n,x.inp);n=x.end;});join(n,j[2]);j[0]._via=j[1];});
+}
+var AMT=1,FILT=0,DIAL=null;
+function amount(X,v){var t=AC.currentTime;X.mix.gain.setTargetAtTime(v,t,.01);X.by.gain.setTargetAtTime(1-v,t,.01);}
+function setAmt(v){AMT=v;if(!AC)return;amount(ALL,v);Object.keys(LIVEFX).forEach(function(k){amount(LIVEFX[k],v);});}
+// the filter dial: left takes the top off, right takes the bottom out, middle leaves it alone
+function sweepNew(){var lp=AC.createBiquadFilter(),hp=AC.createBiquadFilter();lp.type='lowpass';hp.type='highpass';lp.frequency.value=20000;hp.frequency.value=10;lp.Q.value=hp.Q.value=.7;lp.connect(hp);return {inp:lp,end:hp};}
+function sweepTo(F,v,t,k){
+  var a=Math.abs(v)<.02?0:v,L=F.inp,H=F.end;k=k||.015;
+  L.frequency.setTargetAtTime(a<0?11000*Math.pow(180/11000,-a):20000,t,k);L.Q.setTargetAtTime(a<0?.7-a*4:.7,t,k);H.frequency.setTargetAtTime(a>0?60*Math.pow(6500/60,a):10,t,k);H.Q.setTargetAtTime(a>0?.7+a*4:.7,t,k);
+}
+function setFilt(v){
+  FILT=v;if(!AC)return;sweepTo(DIAL,v,AC.currentTime);
+  var r=E.rec;if(!r||r.done||!E.run||(r.k!=='fx'&&(r.ev.length||r.mv)))return;
+  var b=straight(beat())-r.from;r.f0=b<0?v:r.f0;if(b>=0&&b<r.to-r.from&&r.k==='fx'){r.mv=r.mv||[[0,r.f0||0]];var last=r.mv[r.mv.length-1];if(b-last[0]>.03)r.mv.push([+b.toFixed(3),v]);else last[1]=v;}
+}
+var MOVES=new WeakMap();
+function movesOf(l){var m=MOVES.get(l);if(!m){m=sweepNew();MOVES.set(l,m);}return m;}
+function moveAt(l,b){var x=mod(b-E.g-(l.ph||0),l.len),v=0;l.mv.forEach(function(m){if(m[0]<=x+1e-6)v=m[1];});return v;}
+// a tone control on the way from a to b, only there once it has been asked for
+function between(X,key,a,b,v,t){
+  if(!X[key]){if(Math.abs(v)<.02)return;X[key]=sweepNew();a.disconnect(b);a.connect(X[key].inp);X[key].end.connect(b);}
+  mild(X[key],v,t);
+}
+function mild(F,v,t){v=Math.abs(v)<.02?0:v;ease(F.inp.frequency,v<0?9000*Math.pow(.09,-v):20000,.004,t);ease(F.end.frequency,v>0?120*Math.pow(10,v):10,.004,t);F.inp.Q.setValueAtTime(-3,t);F.end.Q.setValueAtTime(-3,t);}     // no ring, so it is safe inside an echo too
+// a few of the heavier parts are made to a setting. The last ones used are kept, so two pads with different settings can take turns
+function keyed(X,name,key,make){
+  var L=X[name]=X[name]||[],m=L.find(function(q){return q.key===key;});if(m){L.splice(L.indexOf(m),1);L.push(m);return m;}
+  while(L.length>2){L.shift().kill();}m=make();m.key=key;L.push(m);return m;
+}
+// Radio, Crunch and the like swap the sound for a remade one. Each is only built when first used
+function follow(from,out){                         // keep the remade sound as loud as the real one was, moment by moment
+  var a=AC.createWaveShaper(),lp=AC.createBiquadFilter(),v=AC.createGain();a.curve=follow.c||(follow.c=new Float32Array(1025).map(function(_,i){return Math.abs(i-512)/512;}));lp.type='lowpass';lp.frequency.value=45;lp.Q.value=.5;v.gain.value=0;
+  from.connect(a);a.connect(lp);lp.connect(v.gain);var g=AC.createGain();g.gain.value=0;v.connect(g);g.connect(out);return {inp:v,on:g,cut:function(){try{from.disconnect(a);}catch(e){}g.disconnect();}};
+}
+function curve(steps,drive){return new Float32Array(4097).map(function(_,i){var y=Math.tanh((i-2048)/2048*drive);return steps?Math.round(y*steps)/steps:y;});}
+function radio(X,s){                                 // a tiny speaker: no bottom, no sparkle, a honk in the middle, pushed a bit too hard
+  return keyed(X,'rads',[s.tune,s.drive].join(),function(){
+    var m=Math.pow(2,(s.tune-.5)*2.4),sh=AC.createWaveShaper(),h=aFilt('highpass',1000*m,.9),z=aFilt('lowpass',2300*m,.9),r=follow(X.wobble,X.mid);sh.curve=curve(0,100*Math.pow(10,(s.drive-.5)*2));
+    chain(X.wobble,h,aFilt('highpass',1000*m,.9),sh,aFilt('peaking',1700*m,2.2,16),aFilt('lowpass',2300*m,1.2),z,r.inp);r.kill=function(){X.wobble.disconnect(h);r.cut();};return r;});
+}
+function crusher(X,s){                               // an old game console: a handful of volume steps, and only every so many samples kept
+  return keyed(X,'dirts',[s.bits,s.rate].join(),function(){
+    var sr=AC.sampleRate,N=Math.round(sr/s.rate),st=(s.bits-1)/2,sh=AC.createWaveShaper(),hold=aGain(0),lp=aFilt('lowpass',Math.max(6000,s.rate*1.2)),k=AC.createBuffer(1,N*64,sr),d=k.getChannelData(0),q=AC.createBufferSource(),r=follow(X.rise,X.post);
+    sh.curve=curve(st,st>2?Math.max(9,48/st):24);for(var i=0;i<d.length;i+=N)d[i]=N;q.buffer=k;q.loop=true;q.connect(hold.gain);q.start(0);
+    chain(X.rise,sh,hold,lp,r.inp);r.lp=lp;r.kill=function(){try{q.stop();}catch(e){}X.rise.disconnect(sh);r.cut();};return r;});
+}
+// read the sound back faster or slower, from two taps that take turns so the join is never heard. c: how far each tap travels, up for higher, down for lower
+var TAPS=null,WIN=.08,LOUD={radio:.52,crunch:.6,air:[.09,.42],fuzz:2.4,robot:1.25,talk:4.6,jet:.78,chip:1.12,deep:1.3};
+function taps(from,to,t,te,c,mid){
+  var sr=AC.sampleRate,n=Math.round(WIN*sr),i,all=[],src=[],out=aGain(0),low=c[c.length-1]<0,one=c.length===1;
+  if(!TAPS||TAPS.sr!==sr){TAPS={sr:sr,saw:AC.createBuffer(1,n,sr),win:AC.createBuffer(1,n,sr)};var a=TAPS.saw.getChannelData(0),w=TAPS.win.getChannelData(0);for(i=0;i<n;i++){a[i]=1-i/n;w[i]=.5-.5*Math.cos(2*Math.PI*i/n);}}
+  var bend=function(p,v){if(one)p.setValueAtTime(v[0],t);else p.setValueCurveAtTime(v,t+.001,Math.max(.02,te-t-.004));},neg=low?new Float32Array(c).map(function(v){return -v;}):null;
+  [0,.5].forEach(function(o){
+    var D=AC.createDelay(.5),g=aGain(0),dg=aGain(0),s=AC.createBufferSource(),v=AC.createBufferSource();D.delayTime.value=0;s.buffer=TAPS.saw;v.buffer=TAPS.win;s.loop=v.loop=true;
+    dg.gain.setValueAtTime(0,t);bend(dg.gain,c);if(low){D.delayTime.setValueAtTime(0,t);bend(D.delayTime,neg);}s.connect(dg);dg.connect(D.delayTime);v.connect(g.gain);from.connect(D);D.connect(g);g.connect(out);s.start(t,o*WIN);v.start(t,o*WIN);src.push(s,v);all.push(D,g,dg);
+  });
+  var end=out;(mid||[]).forEach(function(m){end.connect(m.inp||m);end=m.end||m;all.push(m.inp||m,end);});end.connect(to);all.push(out);
+  return {out:out,stop:function(q){rest(out.gain,0,.004,q);src.forEach(function(s){try{s.stop(q+.05);}catch(e){}});src[0].onended=function(){from.disconnect(all[0]);from.disconnect(all[3]);all.forEach(function(x){x.disconnect();});};}};
+}
+function climbTo(X,t,te,top,lv,flat,mid){               // everything climbs, or sinks
+  var c=new Float32Array(33);for(var i=0;i<33;i++)c[i]=(Math.pow(2,top*Math.pow(i/32,.6)/12)-1)*WIN;climbOff(X,t);X.up=taps(X.mid,X.rise,t,te,c,mid);ease(X.up.out.gain,lv,.004,t);ease(X.flat.gain,flat,.004,t);
+}
+function climbOff(X,t){if(X.up){X.up.stop(t);X.up=null;}}
+function slideTo(X,s,t,x,d,T,lv){                      // a set distance up or down, sliding there first if asked
+  var v=(Math.pow(2,s.st/12)-1)*WIN,c=new Float32Array(33),te=s.slide>.02?t+s.slide*2*60/J.bpm:0,F=null;climbOff(X,t);if(te)for(var i=0;i<33;i++)c[i]=(Math.pow(2,s.st*i/32/12)-1)*WIN;
+  if(Math.abs(s.tone)>=.02){F=sweepNew();mild(F,s.tone,t);}
+  X.up=taps(X.mid,X.rise,t,te,te?c:new Float32Array([v]),F?[F]:null);ease(X.up.out.gain,lv*s.amt,.004,t);ease(X.flat.gain,1-s.amt,.004,t);
+}
+// the big reverb is heavy, so each size is only made when used
+function hallOf(size){
+  var sr=AC.sampleRate,z=Math.pow(2,(size-.5)*3),k=z.toFixed(2)+'/'+sr;if(ROOMS[k])return ROOMS[k];
+  var n=Math.floor(sr*Math.min(4.5,3*z)),b=AC.createBuffer(2,n,sr);
+  for(var h=0;h<2;h++){var d=b.getChannelData(h),lp=0,pre=Math.floor(sr*(.018+h*.007));for(var i=pre;i<n;i++){var t=(i-pre)/sr/z,c=.75*Math.exp(-t*1.1)+.12;lp+=c*((Math.random()*2-1)-lp);d[i]=lp*Math.exp(-t*2.3)*Math.min(1,(n-i)/(sr*.05));}}   // the highs fade first, as they do in a real hall
+  var ks=Object.keys(ROOMS);if(ks.length>4)delete ROOMS[ks[0]];return ROOMS[k]=b;
+}
+function room(X,name,size,from){
+  return keyed(X,name,size.toFixed(2),function(){var c=AC.createConvolver(),i=aGain(0),o=aGain(SPACE);c.buffer=hallOf(size);chain(from,i,c,o,X.mix);return {i:i,o:o,kill:function(){from.disconnect(i);o.disconnect();}};});
+}
+function only(L,r,t){L.forEach(function(q){if(q!==r)ease(q.i.gain,0,.02,t);});r.i.gain.setValueAtTime(1,t);}
+function hiss(){if(!HISS){var n=AC.sampleRate*2;HISS=AC.createBuffer(1,n,AC.sampleRate);var d=HISS.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;}return HISS;}
+function pops(){                                     // the dust on an old record: a few seconds of small clicks, now and then a bigger one
+  if(!POPS){var sr=AC.sampleRate,n=Math.round(sr*3.7),i,j;POPS=AC.createBuffer(2,n,sr);for(j=0;j<70;j++){var at=Math.floor(Math.random()*(n-400)),v=.12+.88*Math.pow(Math.random(),5),w=6+Math.random()*30,s=Math.random()<.5?-1:1,pan=.35+Math.random()*.65,side=j%2;for(i=0;i<300;i++){var y=s*v*Math.exp(-i/w)*Math.cos(i*.9);POPS.getChannelData(side)[at+i]+=y;POPS.getChannelData(1-side)[at+i]+=y*pan;}}}
+  return POPS;
+}
+// a slow wave that leans on something, from the moment an effect starts
+function sway(X,key,type,hz,to,by,t){swayOff(X,key,t);var o=AC.createOscillator(),g=aGain(by);o.type=type;o.frequency.value=hz;o.connect(g);(to.length?to:[to]).forEach(function(p){g.connect(p);});o.start(t);X[key]=o;}
+function swayOff(X,key,t){if(X[key]){try{X[key].stop(t);}catch(e){}X[key]=null;}}
+function noise(X,key,buf,lv,to,t,filt){noiseOff(X,key,t);if(lv<=0||X.still)return;var s=AC.createBufferSource(),g=aGain(0),n=s;s.buffer=buf;s.loop=true;(filt||[]).forEach(function(f){n.connect(f);n=f;});n.connect(g);g.connect(to);g.gain.setTargetAtTime(lv,t,.02);s.start(t,Math.random());X[key]={s:s,g:g};}
+function noiseOff(X,key,t){if(X[key]){try{rest(X[key].g.gain,0,.012,t);X[key].s.stop(t+.08);}catch(e){}X[key]=null;}}
+function plainOut(X,id,v,t){ease(X.at[id].dry.gain,v,.005,t);}
+function mtof(m){return 440*Math.pow(2,(m-69)/12);}
+// ---- chop and pump: the volume follows a pattern ----
+function gateOf(id,s){                               // how long it goes round, and what happens when: [beats in, how loud, how quickly]
+  var out=[],lo=1-(id==='chop'?s.amt:s.deep);
+  if(id==='pump'){var c=1/s.rate,q=c*60/J.bpm;return {n:c,p:[[0,lo,.005],[c*(.06+.14*s.back),1,q*(.06+.3*s.back)]]};}
+  var P=CHOPS[s.pat]||CHOPS[0],u=1/s.rate/2;P[2].forEach(function(h,i){var gap=(P[2][i+1]===undefined?P[1]+P[2][0]:P[2][i+1])-h;out.push([h*u,1,.004],[(h+gap*s.len)*u,lo,.004]);});
+  out.forEach(function(e){if(e[0]>=P[1]*u-1e-9)e[0]-=P[1]*u;});out.sort(function(a,b){return a[0]-b[0];});return {n:P[1]*u,p:out};
+}
+function gateNow(G,x){var u=mod(x+1e-6,G.n),v=G.p[G.p.length-1][1];G.p.forEach(function(e){if(e[0]<=u)v=e[1];});return v;}
+function gateOn(X,id,s,t,x,d,T){
+  var G=gateOf(id,s),g=X[id].gain,n,i;if(gateNow(G,x)!==1||!d||T)ease(g,gateNow(G,x),.004,t);if(d&&!T)return;       // in a loop, the loop itself keeps the pattern going
+  T=T||function(b){return timeOf(swung(b));};var most=Math.min(600,Math.ceil((d||128)/G.n)*G.p.length);
+  for(n=Math.floor(x/G.n),i=0;i<most;n++)G.p.forEach(function(e){i++;var b=n*G.n+e[0];if(b>=x-1e-6&&(!d||b<x+d))ease(g,e[1],e[2],Math.max(t,T(b)));});
+}
+
+function catching(X,s,t,lv){                         // repeat the slice just heard
+  ease(X.feed.gain,0,.002,t);ease(X.fb.gain,1-.55*s.fade,.002,t);ease(X.dry.gain,1-s.amt,.003,t);ease(X.wet.gain,lv*s.amt,.003,t);X.caught=1;
+}
+function wetTone(X,s,t){between(X,'wT',X.wet,X.tape,s.tone,t);}
+// what each one does when it starts, and how it lets go. t: when, x: the beat it starts on, d: how many beats it lasts, or nothing while a finger is still down
+var FXON={
+  line:function(X,id,s,t,x){
+    wetTone(X,s,t);if(ARMS[id])return armOn(X,id,s,t,x);var sr=AC.sampleRate,spb=60/J.bpm;
+    armOff(X,t,true);X.pre.delayTime.setValueAtTime(LAG/sr,t);X.line.delayTime.setValueAtTime((Math.round(spb*s.len*sr)-LAG)/sr,t);
+    catching(X,s,x<s.len?t+s.len*spb:t,id==='buzz'?.6:1);      // right at the start there is nothing to repeat yet, so let one slice through first
+  },
+  stop:function(X,id,s,t,x,d){
+    var spb=60/J.bpm,T=Math.min(s.len>2?6:2,spb*s.len),f=d?Math.min(1,d*spb/T):1,k=new Float32Array(65),i;for(i=0;i<65;i++)k[i]=Math.pow(i/64*f,2)*T/2;
+    X.tape.delayTime.setValueAtTime(0,t);X.tape.delayTime.setValueCurveAtTime(k,t+.001,T*f-.008);if(f===1)ease(X.mute.gain,0,T*.04,t+T*.86);
+    if(s.dark>.02||X.sT){if(!X.sT){X.sT=aFilt('lowpass',20000,-3);X.tape.disconnect(X.mute);chain(X.tape,X.sT,X.mute);}if(s.dark>.02){X.sT.frequency.setValueAtTime(14000,t);X.sT.frequency.exponentialRampToValueAtTime(14000*Math.pow(.02,s.dark*f),t+T*f*.9);}}
+  },
+  chop:function(X,id,s,t,x,d,T){gateOn(X,id,s,t,x,d,T);},
+  pump:function(X,id,s,t,x,d,T){gateOn(X,id,s,t,x,d,T);},
+  muffle:function(X,id,s,t){ease(X.muffle.frequency,380*Math.pow(.0719,s.deep-.7),.03,t);ease(X.muffle.Q,.5+7.5*s.ring,.03,t);if(s.drift>.02)sway(X,'mO','sine',J.bpm/60/4,X.muffle.detune,2000*s.drift,t);else swayOff(X,'mO',t);},
+  wobble:function(X,id,s,t){                         // swings far enough up to let everything through once a turn, with a little of the plain sound under it, so nothing gets quieter
+    sway(X,'osc','sine',J.bpm/60*s.rate,X.wobble.detune,2500/.7*s.deep,t);X.wobble.frequency.setValueAtTime(2000,t);ease(X.wobble.Q,1+14*s.growl,.03,t);ease(X.wup.gain,.8*s.amt,.02,t);ease(X.wdry.gain,.25+.75*(1-s.amt),.02,t);
+  },
+  thin:function(X,id,s,t){var r=radio(X,s);X.rads.forEach(function(q){if(q!==r)ease(q.on.gain,0,.005,t);});ease(X.thru.gain,1-s.amt,.005,t);ease(r.on.gain,LOUD.radio*s.amt,.005,t);noise(X,'st',hiss(),s.hiss*.05,X.mid,t,[aFilt('highpass',900),aFilt('lowpass',4000)]);},
+  rise:function(X,id,s,t,x,d,T){                     // the notes themselves climb an octave over four beats, the low end drains away and a rush of air climbs with them
+    var spb=60/J.bpm,L=Math.min(s.len,d||s.len),k1=L/s.len,te=(d?(T||function(b){return timeOf(swung(b));})(x+L):t+L*spb)-.006;if(te<t+.05)te=t+.05;
+    climbTo(X,t,te,s.st*Math.pow(k1,.6),1,0);var h=s.thin*2;
+    X.rise.Q.setValueAtTime(3,t);X.rise.frequency.setValueAtTime(300*Math.min(1,.05+h),t);X.rise.frequency.exponentialRampToValueAtTime(300*Math.min(1,.05+h)*Math.pow(8,k1*h),te);
+    noiseOff(X,'air',t);
+    if(!X.still&&s.air>.01){var a=AC.createBufferSource(),bp=aFilt('bandpass',1000,1.6),ag=AC.createGain(),v=s.air*2;a.buffer=hiss();a.loop=true;bp.frequency.setValueAtTime(1000,t);bp.frequency.exponentialRampToValueAtTime(1000*Math.pow(8,k1),te);
+      ag.gain.setValueAtTime(LOUD.air[0]*v,t);ag.gain.exponentialRampToValueAtTime(LOUD.air[0]*v*Math.pow(LOUD.air[1]/LOUD.air[0],k1),te);chain(a,bp,ag,X.mix);a.start(t);X.air={s:a,g:ag};}
+  },
+  fall:function(X,id,s,t,x,d,T){                     // the other way: everything sinks and closes in
+    var spb=60/J.bpm,L=Math.min(s.len,d||s.len),k1=L/s.len,te=(d?(T||function(b){return timeOf(swung(b));})(x+L):t+L*spb)-.006,F=null;if(te<t+.05)te=t+.05;
+    if(s.dark>.02){F=aFilt('lowpass',12000,-1);F.frequency.setValueAtTime(12000,t);F.frequency.exponentialRampToValueAtTime(12000*Math.pow(.025,s.dark*k1),te);}
+    climbTo(X,t,te,-s.st*Math.pow(k1,.6),LOUD.deep*s.amt,1-s.amt,F?[F]:null);
+  },
+  chip:function(X,id,s,t,x,d,T){slideTo(X,s,t,x,d,T,LOUD.chip);},
+  deep:function(X,id,s,t,x,d,T){slideTo(X,s,t,x,d,T,LOUD.deep);},
+  sea:function(X,id,s,t){
+    var S=seat(X,id),hz=J.bpm/60*s.rate,A=Math.min(.05,(Math.pow(2,s.deep*300/1200)-1)/(2*Math.PI*hz));if(!S.D){S.D=AC.createDelay(.2);S.w=aGain(0);chain(S.i,S.D,S.w,S.o);}
+    S.D.delayTime.cancelScheduledValues(t);S.D.delayTime.setValueAtTime(A+.0004,t);sway(X,'seaO','sine',hz,S.D.delayTime,A,t);plainOut(X,'sea',1-s.amt,t);ease(S.w.gain,s.amt,.005,t);
+  },
+  fuzz:function(X,id,s,t){
+    var S=seat(X,id);if(!S.p){S.p=aGain(.2);S.hp=aFilt('highpass',90,-3);S.sh=AC.createWaveShaper();S.sh.curve=curve(0,40);S.lp=aFilt('lowpass',5000,-3);S.r=follow(S.i,S.o);chain(S.i,S.hp,S.p,S.sh,S.lp,S.r.inp);}
+    ease(S.p.gain,2/40*Math.pow(20,s.drive),.004,t);ease(S.lp.frequency,900*Math.pow(12,s.fizz),.004,t);between(S,'tone',S.r.on,S.o,s.tone,t);plainOut(X,id,1-s.amt,t);ease(S.r.on.gain,LOUD.fuzz*Math.pow(10,(.6-s.drive)*(s.drive<.6?.9:.4))*s.amt,.005,t);
+  },
+  robot:function(X,id,s,t){                          // the sound multiplied by a steady note from your key: a voice from an old film
+    var S=seat(X,id),hz=mtof(36+J.key+s.st);if(!S.r){S.r=aGain(0);S.w=aGain(0);chain(S.i,S.r,S.w,S.o);}
+    sway(X,'roA','sine',hz,S.r.gain,1-s.grit,t);sway(X,'roB','square',hz,S.r.gain,s.grit,t);between(S,'tone',S.w,S.o,s.tone,t);plainOut(X,id,1-s.amt,t);ease(S.w.gain,LOUD.robot*s.amt,.005,t);
+  },
+  talk:function(X,id,s,t){                           // three peaks that move the way a mouth does, from ah to ee and back
+    var S=seat(X,id),V=[[800,300,1],[1200,2300,.8],[2600,3000,.5]],hz=J.bpm/60*s.rate;if(!S.b){S.r=follow(S.i,S.o);S.sh=AC.createWaveShaper();S.sh.curve=curve(0,30);S.i.connect(S.sh);S.b=V.map(function(v){var b=aFilt('bandpass',Math.sqrt(v[0]*v[1]),8),g=aGain(v[2]);chain(S.sh,b,g,S.r.inp);return b;});}
+    S.b.forEach(function(b,i){var v=V[i],by=600*Math.log(v[1]/v[0])/Math.LN2*(.3+.7*Math.min(1,s.mouth/.6));ease(b.Q,3+12*s.mouth,.004,t);ease(b.frequency,Math.sqrt(v[0]*v[1])*Math.pow(2,s.voice*.8),.004,t);sway(X,'tk'+i,'sine',hz,b.detune,-by,t);});
+    plainOut(X,id,1-s.amt,t);ease(S.r.on.gain,LOUD.talk*Math.sqrt((3+12*s.mouth)/10)*s.amt,.005,t);
+  },
+  jet:function(X,id,s,t){                            // the sound chasing a copy of itself, closer and further away, like a plane going over
+    var S=seat(X,id),hz=J.bpm/60*s.rate,A=.0035*s.deep;if(!S.D){S.D=AC.createDelay(.05);S.f=aGain(0);S.w=aGain(0);chain(S.i,S.D,S.w,S.o);chain(S.D,S.f,S.D);}
+    S.D.delayTime.setValueAtTime(.0029+A,t);sway(X,'jetO','sine',hz,S.D.delayTime,A,t);ease(S.f.gain,.92*s.ring,.005,t);var lv=LOUD.jet*(1-.35*s.ring);plainOut(X,id,1-(1-lv)*s.amt,t);ease(S.w.gain,lv*s.amt,.005,t);
+  },
+  vinyl:function(X,id,s,t){                          // a warped, worn record: the pitch leans round with every turn, the top is gone, and there is dust in the groove
+    var S=seat(X,id),A=s.warp*.0085,B=s.warp*.00022;if(!S.D){S.D=AC.createDelay(.1);S.hp=aFilt('highpass',140,-3);S.lp=aFilt('lowpass',3000,0);S.w=aGain(0);chain(S.i,S.D,S.hp,S.lp,S.w,S.o);}
+    S.D.delayTime.setValueAtTime(A+B+.0004,t);sway(X,'viA','sine',.5556,S.D.delayTime,A,t);sway(X,'viB','sine',6.3,S.D.delayTime,B,t);ease(S.lp.frequency,11000*Math.pow(.09,s.dull),.004,t);ease(S.hp.frequency,30+260*s.dull,.004,t);plainOut(X,id,0,t);ease(S.w.gain,1.15,.005,t);
+    noise(X,'vp',pops(),s.pops*.22,X.near,t);noise(X,'vh',hiss(),s.hiss*.03,X.near,t,[aFilt('highpass',500),aFilt('lowpass',6500)]);
+  },
+  crunch:function(X,id,s,t){var r=crusher(X,s);between(r,'tone',r.on,X.post,s.tone,t);X.dirts.forEach(function(q){if(q!==r)ease(q.on.gain,0,.005,t);});ease(X.clean.gain,1-s.amt,.005,t);ease(r.on.gain,LOUD.crunch*Math.pow(s.rate/2700,s.rate<2700?.5:.3)*s.amt,.005,t);},
+  echo:function(X,id,s,t){
+    if((Math.abs(s.tone)>=.02)&&!X.eT){X.eT=sweepNew();X.eF.disconnect(X.eD);X.eF.connect(X.eT.inp);X.eT.end.connect(X.eD);}if(X.eT)mild(X.eT,s.tone,t);
+    X.eD.delayTime.setValueAtTime(Math.min(1.9,60/J.bpm*s.len),t);if(X.fbk||s.again!==.62){X.fbk=1;X.eF.gain.setValueAtTime(s.again,t);}ease(X.eIn.gain,s.amt,.006,t);
+  },
+  bounce:function(X,id,s,t){                         // an echo that goes from side to side
+    var B=X.bo;if(!B){B=X.bo={i:aGain(0),a:AC.createDelay(2),b:AC.createDelay(2),f:aGain(.6),t:sweepNew(),l:AC.createStereoPanner(),r:AC.createStereoPanner()};B.i.channelCount=1;B.i.channelCountMode='explicit';B.l.pan.value=-.9;B.r.pan.value=.9;var g=B.g=aGain(.75);
+      chain(X.pump,B.i,B.a,B.t.inp);chain(B.t.end,B.l,X.mix);chain(B.t.end,g,B.b);chain(B.b,B.r,X.mix);chain(B.b,B.f,B.a);}
+    var q=Math.min(1.9,60/J.bpm*s.len);B.a.delayTime.setValueAtTime(q,t);B.b.delayTime.setValueAtTime(q,t);B.g.gain.setValueAtTime(s.again,t);B.f.gain.setValueAtTime(s.again,t);mild(B.t,s.tone,t);ease(B.i.gain,1.25*s.amt,.006,t);
+  },
+  space:function(X,id,s,t){var r=room(X,'sps',s.size,X.sIn);only(X.sps,r,t);between(r,'tone',r.o,X.mix,s.tone,t);ease(X.sIn.gain,s.amt,.02,t);ease(X.near.gain,1-s.far*s.amt,.03,t);},
+  shimmer:function(X,id,s,t){                        // a big room that rings an octave higher
+    if(!X.hv){X.hv={i:aGain(0),p:aGain(1)};X.pump.connect(X.hv.i);X.hv.i.connect(X.hv.p);}var r=room(X,'hvs',s.size,X.hv.p);only(X.hvs,r,t);
+    if(X.hs)X.hs.stop(t);X.hs=taps(X.pump,X.hv.p,t,0,new Float32Array([WIN]));ease(X.hs.out.gain,1.1*s.shine*s.amt,.01,t);ease(X.hv.i.gain,(1-.75*s.shine)*s.amt,.02,t);ease(X.near.gain,1-s.far*s.amt,.03,t);
+  }
+};
+['repeat','stutter','buzz','back','scratch','half','twice'].forEach(function(id){FXON[id]=FXON.line;});
+var FXOFF={
+  line:function(X,id,t){if(ARMS[id]){armOff(X,t);rest(X.dry.gain,1,.003,t);}else{X.caught=0;rest(X.feed.gain,1,.002,t);rest(X.fb.gain,0,.002,t);rest(X.dry.gain,1,.003,t);rest(X.wet.gain,0,.003,t);}},
+  stop:function(X,id,t){X.tape.delayTime.cancelScheduledValues(t);X.tape.delayTime.setValueAtTime(0,t);rest(X.mute.gain,1,.004,t);if(X.sT)rest(X.sT.frequency,20000,.002,t);},
+  chop:function(X,id,t){rest(X[id].gain,1,.004,t);},
+  muffle:function(X,id,t){swayOff(X,'mO',t);rest(X.muffle.frequency,20000,.02,t);rest(X.muffle.Q,.7,.02,t);},
+  wobble:function(X,id,t){swayOff(X,'osc',t);rest(X.wobble.frequency,20000,.01,t);rest(X.wobble.Q,.7,.02,t);rest(X.wup.gain,1,.01,t);rest(X.wdry.gain,0,.01,t);},
+  thin:function(X,id,t){rest(X.thru.gain,1,.005,t);(X.rads||[]).forEach(function(q){rest(q.on.gain,0,.005,t);});noiseOff(X,'st',t);},
+  rise:function(X,id,t){climbOff(X,t);rest(X.flat.gain,1,.004,t);rest(X.rise.frequency,10,.006,t);rest(X.rise.Q,.7,.006,t);noiseOff(X,'air',t);},
+  fall:function(X,id,t){climbOff(X,t);rest(X.flat.gain,1,.004,t);},
+  sea:function(X,id,t){swayOff(X,'seaO',t+.03);rest(X.at.sea.dry.gain,1,.005,t);rest(X.at.sea.w.gain,0,.005,t);},
+  fuzz:function(X,id,t){rest(X.at.fuzz.dry.gain,1,.005,t);rest(X.at.fuzz.r.on.gain,0,.005,t);},
+  robot:function(X,id,t){swayOff(X,'roA',t+.03);swayOff(X,'roB',t+.03);rest(X.at.robot.dry.gain,1,.005,t);rest(X.at.robot.w.gain,0,.005,t);},
+  talk:function(X,id,t){[0,1,2].forEach(function(i){swayOff(X,'tk'+i,t+.03);});rest(X.at.talk.dry.gain,1,.005,t);rest(X.at.talk.r.on.gain,0,.005,t);},
+  jet:function(X,id,t){swayOff(X,'jetO',t+.03);var S=X.at.jet;rest(S.dry.gain,1,.005,t);rest(S.w.gain,0,.005,t);rest(S.f.gain,0,.005,t);},
+  vinyl:function(X,id,t){swayOff(X,'viA',t+.03);swayOff(X,'viB',t+.03);var S=X.at.vinyl;rest(S.dry.gain,1,.005,t);rest(S.w.gain,0,.005,t);noiseOff(X,'vp',t);noiseOff(X,'vh',t);},
+  crunch:function(X,id,t){rest(X.clean.gain,1,.005,t);(X.dirts||[]).forEach(function(q){rest(q.on.gain,0,.005,t);});},
+  echo:function(X,id,t){rest(X.eIn.gain,0,.006,t);},
+  bounce:function(X,id,t){rest(X.bo.i.gain,0,.006,t);},
+  space:function(X,id,t){rest(X.sIn.gain,0,.02,t);rest(X.near.gain,1,.03,t);},
+  shimmer:function(X,id,t){if(X.hs){X.hs.stop(t);X.hs=null;}rest(X.hv.i.gain,0,.02,t);rest(X.near.gain,1,.03,t);}
+};
+FXOFF.pump=FXOFF.chop;FXOFF.chip=FXOFF.deep=FXOFF.fall;['repeat','stutter','buzz','back','scratch','half','twice'].forEach(function(id){FXOFF[id]=FXOFF.line;});
+// played or recorded, it is the same sound. T: where the beats fall, when it is not the track that is playing
+function fxOn(X,f,t,x,d,T){X.used[f.id]=1;FXON[f.id](X,f.id,fxSet(f),t,x,d,T);}
+function fxOff(X,f,t){if(X.used[f.id])FXOFF[f.id](X,f.id,t);}
+function fxQuiet(X,t){Object.keys(X.used).forEach(function(id){FXOFF[id](X,id,t);});X.run=false;X.down=[];}
+function fxTouch(l){if(AC)recAll(l).forEach(function(X){if(X.run)fxQuiet(X,AC.currentTime);});}   // after an edit: settle, then pick up where it is
+function fxRest(){if(!AC)return;var t=AC.currentTime;fxQuiet(ALL,t);Object.keys(LIVEFX).forEach(function(k){fxQuiet(LIVEFX[k],t);});J.loops.forEach(function(l){if(!l)return;recAll(l).forEach(function(X){fxQuiet(X,t);});if(MOVES.has(l)&&movesOf(l).run){var F=movesOf(l);F.run=0;[F.inp,F.end].forEach(function(n){n.frequency.cancelScheduledValues(t);n.Q.cancelScheduledValues(t);});sweepTo(F,0,t);}});}
+function fxCovers(l,e,x){var p=mod(x-E.g-(l.ph||0)+1e-6,l.len);return e.on<l.len&&p>=e.on&&p<Math.min(e.off,l.len);}
+function fxLoop(l,a,b,T){
+  if(!l.on){recAll(l).forEach(function(X){if(X.run)fxQuiet(X,T(a));});if(MOVES.has(l)&&movesOf(l).run){movesOf(l).run=0;sweepTo(movesOf(l),0,T(a));}return;}
+  if(l.mv){var F=movesOf(l),o2=E.g+(l.ph||0);if(!F.run){F.run=1;sweepTo(F,moveAt(l,a),T(a));}l.mv.forEach(function(m){if(m[0]<l.len)each(a,b,l.len,o2+m[0],function(x){sweepTo(F,m[1],T(x));});});}
+  var to=tos(l);(to.length?to:['all']).forEach(function(key){var X=recX(l,key);X.still=/^l/.test(key)&&!J.loops.some(function(o){return o&&o.id===key&&o.on;});fxTurn(l,X,a,b,T);});   // a loop that is off stays silent, whatever its effects are doing
+}
+function fxTurn(l,X,a,b,T){                          // an effect loop's turn: each held stretch starts and ends exactly where it was played
+  var org=E.g+(l.ph||0),n=l.len,ev=l.ev.filter(function(e){return e.on<n&&fxAt(e.p);}),F=function(e){return fxAt(e.p);},D=function(e){return Math.min(e.off,n)-e.on;};
+  var join=function(e,x){var gone=mod(x-org+1e-6,n)-e.on;fxOn(X,F(e),T(x),x,Math.max(.05,D(e)-gone));};
+  if(!X.run){X.run=true;ev.forEach(function(e){if(fxCovers(l,e,a)&&mod(a-org+1e-6,n)-e.on>.01)join(e,a);});}
+  ev.forEach(function(e){if(D(e)<n-1e-6)each(a,b,n,org+e.on+D(e),function(x){
+    fxOff(X,F(e),T(x));                              // if another of its family is still going, that one takes over again
+    var o=ev.find(function(q){return q!==e&&fxFam(F(q).id)===fxFam(F(e).id)&&fxCovers(l,q,x)&&mod(x-org+1e-6,n)-q.on>.01;});if(o)join(o,x);
+  });});
+  ev.forEach(function(e){each(a,b,n,org+e.on,function(x){fxOn(X,F(e),T(x),x,D(e));});});
+  ev.forEach(function(e){var id=F(e).id;if(id!=='chop'&&id!=='pump')return;var G=gateOf(id,fxSet(F(e)));G.p.forEach(function(q){each(a,b,G.n,q[0],function(x){if(fxCovers(l,e,x))ease(X[id].gain,q[1],q[2],T(x));});});});
+}
+function fxRuns(ev,len){                             // tidy into whole half beats, joining stretches of the same effect that touch
+  var out=[];ev.map(function(e){return e.p;}).filter(function(p,i,a){return a.indexOf(p)===i;}).forEach(function(p){
+    var c=[];ev.forEach(function(e){if(e.p===p)for(var s=Math.round(e.on*2);s<Math.round(Math.min(e.off,len)*2);s++)c[s]=1;});
+    for(var s=0;s<len*2;s++)if(c[s]&&!c[s-1]){for(var q=s;c[q];)q++;out.push({p:p,o:0,tone:null,on:s/2,off:q/2});}
+  });return out.sort(function(x,y){return x.on-y.on||x.p-y.p;});
+}
+function fxDown(X,f,t,x,d){(X.down=X.down||[]).push(f);fxOn(X,f,t,x,d);}
+function fxUp(X,f,t,x){                              // let go of one. Another of its family still held takes over again
+  var i=(X.down||[]).lastIndexOf(f);if(i<0)return;X.down.splice(i,1);if(X.down.indexOf(f)>=0)return;fxOff(X,f,t);
+  var o=X.down.filter(function(q){return fxFam(q.id)===fxFam(f.id);}).pop();if(o)fxOn(X,o,t,x);
+}
+function fxPress(p,ids){                             // finger down on an effect. ids: the loops it works on, or none for everything
+  getAC();if(!E.run){var L=J.loops.filter(function(l){return l&&ids.indexOf(l.id)>=0;});if(ids.indexOf('bt')>=0)J.btOn=true;if(L.length&&!L.some(function(l){return l.on;}))L.forEach(function(l){l.on=true;});start(0);}
+  if(fxTry.end)fxTry.end();var Xs=ids.length?ids.map(liveX):[ALL],f=fxAt(p);if(ids.length)route();
+  var now=AC.currentTime+.003,b0=straight(beat(now)),r=E.rec,ev=null;Xs.forEach(function(X){fxDown(X,f,now,b0);});
+  if(r&&!r.done&&!r.ev.length)r.k='fx';
+  if(r&&!r.done&&r.k!=='fx'&&App.other)App.other(r);
+  if(r&&!r.done&&r.k==='fx'&&b0<r.to){r.tgt=ids.slice();ev={p:p,on:Math.max(0,Math.min(r.to-r.from-.5,Math.round((b0-r.from)*2)/2)),off:null};r.ev.push(ev);}
+  return function(){                                 // both ends snap to the nearest half beat
+    var n2=AC.currentTime+.003,b1=E.run?straight(beat(n2)):E.stopB;Xs.forEach(function(X){fxUp(X,f,n2,b1);});
+    if(!ev||r.done)return;if(b1<r.from+.2&&b0<r.from-.3){r.ev.splice(r.ev.indexOf(ev),1);return;}
+    ev.off=Math.min(r.to-r.from,Math.max(ev.on+.5,Math.round((b1-r.from)*2)/2));
+  };
+}
+
+// ---- hear an effect without recording it. While the track runs it comes on for a few beats. While everything is stopped it plays ----
+// ---- a few beats of your own loops through the effect, or a small example if there are none. The track itself stays stopped ----
+function fxShow(to,beats){                           // what to play: up to three of the loops it is for, one of each kind, the ones switched on first
+  var ok=J.loops.filter(function(o){return o&&o.k!=='fx'&&o.ev.length&&(!to.length||to.indexOf(o.id)>=0);}),out=[];
+  ['chord','melody','drum','sample'].forEach(function(k){var L=ok.filter(function(o){return o.k===k;}),l=L.find(function(o){return o.on;})||L[0];if(l)out.push(l);});
+  if(out.some(function(l){return l.on;}))out=out.filter(function(l){return l.on;});return out.slice(0,3).map(function(l){
+    var first=l.ev.reduce(function(m,e){return Math.min(m,e.on);},99),off=first<beats?0:Math.floor(first);
+    return {l:l,ev:l.ev.filter(function(e){return e.on>=off&&e.on<off+beats-.05;}).map(function(e){return Object.assign({},e,{on:e.on-off,off:Math.min(beats,(e.off===null?e.on+.5:e.off)-off)});})};});
+}
+function fxTry(f,to,o){                              // f: the effect. to: the loops it is for. o: beats, amt
+  getAC();route();if(fxTry.end)fxTry.end();o=o||{};
+  var D=FXD[f.id],spb=60/J.bpm,beats=o.beats||D.hear||2,tm,done,tail=/^(echo|space|bounce|shimmer)$/.test(f.id)?1.6:.15;
+  if(E.run){
+    var Xs=to.length?to.map(liveX):[ALL],n0=AC.currentTime+.003,x0=straight(beat(n0));if(to.length)route();Xs.forEach(function(X){fxDown(X,f,n0,x0);});
+    done=function(){clearTimeout(tm);fxTry.end=null;var n=AC.currentTime+.003;Xs.forEach(function(X){fxUp(X,f,n,E.run?straight(beat(n)):0);});};
+    tm=setTimeout(done,beats*spb*1000);fxTry.end=done;fxTry.on={X:Xs[0],t:n0,len:beats*spb};return;
+  }
+  var t=AC.currentTime+.03,L=fxShow(to,beats),T=beats*spb,at=function(b){return t+b*spb;},bus=[],into=function(vol,out){var g=aGain(vol);g.connect(out);bus.push(g);return g;};
+  amount(ALL,o.amt===undefined?1:o.amt);fxOn(ALL,f,t,0,beats,at);
+  L.forEach(function(q){var l=q.l,g=into(l.vol,loopBus(l)),st={};q.ev.forEach(function(e){var h=soundOn(l.k,e.p,e.o||0,e.tone,at(e.on),g,st,e.s,e.h);if(h)soundOff(h,at(e.off)-.02,e.tone);});});
+  if(!L.length){
+    var dg=into(.8,drumOut),cg=into(1,_masterGain),tn=J.tones.chord,only=to.length&&to.every(function(x){return x==='bt';});
+    for(var b=0;b<beats;b++){drum(b%2?'snare':'kick',at(b),dg);drum('hihatc',at(b+.5),dg,.7);}
+    if(!only)for(b=0;b<beats;b+=2){var h=soundOn('chord',b%4?3:0,0,tn,at(b),cg,{},0);soundOff(h,at(Math.min(beats,b+1.9))-.02,tn);}
+  }
+  fxOff(ALL,f,t+T);
+  done=function(){clearTimeout(tm);fxTry.end=null;var n=AC.currentTime;bus.forEach(function(g){g.gain.setTargetAtTime(0,n,.012);setTimeout(function(){g.disconnect();},200);});fxQuiet(ALL,n);amount(ALL,AMT);};
+  tm=setTimeout(done,(T+tail)*1000);fxTry.end=done;fxTry.on={X:ALL,t:t,len:T+tail*.6};
+}
+
+
+// ---- Pads Loop Lab, version 1.3.0 ----
 var KIND={melody:{l:'Melody',c:'#5b9bd5',i:'melody'},chord:{l:'Chords',c:'#7a5dc7',i:'chords'},drum:{l:'Drums',c:'#4f9a75',i:'drum'},sample:{l:'Samples',c:'#c75c8e',i:'mic'},fx:{l:'Effects',c:'#d0823a',i:'fx'}};
 var BEATS=[['simple','Simple'],['disco','Disco'],['rock','Rock'],['breakdown','Break']];
 var DOTS='<svg width="4" height="16" viewBox="0 0 4 16" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/></svg>';
@@ -2627,9 +2859,24 @@ function buzz(ms){if(App.buzz)App.buzz(ms);else if(navigator.vibrate)navigator.v
 function look(){
   var v=TOKENS.vars[SET.theme+'-'+SET.accent],s=document.documentElement.style;
   Object.keys(v).forEach(function(k){s.setProperty(k,v[k]);});s.setProperty('--uif',SET.font+',sans-serif');
-  if(App.looked)App.looked();document.documentElement.dataset.theme=SET.theme;var m=$('meta[name=theme-color]');if(m)m.content=v['--bg'];
+  if(App.looked)App.looked();document.documentElement.dataset.theme=SET.theme;document.documentElement.dataset.pads=OPT.look;var m=$('meta[name=theme-color]');if(m)m.content=v['--bg'];
 }
 function kcol(k){return TONICS[k].color;}
+// How pads look is chosen once, in Settings: filled in or outlined, each its own colour or all of them one. Everything drawn as a pad asks here
+var TINTS=[['','Colourful'],['#5b9bd5','Blue'],['#47b4bb','Teal'],['#5aaa82','Green'],['#d4a017','Amber'],['#d47a3a','Orange'],['#c7547a','Rose'],['#c75c8e','Pink'],['#7a5dc7','Purple'],['#5572d4','Indigo'],['#4a7fa0','Slate'],['#85828a','Grey']];
+function tint(c){return OPT.tint&&c?OPT.tint:c;}
+// ---- the small piano along the bottom of a melody or chord pad, with the pad's own notes lit ----
+// Every pad shows the same stretch of keys, just enough for all of them, so the lit note steps up the piano from pad to pad
+function padNotes(k,i){return k==='melody'?[padMidi(i,padOct(k))]:chordMidis(i,padOct(k),padH());}
+function pianoSpan(k){
+  var lo=999,hi=0;for(var i=0;i<OPT.count;i++)padNotes(k,i).forEach(function(m){lo=Math.min(lo,m);hi=Math.max(hi,m);});
+  var black=function(m){return [1,3,6,8,10].indexOf(mod(m,12))>=0;};lo--;hi++;while(black(lo))lo--;while(black(hi))hi++;return [lo,hi];      // and one spare white key at each end, clear of the pad's round corners
+}
+function piano(on,a){
+  var w='',b='',l='',lb='',x=0,r=function(x,w,h){return 'M'+x+' 0h'+w+'v'+h+'h-'+w+'z';};
+  for(var m=a[0];m<=a[1];m++){var lit=on.indexOf(m)>=0;if([1,3,6,8,10].indexOf(mod(m,12))>=0){if(lit)lb+=r(x*10-3.2,6.4,15);else b+=r(x*10-3.2,6.4,15);}else{if(lit)l+=r(x*10+.7,8.6,24);else w+=r(x*10+.7,8.6,24);x++;}}
+  return '<svg class="pk" viewBox="0 0 '+x*10+' 24" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="'+w+'"/><path class="l" d="'+l+'"/><path class="b" d="'+b+'"/><path class="l k" d="'+lb+'"/></svg>';
+}
 function keyName(k,m){return TONICS[k].label+' '+(m?'Minor':'Major');}
 
 // ---- loop pictures and tiles ----
@@ -2780,10 +3027,10 @@ document.addEventListener('touchmove',function(e){if(DRAG)e.preventDefault();},{
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input'))e.preventDefault();});
 
 // ---- pads ----
-var FXC=[2,3,0,9,7,8,4,6,10,1,5,11,0,9,7];
 function lineCol(k,p,o){                                // the colour of one line in a loop: the pad's own where it has one, otherwise one of the twelve
-  if(k==='melody'||k==='chord'){return kcol(mod(J.key+scale()[p%7],12));}
-  var s=k==='sample'?sampleAt(p):k==='drum'?drOf(J.kit[p])||{id:'dr_'+DRUM_PADS[J.kit[p]].id}:null;return TONICS[k==='fx'?FXC[p]:s&&s.id in HUE?HUE[s.id]:[4,0,3,5,2,7,9,1,10,8,6,11][mod(p,12)]].color;
+  if(k==='melody'||k==='chord'){return tint(kcol(mod(J.key+scale()[p%7],12)));}
+  if(k==='fx')return fxCol(fxAt(p));
+  var s=k==='sample'?sampleAt(p):k==='drum'?drOf(J.kit[p])||{id:'dr_'+DRUM_PADS[J.kit[p]].id}:null;return tint(TONICS[s&&s.id in HUE?HUE[s.id]:[4,0,3,5,2,7,9,1,10,8,6,11][mod(p,12)]].color);
 }
 function wavePic(s,cl){var w=!s.buf&&!shaped(s)&&SHAPES[s.id]?{pk:SHAPES[s.id]}:waveOf(s);return '<svg class="'+(cl||'wv')+'" viewBox="0 0 100 30" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><path d="'+(w?shapePath(w.pk,0,100,15,14):'M0 14.4H100V15.6H0Z')+'"/></svg>';}
 // the same note comes round again higher up the pads. A small arrow says which one: up for higher, down for lower
@@ -2801,49 +3048,67 @@ function noteTag(p,o){var m=padMidi(p,o);return noteName(m)+octNum(m);}
 function chordTag(p,o,h){return chordName(p%7,h)+octNum(chordMidis(p,o,h)[0]);}
 function octHtml(t){return esc(t).replace(/[\u2070\u00B9\u00B2\u00B3\u2074-\u2079]/g,function(c){return '<sup>'+SUPS.indexOf(c)+'</sup>';});}
 function octSay(t){return t.replace(/[\u2070\u00B9\u00B2\u00B3\u2074-\u2079]/g,function(c){return ' '+SUPS.indexOf(c);});}
-// what each effect does to a sound, drawn from the sums: a wave, a filter's curve, or the hits as they come back
+// what each effect does to a sound, drawn from the sums: a wave, a filter's curve, or the hits as they come back. Turn a dial and the picture follows
 var FXPIC={};
-function fxPic(id){
-  if(FXPIC[id])return FXPIC[id];
-  var W=64,M=12,A=9,d='',fill='',w=2.2,f=function(n){return n.toFixed(1);},line=function(fn,a,b,st){var o='';for(var x=a;x<=b+1e-6;x+=st||.8)o+=(o?'L':'M')+f(x)+' '+f(M-A*fn((x-a)/(b-a)));return o;},bar=function(x,h){return 'M'+f(x)+' '+f(M-h)+'V'+f(M+h);},S=Math.sin,T=2*Math.PI;
-  if(id==='repeat')for(var i=0;i<3;i++)d+=line(function(u){return S(u*T*2)*Math.pow(1-u,1.2);},3+i*20.5,20+i*20.5);                 // one beat, again and again
-  else if(id==='stutter'){w=4;for(i=0;i<8;i++)d+=bar(4+i*8,A-1);}                                                                   // a sliver of it, much faster
+function fxCol(f){return tint(TONICS[f?FXD[f.id].c:2].color);}
+function fxPic(o){
+  var id=o.id,key=id+JSON.stringify(o.set||0);if(FXPIC[key])return FXPIC[key];if(Object.keys(FXPIC).length>200)FXPIC={};
+  var s=fxSet(o),W=64,M=12,A=9,d='',fill='',w=2.2,sq=false,i,x,y,f=function(n){return n.toFixed(1);},line=function(fn,a,b,st){var q='';for(var x=a;x<=b+1e-6;x+=st||.8)q+=(q?'L':'M')+f(x)+' '+f(M-A*fn((x-a)/(b-a)));return q;},bar=function(x,h){return 'M'+f(x)+' '+f(M-h)+'V'+f(M+h);},S=Math.sin,T=2*Math.PI,near=function(v,a,b){return Math.max(a,Math.min(b,v));};
+  if(id==='repeat'){var n=near(Math.round(3/Math.sqrt(s.len*s.len*s.len)),2,7),g=62/n;for(i=0;i<n;i++)d+=line(function(u){return S(u*T*(n>4?1:2))*Math.pow(1-u,1.2)*Math.pow(1-.55*s.fade,i);},2+i*g,2+i*g+g*.84,.5);}                 // one piece, again and again
+  else if(id==='stutter'||id==='buzz'&&s.len<.1){n=near(Math.round(2/s.len),4,16);w=n>9?2.2:4;for(i=0;i<n;i++)d+=bar(4+i*56/(n-1),(A-1)*Math.pow(1-.4*s.fade,i*.7));}      // a sliver of it, much faster
   else if(id==='back')for(i=0;i<2;i++)d+=line(function(u){return S((1-u)*T*3.5)*Math.pow(u,1.6);},2+i*31,30+i*31,.4)+'V'+M;                    // each hit swells up to where it began
-  else if(id==='scratch'){d=line(function(u){var c=u<.5?[0,.5,1]:u<.75?[.5,.25,.62]:[.75,.25,.62];return c[2]*(1-Math.cos(T*(u-c[0])/c[1]))-1;},2,62,.4);}        // the hand on the record: one long push, two short
+  else if(id==='scratch'){d=line(function(u){var c=u<.5?[0,.5,1]:u<.75?[.5,.25,.62]:[.75,.25,.62];return (c[2]*(1-Math.cos(T*(u-c[0])/c[1]))-1)*(.5+s.deep);},2,62,.4);}        // the hand on the record: one long push, two short
   else if(id==='half')d=line(function(u){return S(u*T*2);},2,21,.4)+line(function(u){return S(u*T*2);},24,62,.4);                     // the same wave, then twice as long
+  else if(id==='twice')d=line(function(u){return S(u*T*2);},2,40,.4)+line(function(u){return S(u*T*2);},43,62,.3);                    // and the other way round
   else if(id==='buzz'){for(i=0;i<=14;i++)d+=(i?'L':'M')+f(3+i*58/14)+' '+(i%2?M-A:M+A);w=1.9;}                                       // so fast it becomes a note
-  else if(id==='muffle'){d='M2 6H27C41 6 41 20 62 20.5';fill=d+'V22H2Z';}                                                          // the lows pass, the highs roll away
-  else if(id==='thin'){d='M2 20.5C17 20.5 19 4 32 4S47 20.5 62 20.5';fill=d+'V22H2Z';}                                             // only the middle gets through
+  else if(id==='muffle'){x=27-26*(s.deep-.7);d='M2 6H'+f(x)+'C'+f(x+14)+' '+f(6-s.ring*14+2.8)+' '+f(x+14)+' 20 62 20.5';fill=d+'V22H2Z';}          // the lows pass, the highs roll away
+  else if(id==='thin'){x=(s.tune-.5)*22;d='M2 20.5C'+f(17+x)+' 20.5 '+f(19+x)+' 4 '+f(32+x)+' 4S'+f(47+x)+' 20.5 62 20.5';fill=d+'V22H2Z';}            // only the middle gets through
   else if(id==='rise')d=line(function(u){return S(T*(1.2*u+3.4*u*u*u))*(.12+.88*u*u);},2,62,.4);                                    // climbing, and building
-  else if(id==='wobble')d=line(function(u){return S(u*T*2.5);},2,62);
-  else if(id==='chop'){d='M2 20';for(i=0;i<4;i++)d+='V4h7.500V20h7.500';}                                                          // on, off, on, off
-  else if(id==='crunch'){var y0=null;for(i=0;i<16;i++){var y=M-A*Math.round(S((i+.5)/16*T*1.25)*3)/3,x=2+i*3.75;d+=(i?'V'+f(y):'M'+f(x)+' '+f(y))+'H'+f(x+3.75);}}      // a wave in steps, like an early computer
-  else if(id==='echo'){w=4.4;[10,6.6,4.2,2.4,1].forEach(function(h,n){d+=bar(5+n*13.500,h);});}                                    // the same hit, quieter each time
-  else if(id==='space'){w=1.9;for(i=0;i<17;i++)d+=bar(3+i*3.62,Math.max(.5,10.5*Math.exp(-i/5.500)));}                              // a room ringing on
+  else if(id==='fall')d=line(function(u){var v=1-u;return S(T*(1.2*v+3.4*v*v*v))*(.12+.88*v*v);},2,62,.4)
+  else if(id==='chip')d=line(function(u){return S(T*u*(2.5+s.st*.3))*.72;},2,62,.3);                                                // small and quick
+  else if(id==='deep')d=line(function(u){return S(T*u*near(1.9+s.st/20,.7,2));},2,62);                                             // big and slow
+  else if(id==='sea')d=line(function(u){return S(T*(4*u+.75*s.deep*S(T*1.6*u)))*(.62+.38*S(T*1.6*u+1.2));},2,62,.4);                // leaning one way, then the other
+  else if(id==='robot'){w=1.9;d=line(function(u){return S(T*9*u)*Math.abs(S(T*1.5*u));},2,62,.3);}                                  // one wave multiplied by another
+  else if(id==='wobble')d=line(function(u){return S(u*T*near(1.25*s.rate,1,7))*(.45+.55*Math.min(1,s.deep/.7));},2,62,.5);
+  else if(id==='chop'){var P=CHOPS[s.pat],N=P[1]<8?8:P[1],c=60/N,on=[];for(i=0;i<N;i+=P[1])P[2].forEach(function(h,q){var gap=(P[2][q+1]===undefined?P[1]+P[2][0]:P[2][q+1])-h;on.push([2+(i+h)*c,2+(i+h+gap*s.len)*c]);});d='M2 20';on.forEach(function(q){d+='H'+f(q[0])+'V4H'+f(Math.min(62,q[1]))+'V20';});d+='H62';sq=true;if(N>8)w=1.8;}      // on, off, on, off
+  else if(id==='pump'){n=near(Math.round(3*s.rate),2,6);for(i=0;i<n;i++){x=2+i*60/n;d+=(i?'L':'M')+f(x)+' '+f(4+16*s.deep)+line(function(u){return .89-1.78*s.deep*Math.exp(-u*(5-3.5*s.back));},x,x+60/n,.8).replace('M','L');}fill=d+'V22H2Z';}      // ducks on the beat, and comes back up
+  else if(id==='crunch'){var L=near((s.bits-1)/2,1,6)+(s.bits===5?1:0),cols=near(Math.round(16*Math.sqrt(s.rate/2700)),8,24);for(i=0;i<cols;i++){y=M-A*Math.round(S((i+.5)/cols*T*1.25)*L)/L;x=2+i*60/cols;d+=(i?'V'+f(y):'M'+f(x)+' '+f(y))+'H'+f(x+60/cols);}sq=true;}      // a wave in steps, like an early computer
+  else if(id==='fuzz')d=line(function(u){return near(S(u*T*2.5)*(1.2+5*s.drive),-.92,.92);},2,62,.4);                               // pushed until the tops go flat
+  else if(id==='talk'){d=line(function(u){var z=[.16,.46,.8],v=0;z.forEach(function(q,k){v=Math.max(v,[1,.8,.55][k]*Math.exp(-Math.pow((u-q)*(9+6*s.mouth),2)));});return v*1.85-.95;},2,62,.5);fill=d+'V22H2Z';}     // the peaks of a voice
+  else if(id==='jet'){d=line(function(u){return .95-1.8*(.35+.65*s.deep)*Math.pow(Math.abs(Math.cos(T*(.3+1.55*u*u+.5*u))),4);},2,62,.4);fill=d+'V22H2Z';}      // a comb of notches, sliding up and down
+  else if(id==='vinyl'){w=1.8;var ring=function(q){return 'M'+f(32-q)+' 12a'+q+' '+q+' 0 1 0 '+2*q+' 0a'+q+' '+q+' 0 1 0 -'+2*q+' 0';};d=ring(11)+ring(2.5)+'M32 5a7 7 0 0 1 7 7M32 19a7 7 0 0 1 -7 -7';fill=ring(11);}
+  else if(id==='echo'){w=4.4;n=5;for(i=0;i<n;i++)d+=bar(5+i*13.5,Math.max(1,10*Math.pow(near(s.again,.15,.95),i)));}                 // the same hit, quieter each time
+  else if(id==='bounce'){w=4.4;for(i=0;i<6;i++){var h=Math.max(1,10*Math.pow(near(s.again+.12,.15,.97),i));d+='M'+f(5+i*10.8)+' '+M+'V'+f(i%2?M+h:M-h);}}        // left, right, left, right
+  else if(id==='space'){w=1.9;for(i=0;i<17;i++)d+=bar(3+i*3.62,Math.max(.5,10.5*Math.exp(-i/(1.5+7*s.size))));}                      // a room ringing on
+  else if(id==='shimmer'){w=1.9;for(i=0;i<17;i++){var e=8*Math.exp(-i/(2+7*s.size)),up=9*s.shine*i/16;d+='M'+f(3+i*3.62)+' '+f(M+5-up-e+3)+'V'+f(M+5-up+e*.3);}}      // ringing, and climbing
   else d=line(function(u){var q=1-u;return S(T*4.6*(1-q*q*q)/1.35)*Math.pow(q,.55);},2,62,.4);                                      // the tape slows, and stops
-  return FXPIC[id]='<svg class="fxg" viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="'+(id==='chop'||id==='crunch'?'square':'round')+'" aria-hidden="true">'+(fill?'<path d="'+fill+'" fill="currentColor" fill-opacity=".28" stroke="none"/>':'')+'<path d="'+d+'"/></svg>';
+  return FXPIC[key]='<svg class="fxg" viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="'+(sq?'square':'round')+'" aria-hidden="true">'+(fill?'<path d="'+fill+'" fill="currentColor" fill-opacity=".28" stroke="none"/>':'')+'<path d="'+d+'"/></svg>';
 }
 function buildPads(){
   var host=$('.pads'),k=INST;if(k==='chord'&&READY.on)return buildReady(host);if(host._ready){host._ready=false;host._h='';cls(host,'ready',0);}
-  var N=k==='fx'?12:OPT.count,h=[k,padOct(k),J.key,J.minor,OPT.count,OPT.theory,k==='sample'?J.samp.map(function(s){return s?bakeKey(s)+s.name+!!waveOf(s):'-';}).join():'',k==='drum'?J.kit.map(function(d,i){var o=drOf(d);return d+(bare(i)?'-':'')+(o?bakeKey(o)+o.name+!!waveOf(o):'');}).join():'',k==='chord'&&padH()].join('|');
-  if(host._h===h)return;host._h=h;host._ptr=host._ptr||{};Object.keys(host._ptr).forEach(function(x){host._ptr[x].off();delete host._ptr[x];});host.innerHTML='';
+  var N=k==='fx'?12:OPT.count,h=[k,padOct(k),J.key,J.minor,OPT.count,OPT.theory,OPT.tint,OPT.keys,k==='sample'?J.samp.map(function(s){return s?bakeKey(s)+s.name+!!waveOf(s):'-';}).join():'',k==='drum'?J.kit.map(function(d,i){var o=drOf(d);return d+(bare(i)?'-':'')+(o?bakeKey(o)+o.name+!!waveOf(o):'');}).join():'',k==='chord'&&padH(),k==='fx'?JSON.stringify(J.fxp):''].join('|');
+  if(host._h===h)return;host._h=h;host._ptr=host._ptr||{};Object.keys(host._ptr).forEach(function(x){host._ptr[x].off();delete host._ptr[x];});host.innerHTML='';var tune=k==='melody'||k==='chord',span=tune&&OPT.keys?pianoSpan(k):null,pk=function(i){return span?piano(padNotes(k,i),span):'';};cls(host,'keyed',span);
   for(var i=0;i<N;i++)(function(i){
     var p,c,w=el('<div class="pw"></div>');
-    if(k==='melody'){var m=padMidi(i,0);c=kcol(mod(m,12));p=el('<button class="pad"><b>'+octHtml(noteTag(i,padOct(k)))+'</b>'+(OPT.theory?'<i>'+['Root','2nd','3rd','4th','5th','6th','7th'][i%7]+'</i>':'')+'</button>');}
-    else if(k==='chord'){c=kcol(mod(J.key+scale()[i%7],12));p=el('<button class="pad"><b>'+octHtml(chordTag(i,padOct(k),padH()))+'</b>'+(OPT.theory?'<i>'+chordNum(i,padH())+'</i>':'')+'</button>');}
+    if(k==='melody'){var m=padMidi(i,0);c=tint(kcol(mod(m,12)));p=el('<button class="pad"><b>'+octHtml(noteTag(i,padOct(k)))+'</b>'+(OPT.theory?'<i>'+['Root','2nd','3rd','4th','5th','6th','7th'][i%7]+'</i>':'')+pk(i)+'</button>');}
+    else if(k==='chord'){c=tint(kcol(mod(J.key+scale()[i%7],12)));p=el('<button class="pad"><b>'+octHtml(chordTag(i,padOct(k),padH()))+'</b>'+(OPT.theory?'<i>'+chordNum(i,padH())+'</i>':'')+pk(i)+'</button>');}
     else if(k==='drum'&&bare(i)){c='';p=el('<button class="pad none">'+icon('plus')+'<i>Add sound</i></button>');}
     else if(k==='drum'){var d=DRUM_PADS[J.kit[i]],o=drOf(J.kit[i]);c=lineCol('drum',i);p=el('<button class="pad smp">'+padPic(o,d)+'<i>'+esc(drumName(i))+'</i></button>');}
-    else if(k==='fx'){c=lineCol('fx',i);p=el('<button class="pad fxp">'+fxPic(FX[i][0])+'<i>'+FX[i][1]+'</i></button>');}
+    else if(k==='fx'){var x=J.fxp[i];c=x?fxCol(x):'';p=x?el('<button class="pad fxp">'+fxPic(x)+'<i>'+esc(fxName(x))+'</i></button>'):el('<button class="pad none">'+icon('plus')+'<i>Add effect</i></button>');}
     else{var s=J.samp[i];c=s?lineCol('sample',i):'';p=s?el('<button class="pad smp">'+wavePic(s)+'<i>'+esc(s.name)+'</i></button>'):el('<button class="pad none">'+icon('plus')+'<i>Add sound</i></button>');}
-    p.style.background=c;p._i=i;p.setAttribute('aria-label',p.textContent||'Pad');w.appendChild(p);
+    p.style.setProperty('--pc',c);p._i=i;p.setAttribute('aria-label',p.textContent||'Pad');w.appendChild(p);
     if(k==='drum'&&!bare(i)||k==='sample'&&J.samp[i])w.appendChild(on(el('<button class="dots" aria-label="Options for '+esc(k==='drum'?drumName(i):J.samp[i].name)+'">'+DOTS+'</button>'),function(){bubble(p,k==='drum'?drumMenu(i):padMenu(i));}));
+    if(k==='fx'&&x){                                 // holding the pad plays it, so it is picked up by its dots instead
+      var dt=on(el('<button class="dots" aria-label="Options for '+esc(fxName(x))+'">'+DOTS+'</button>'),function(){if(!DRAG)bubble(p,fxMenu(i));});w.appendChild(dt);
+      dt.addEventListener('pointerdown',function(e){if(E.rec||DW&&DW.pad)return;hold(e,p,null,{to:'.pads .pad',menu:function(){return fxMenu(i);},drop:function(t){swapPads('fx',J.fxp,i,t._i);}});});
+    }
     host.appendChild(w);
   })(i);
   if(host._w)return;host._w=1;
   var press=function(p){
     var i=p._i,f;p.classList.add('pressed');
     if(DW&&DW.pad)DW.pad(i);
-    if(INST==='fx'&&DW&&DW.pad&&!E.run){fxTry(i,J.loops[DW.loop]);return function(){p.classList.remove('pressed');};}     // choosing an effect in Steps never starts the track
+    if(INST==='fx'&&DW&&DW.pad&&!E.run){var fl=J.loops[DW.loop];fxTry(fxAt(i),tos(fl),{beats:2,amt:fl.amt});return function(){p.classList.remove('pressed');};}     // choosing an effect in Steps never starts the track
     if(INST==='fx'){p.classList.add('live');f=fxPress(i,FXT);paint();return function(){p.classList.remove('pressed','live');f();paint();};}
     f=noteOn(INST,i);return function(){p.classList.remove('pressed');f();};
   };
@@ -2855,9 +3120,9 @@ function buildPads(){
     if((INST==='drum'||INST==='sample')&&!E.rec&&!(DW&&DW.pad))hold(e,p,function(){return host._ptr[e.pointerId]===q&&q.i===p._i;},{
       lift:function(){q.off();delete host._ptr[e.pointerId];},to:'.pads .pad',
       menu:function(){return INST==='drum'?drumMenu(p._i):padMenu(p._i);},
-      drop:function(t){var L=INST==='drum'?J.kit:J.samp,i=p._i,j=t._i,x=L[i];L[i]=L[j];L[j]=x;J.loops.forEach(function(l){if(l&&l.k===INST)l.ev.forEach(function(v){v.p=v.p===i?j:v.p===j?i:v.p;});});paint();flash($$('.pads .pad')[j]);}});
+      drop:function(t){swapPads(INST,INST==='drum'?J.kit:J.samp,p._i,t._i);}});
   });
-  host.addEventListener('click',function(e){var p=e.target.closest('.pad');if(p&&blank(p._i)&&!DW)soundBox(spot(INST,p._i));});
+  host.addEventListener('click',function(e){var p=e.target.closest('.pad');if(p&&blank(p._i)){if(INST==='fx')fxBox(p._i);else soundBox(spot(INST,p._i));}});
   host.addEventListener('pointermove',function(e){
     var q=host._ptr[e.pointerId];if(!q)return;var t=document.elementFromPoint(e.clientX,e.clientY);t=t&&t.closest('.pad');
     if(!t||t._i===q.i||!t.closest('.pads')||(INST==='sample'&&!J.samp[t._i])||INST==='fx'){q.w=null;return;}
@@ -2866,6 +3131,8 @@ function buildPads(){
   ['pointerup','pointercancel'].forEach(function(n){window.addEventListener(n,function(e){var q=host._ptr[e.pointerId];if(q){q.off();delete host._ptr[e.pointerId];}});});
   host.addEventListener('keydown',function(e){var p=e.target.closest('.pad');if(!p||e.repeat||(e.key!==' '&&e.key!=='Enter')||(INST==='sample'&&!J.samp[p._i]))return;e.preventDefault();var f=press(p);setTimeout(f,220);});
 }
+
+function swapPads(k,L,i,j){var x=L[i];L[i]=L[j];L[j]=x;J.loops.forEach(function(l){if(l&&l.k===k)l.ev.forEach(function(v){v.p=v.p===i?j:v.p===j?i:v.p;});});paint();flash($$('.pads .pad')[j]);}
 
 // ---- dials: slide a finger up or down (or across) to turn, double tap to put one back ----
 var TURN=null;
@@ -3324,7 +3591,7 @@ function stepDrawer(i){
   var is=function(e,p,o){return tune?e.p+7*(e.o||0)===p+7*(o||0):e.p===p;};       // the same note is one line, whichever pad and octave played it
   var here=function(s){if(l.k==='fx')return l.ev.filter(function(e){return s/2>=e.on&&s/2<e.off;});return l.ev.filter(function(e){return Math.round(e.on*2)===s;});};
   var tail=function(s){return tune?l.ev.filter(function(e){return Math.round(e.on*2)<s&&s/2<(e.off===null?e.on+.5:e.off)-.12;}):[];};   // notes still sounding, so a long note looks long
-  var name=function(p,o){return tune?(l.k==='melody'?noteTag(p,o):chordTag(p,o,H)):l.k==='fx'?FX[p][1]:l.k==='drum'?drumName(p):sampleAt(p)?sampleAt(p).name:'Pad '+(p+1);};
+  var name=function(p,o){return tune?(l.k==='melody'?noteTag(p,o):chordTag(p,o,H)):l.k==='fx'?fxName(fxAt(p)):l.k==='drum'?drumName(p):sampleAt(p)?sampleAt(p).name:'Pad '+(p+1);};
   var dialAt=function(b){var v=0;if(l.mv)l.mv.forEach(function(m){if(m[0]<=b+1e-6)v=m[1];});return v;};
   var lines=function(){                              // every line in the loop, top to bottom as its picture shows them
     var L=[];l.ev.forEach(function(e){if(e.on<l.len&&!L.some(function(x){return is(e,x.p,x.o);}))L.push({p:e.p,o:tune?e.o||0:0});});
@@ -3397,7 +3664,7 @@ function stepDrawer(i){
     var many=function(n){if(n<0||n>N)return;put(spread(n,N).map(function(s){return mod(s+(on1.length?on1[0]:0),N);}));},slide=function(d){if(on1.length)put(on1.map(function(s){return mod(s+d,N);}));};
     on(q[0],function(){many(on1.length-1);});on(q[1],function(){many(on1.length+1);});on(q[2],function(){slide(-1);});on(q[3],function(){slide(1);});d.b.appendChild(w);
   };
-  var paintPads=function(){$$('.pads .pad').forEach(function(p){cls(p,'aim',p._i===sel);if(tune){var t=name(p._i,oct);if(p._t!==t){p._t=t;$('b',p).innerHTML=octHtml(t);p.setAttribute('aria-label',octSay(t));}}if((l.k==='drum'||l.k==='sample')&&!p.classList.contains('none'))p.style.background=lineCol(l.k,p._i);});};       // drums and samples take the colours of their steps while you are here
+  var paintPads=function(){$$('.pads .pad').forEach(function(p){cls(p,'aim',p._i===sel);if(tune){var t=name(p._i,oct);if(p._t!==t){p._t=t;$('b',p).innerHTML=octHtml(t);p.setAttribute('aria-label',octSay(t));}}if((l.k==='drum'||l.k==='sample')&&!p.classList.contains('none'))p.style.setProperty('--pc',lineCol(l.k,p._i));});};       // drums and samples take the colours of their steps while you are here
   d.paint=paintPads;
   d.tick=function(b){var x=l.on?Math.floor(mod(b-E.g-(l.ph||0),l.len)*2):-1;if(x!==d.now){if(cells[d.now])cells[d.now].classList.remove('go');d.now=x;if(cells[x])cells[x].classList.add('go');}};
   d.tab=function(k){if(k!==l.k)d.close();};
@@ -3412,7 +3679,7 @@ function spot(k,i){
   var d=J.kit[i],D=DRUM_PADS[d],none=bare(i),o=drOf(d),add=none||o&&o.add;      // a sound put on an empty pad is not standing in for a drum, so there is nothing to put back
   return {k:k,i:i,own:add?null:{id:'dr_'+D.id,name:D.label,bt:true},get:function(){return bare(i)?null:drOf(d);},put:function(s){J.dr=J.dr||{};if(s){if(add)s.add=1;J.dr[d]=s;if(J.gone)delete J.gone[d];}else delete J.dr[d];}};
 }
-function blank(i){return INST==='sample'?!J.samp[i]:INST==='drum'&&bare(i);}
+function blank(i){return INST==='fx'?!J.fxp[i]:INST==='sample'?!J.samp[i]:INST==='drum'&&bare(i);}
 function padPic(o,d){if(!o||o.id==='dr_'+d.id)return icon(d.icon);var x=DRUM_PADS.find(function(q){return 'dr_'+q.id===o.id;}),n=x?x.icon:LIB[o.id]&&LIB[o.id].ic;return n?icon(n):wavePic(o);}
 function drumName(p){var o=drOf(J.kit[p]);return o?o.name:DRUM_PADS[J.kit[p]].label;}
 function padMenu(i){return [['tune','Shape the sound',function(){shapeBox(spot('sample',i));}],['swap','Swap for another',function(){soundBox(spot('sample',i));}],['copy','Copy to an empty pad',function(){var f=J.samp.slice(0,OPT.count).indexOf(null);if(f<0){toast('All pads are full');return;}var s=J.samp[i],c=Object.assign({},s);if(s.ed)c.ed=Object.assign({},s.ed);J.samp[f]=c;paint();flash(padAt(f));}],['bin','Remove',function(){emptyPad(i);},1]];}
@@ -3439,14 +3706,14 @@ function soundBox(T){                                // pick a sound: tap to hea
   g.append(on(el('<button class="chip tall recw">'+icon('rec')+'Record my own</button>'),function(){micBox(T,landed);}),on(el('<button class="chip tall impw">'+icon('folder')+'Import a file</button>'),function(){importTo(T,landed);}));
   var here=[];for(var q=0;q<OPT.count;q++)if(q!==T.i){var h0=T.k==='drum'?!bare(q)&&(drOf(J.kit[q])||{id:'dr_'+DRUM_PADS[J.kit[q]].id}):J.samp[q];if(h0)here.push(h0);}      // what your other pads already play, faded with a tick
   var mini=function(d,s,col,pickIt){
-    var o=on(el('<button class="pad mini" style="background:'+col+'">'+wavePic(s)+'<i>'+esc(s.name)+'</i></button>'),function(){$$('.lib .mini',b).forEach(function(q){cls(q,'on',q===o);q.setAttribute('aria-pressed',q===o);});pickIt();getAC();playSample(mine||libSound(sel),AC.currentTime+.01,drumOut);dn.disabled=false;dn.textContent=(old?'Use ':'Add ')+s.name;cls(del,'show',mine);});var two=here.some(function(x){return s.m?x.id===s.id&&x.name===s.name&&JSON.stringify(x.ed||0)===JSON.stringify(s.ed||0):x.id===s.id&&!shaped(x);});if(two){o.classList.add('used');o.setAttribute('aria-label',s.name+', already on a pad');o.appendChild(el('<span class="tk">'+icon('check')+'</span>'));}
+    var o=on(el('<button class="pad mini" style="--pc:'+col+'">'+wavePic(s)+'<i>'+esc(s.name)+'</i></button>'),function(){$$('.lib .mini',b).forEach(function(q){cls(q,'on',q===o);q.setAttribute('aria-pressed',q===o);});pickIt();getAC();playSample(mine||libSound(sel),AC.currentTime+.01,drumOut);dn.disabled=false;dn.textContent=(old?'Use ':'Add ')+s.name;cls(del,'show',mine);});var two=here.some(function(x){return s.m?x.id===s.id&&x.name===s.name&&JSON.stringify(x.ed||0)===JSON.stringify(s.ed||0):x.id===s.id&&!shaped(x);});if(two){o.classList.add('used');o.setAttribute('aria-label',s.name+', already on a pad');o.appendChild(el('<span class="tk">'+icon('check')+'</span>'));}
     d.appendChild(o);return o;
   };
   var del=on(el('<button class="chip del">'+icon('bin')+'Delete</button>'),function(){var m=mine;MYS=MYS.filter(function(x){return x!==m;});write('pads-stage-mysounds',MYS);var t=T;b.guard=null;b.close();soundBox(t);toast(m.name+' deleted','Undo',function(){MYS.unshift(m);write('pads-stage-mysounds',MYS);});});
   if(MYS.length){var h=el('<div class="mysh"><div class="lab">My sounds</div></div>');h.appendChild(del);b.appendChild(h);var md=el('<div class="g4 lib"></div>');b.appendChild(md);MYS.forEach(function(m){decode(m);mini(md,m,soundCol(m,0),function(){mine=m;sel=null;});});}
   (T.k==='drum'?DRUMSHELF:SHELF).forEach(function(c){
     b.appendChild(el('<div class="lab" style="margin:2px 0 7px">'+c[0]+'</div>'));var d=el('<div class="g4 lib"></div>');b.appendChild(d);
-    c[1].forEach(function(id){var o=mini(d,LIB[id],TONICS[HUE[id]].color,function(){sel=id;mine=null;});cls(o,'on',id===sel);});});
+    c[1].forEach(function(id){var o=mini(d,LIB[id],soundCol(LIB[id],0),function(){sel=id;mine=null;});cls(o,'on',id===sel);});});
   b.guard={dirty:function(){return mine||sel!==first;},undo:function(){}};
   b.done(function(){
     if(mine){var c=JSON.parse(JSON.stringify(mine,function(k,v){return k==='buf'||k==='wv'?undefined:v;}));delete c.m;c.buf=mine.buf;if(T.own)c.bt=false;T.put(c);}
@@ -3455,7 +3722,65 @@ function soundBox(T){                                // pick a sound: tap to hea
   });
   var dn=$('.foot .wide',b);if(!old)dn.disabled=true;var cur=$('.lib .on',b);if(cur){var y=cur.getBoundingClientRect().bottom-$('.foot',b).getBoundingClientRect().top+14;if(y>0)b.scrollTop+=y+40;}
 }
-function soundCol(s,i){return TONICS[s&&s.id in HUE?HUE[s.id]:[4,0,3,5,2,7,9,1,10,8,6,11][mod(i,12)]].color;}
+// ---- effect pads: the same three dots as the drums and samples. Swap one, copy it, or open it up and turn its dials ----
+function fxMenu(i){return [['tune','Shape the effect',function(){fxShape(i);}],['swap','Swap for another',function(){fxBox(i);}],['copy','Copy to an empty pad',function(){var f=J.fxp.indexOf(null);if(f<0){toast('All pads are full');return;}J.fxp[f]=JSON.parse(JSON.stringify(J.fxp[i]));paint();flash(padAt(f));}],['bin','Remove',function(){var x=J.fxp[i];fxPut(i,null);paint();toast(fxName(x)+' removed','Undo',function(){J.fxp[i]=x;paint();});},1]];}
+var MYFX=[];
+function fxSame(a,b){return a.id===b.id&&JSON.stringify(fxSet(a))===JSON.stringify(fxSet(b));}
+function fxKeep(f,say){                              // an effect you have shaped, kept for any track. Never writes over anything without asking
+  var names=Object.keys(FXD).map(function(k){return FXD[k].n.toLowerCase();}),same=function(n){return MYFX.find(function(x){return x.name.toLowerCase()===n.toLowerCase();});},taken=function(n){return same(n)||names.indexOf(n.toLowerCase())>=0;},
+    free=function(n){var x=2,b=n.replace(/ \d+$/,'').slice(0,13);while(taken(b+' '+x))x++;return b+' '+x;},nm=fxName(f),o=same(nm),
+    put=function(name,over){var c={id:f.id,name:name,m:Date.now()};if(f.set)c.set=Object.assign({},f.set);var was=MYFX.slice();MYFX=[c].concat(MYFX.filter(function(x){return x!==over;}));if(!write('pads-stage-myfx',MYFX)){MYFX=was;toast('Not saved: this device is out of room');return;}toast(name+' is in My effects');if(say)say(name);};
+  if(!o)return put(taken(nm)?free(nm):nm);twice(o.name,function(){put(free(nm));},function(){put(nm,o);});
+}
+function fxHush(){if(fxTry.end)fxTry.end();}
+function fxBox(i){                                   // pick an effect: tap to hear it on your own loops, Done puts it on the pad
+  var was=J.fxp[i],pick=null,b=popup(was?'Swap '+fxName(was):'Add an effect');lift(b);b.classList.add('fxs');
+  var here=J.fxp.filter(function(x,q){return x&&q!==i;}),mini=function(d,f){
+    var o=on(el('<button class="pad mini fxm" style="--pc:'+fxCol(f)+'">'+fxPic(f)+'<i>'+esc(fxName(f))+'</i></button>'),function(){$$('.lib .mini',b).forEach(function(q){cls(q,'on',q===o);q.setAttribute('aria-pressed',q===o);});pick=f;fxTry(f,FXT);dn.disabled=false;dn.textContent=(was?'Use ':'Add ')+fxName(f);cls(del,'show',f.m);});
+    if(here.some(function(x){return fxSame(x,f);})){o.classList.add('used');o.setAttribute('aria-label',fxName(f)+', already on a pad');o.appendChild(el('<span class="tk">'+icon('check')+'</span>'));}
+    cls(o,'on',was&&fxSame(was,f)&&fxName(was)===fxName(f));d.appendChild(o);};
+  var del=on(el('<button class="chip del">'+icon('bin')+'Delete</button>'),function(){var m=pick;MYFX=MYFX.filter(function(x){return x!==m;});write('pads-stage-myfx',MYFX);b.guard=null;b.close();fxBox(i);toast(m.name+' deleted','Undo',function(){MYFX.unshift(m);write('pads-stage-myfx',MYFX);});});
+  var group=function(t,L){var h=el('<div class="mysh"><div class="lab">'+t+'</div></div>'),d=el('<div class="g4 lib"></div>');if(L===MYFX)h.appendChild(del);b.append(h,d);L.forEach(function(f){mini(d,f);});};
+  if(MYFX.length)group('My effects',MYFX);
+  FXSHELF.forEach(function(g){group(g[0],g[1].map(function(id){return {id:id};}));});
+  b.guard={dirty:function(){return !!pick&&!(was&&fxSame(pick,was)&&fxName(pick)===fxName(was));},undo:function(){}};b.onclose=fxHush;
+  b.done(function(){if(!pick||was&&fxSame(pick,was)&&fxName(pick)===fxName(was))return;var c={id:pick.id};if(pick.name)c.name=pick.name;if(pick.set)c.set=Object.assign({},pick.set);fxPut(i,c);paint();setTimeout(function(){flash(padAt(i));},0);});
+  var dn=$('.foot .wide',b);if(!was)dn.disabled=true;
+}
+function fxShape(i){                                 // every dial changes the pad there and then, so a loop that uses it follows
+  var f=J.fxp[i],D=FXD[f.id],orig=JSON.stringify([f.name,f.set]),shot=function(){return JSON.stringify([fxName(f),fxSet(f)]);},first=shot();
+  var b=popup('Shape the effect');lift(b);b.classList.add('shp','fxe');
+  var n=el('<input class="name" maxlength="16" aria-label="Effect name">');n.value=fxName(f);n.addEventListener('input',function(){var v=n.value.trim();if(v&&v!==D.n)f.name=v;else delete f.name;});$('.oh h2',b).replaceWith(n);
+  var top=el('<div class="acts"></div>'),rs=on(el('<button class="chip rst">'+icon('reset')+'Reset</button>'),function(){delete f.set;all();});
+  top.append(on(el('<button class="chip">'+icon('dice')+'Random</button>'),function(){var R=Math.random;D.k.forEach(function(k){set(k,k.list?k.list[Math.floor(R()*k.list.length)]:k.k==='amt'?1-.4*Math.max(0,R()-.4):k.k==='tone'?(R()<.4?R()*1.4-.7:0):k.min+R()*(k.max-k.min));});all();}),rs);b.appendChild(top);
+  var col=fxCol(f),see=el('<div class="fxv"><button class="pad fxp" aria-label="Hear it" style="--pc:'+col+'"></button><div class="scp"><canvas></canvas></div></div>'),face=$('.pad',see),cv=$('canvas',see);b.appendChild(see);
+  var set=function(k,v){if(!k.list){v=Math.max(k.min,Math.min(k.max,Math.round(v/k.st)*k.st));v=+v.toFixed(3);}var o=f.set=f.set||{};if(Math.abs(v-k.d)<1e-6)delete o[k.k];else o[k.k]=v;if(!Object.keys(o).length)delete f.set;},get=function(k){return fxSet(f)[k.k];},dials=[];
+  var N=D.k.length,r=el('<div class="kn k'+N+'"></div>');b.appendChild(r);
+  D.k.forEach(function(k){
+    var c=el('<div class="kc"></div>'),v=el('<small></small>'),say=function(x){return k.list?k.say(k.list[Math.round(x)]):(k.say||pct)(x);},at=function(){return k.list?Math.max(0,k.list.findIndex(function(q){return Math.abs(q-get(k))<1e-6;})):get(k);},show=function(){v.textContent=say(at());};
+    var d=dial(c,{label:k.l,min:k.list?0:k.min,max:k.list?k.list.length-1:k.max,def:k.list?k.list.indexOf(k.d):k.d,step:k.list?1:k.st,get:at,set:function(x){set(k,k.list?k.list[Math.round(x)]:x);show();look();},say:say,end:function(){hear();}});
+    c.appendChild(v);show();r.appendChild(c);dials.push(function(){d.sync();show();});});
+  var look=function(){face.innerHTML=fxPic(f);cls(rs,'dim',!f.set);},all=function(){dials.forEach(function(q){q();});look();hear();};
+  // while it plays: above, what goes in. Below, what comes out
+  var shut=false,tap=null,pts=[],raf=0,hear=function(){
+    J.loops.forEach(function(l){if(l&&l.k==='fx'&&l.ev.some(function(e){return e.p===i;}))fxTouch(l);});var o,u=E.run&&J.loops.find(function(l){return l&&l.k==='fx'&&l.on&&l.ev.some(function(e){return e.p===i&&fxCovers(l,e,beat());});});
+    if(u){fxHush();o={X:recX(u,tos(u)[0]||'all'),t:AC.currentTime,len:(D.hear||2)*60/J.bpm};}else{fxTry(f,FXT);o=fxTry.on;}          // a loop is already playing it, so listen to that one rather than adding a second
+    if(!tap||tap.X!==o.X){untap();var a=AC.createAnalyser(),z=AC.createAnalyser();a.fftSize=z.fftSize=2048;o.X.inp.connect(a);o.X.end.connect(z);tap={X:o.X,a:a,z:z,d:new Float32Array(2048)};}
+    tap.t=o.t;tap.len=o.len;pts=[];cancelAnimationFrame(raf);run();
+  },untap=function(){if(tap){tap.X.inp.disconnect(tap.a);tap.X.end.disconnect(tap.z);tap=null;}},peak=function(q){q.getFloatTimeDomainData(tap.d);var m=0;for(var j=0;j<2048;j+=2)m=Math.max(m,Math.abs(tap.d[j]));return m;};
+  var draw=function(){
+    var W=cv.clientWidth,H=cv.clientHeight,q=Math.min(3,devicePixelRatio||1);if(!W)return;if(cv.width!==Math.round(W*q)){cv.width=Math.round(W*q);cv.height=Math.round(H*q);}var c=cv.getContext('2d'),tx=getComputedStyle(b).color;c.setTransform(q,0,0,q,0,0);c.clearRect(0,0,W,H);
+    var P=10,w=W-2*P,top=.05;pts.forEach(function(p){top=Math.max(top,p[1],p[2]);});var row=function(y,h,k,fs){c.fillStyle=fs;c.beginPath();c.rect(P,y-.5,w,1);var last=P;pts.forEach(function(p){var x=P+Math.min(1,p[0])*w,z=Math.max(.5,p[k]/top*h);c.rect(last,y-z,Math.max(1,x-last+.3),2*z);last=x;});c.fill();};
+    var hh=(H/2-17)/2;row(14+hh,hh,1,'color-mix(in srgb,'+tx+' 45%,transparent)');row(H/2+14+hh,hh,2,col);
+    c.fillStyle=tx;c.globalAlpha=.6;c.font='600 9px '+getComputedStyle(b).fontFamily;c.fillText('Before',P,11);c.fillText('After',P,H/2+11);c.globalAlpha=1;
+  },run=function(){if(shut||!tap)return;var x=(AC.currentTime-tap.t)/tap.len;if(x>=0)pts.push([x,peak(tap.a),peak(tap.z)]);draw();if(x<1)raf=requestAnimationFrame(run);};
+  on(face,function(){hear();});on(cv,function(){hear();});
+  b.guard={dirty:function(){return shot()!==first;},undo:function(){var o=JSON.parse(orig);if(o[0])f.name=o[0];else delete f.name;if(o[1])f.set=o[1];else delete f.set;}};
+  b.onclose=function(){shut=true;fxHush();untap();J.loops.forEach(function(l){if(l&&l.k==='fx'){l.uid=0;if(l.ev.some(function(e){return e.p===i;}))fxTouch(l);}});$('.pads')._h='';paint();};
+  var ft=el('<div class="foot g3"></div>');ft.append(on(el('<button class="wide">'+MT_PLAY_SVG+'Hear it</button>'),function(){hear();}),on(el('<button class="wide">'+icon('save')+'Save as my own</button>'),function(){fxKeep(f,function(x){f.name=n.value=x;});}),on(el('<button class="wide main">Done</button>'),function(){b.close();}));b.appendChild(ft);
+  look();requestAnimationFrame(draw);
+}
+function soundCol(s,i){return tint(TONICS[s&&s.id in HUE?HUE[s.id]:[4,0,3,5,2,7,9,1,10,8,6,11][mod(i,12)]].color);}
 // ---- the sound editor ----
 var KNOBS=[
   ['Play',[['tune','Pitch',-12,12,0,1,function(v){return v?Math.abs(v)+(Math.abs(v)===1?' step ':' steps ')+(v>0?'up':'down'):'Normal';}],['bend','Bend',-12,12,0,1,function(v){return v?(v>0?'Up ':'Down ')+Math.abs(v):'Off';}],['wob','Wobble',0,1,0,.01],['roll','Roll',1,8,1,1,function(v){return v>1?v+' hits':'Off';}]]],
@@ -3606,7 +3931,7 @@ function micBox(T,done){
 // ---- tracks: saving is something you choose to do ----
 function snap(){var j=JSON.parse(JSON.stringify(J,function(k,v){return k==='buf'||k==='uid'||k==='wv'?undefined:v;}));j.fill=null;return j;}
 function sig(j){                                      // everything you would miss. Which loops happen to be on does not count
-  return JSON.stringify([j.loops.map(function(l){if(!l)return 0;var o={};Object.keys(l).sort().forEach(function(k){if(l[k]!==undefined&&k!=='on'&&k!=='uid'&&k!=='id'&&k!=='tone')o[k]=k==='amt'&&l[k]===1?undefined:l[k];});return o;}),j.key,j.minor,j.bpm,j.swing||0,j.beat,j.bv===undefined?1:j.bv,j.kit,j.samp.map(function(x){return x&&[x.id,x.name,x.vol===undefined?1:x.vol,x.tune||0,x.ed||0];}),Object.keys(j.gone||{}).join(),j.kit&&j.kit.join(),Object.keys(j.dr||{}).sort().map(function(k){var x=j.dr[k];return [k,x.id,x.name,x.vol===undefined?1:x.vol,x.tune||0,x.ed||0,!!x.bt];})]);
+  return JSON.stringify([j.loops.map(function(l){if(!l)return 0;var o={};Object.keys(l).sort().forEach(function(k){if(l[k]!==undefined&&k!=='on'&&k!=='uid'&&k!=='id'&&k!=='tone')o[k]=k==='amt'&&l[k]===1?undefined:l[k];});return o;}),j.key,j.minor,j.bpm,j.swing||0,j.beat,j.bv===undefined?1:j.bv,j.kit,j.samp.map(function(x){return x&&[x.id,x.name,x.vol===undefined?1:x.vol,x.tune||0,x.ed||0];}),Object.keys(j.gone||{}).join(),j.kit&&j.kit.join(),Object.keys(j.dr||{}).sort().map(function(k){var x=j.dr[k];return [k,x.id,x.name,x.vol===undefined?1:x.vol,x.tune||0,x.ed||0,!!x.bt];}),(j.fxp||[]).concat(j.fxb||[]).map(function(x){return x&&[x.id,x.name||'',x.set||0];})]);
 }
 function hasWork(){return J.loops.some(Boolean);}
 function unsaved(){var s=SAVED.find(function(x){return x.id===J.id;});return hasWork()&&(!s||sig(s)!==sig(snap()));}
@@ -3657,7 +3982,7 @@ function example(){
   put(3,{k:'melody',name:'Tune',vol:1.1,ev:n(tone('Flute'),[[0,4,1.4],[1.5,3,.45],[2,2,1.4],[4,2,.9],[5,0,1.9],[8,4,1.4],[9.5,6,1.4],[11,4,.9],[12,3,1.4],[13.5,1,1.9]],1),len:16});
   put(4,{k:'drum',name:'Shaker',vol:.8,ev:n(null,[0,1,2,3,4,5,6,7].map(function(i){return [i/2,9,.4];}).concat([[1,7,.4],[3,7,.4]]),0),len:4});
   put(5,{k:'sample',name:'Hits',vol:.8,ev:n(null,[[0,3,.45],[7.5,4,.45],[13,2,.45]],0),len:16});
-  put(6,{k:'fx',name:'Build up',ev:[{p:6,o:0,tone:null,on:12,off:16}],mv:[[0,-.85],[2,-.65],[4,-.45],[6,-.25],[8,0]],to:[],len:16});
+  put(6,{k:'fx',name:'Build up',ev:[{p:5,o:0,tone:null,on:12,off:16}],mv:[[0,-.85],[2,-.65],[4,-.45],[6,-.25],[8,0]],to:[],len:16});
   return j;
 }
 // the first time the app is opened: three things to know, and a track to hear. Settings can bring it back
@@ -3693,7 +4018,12 @@ function settingsSheet(){
   pick(sec(b,'Font'),'g2',[["'Liberation Sans'",'Liberation Sans'],["'Josefin Sans'",'Josefin Sans'],["'Atkinson Hyperlegible'",'Atkinson'],["'Nunito'",'Nunito']],SET.font,function(v){SET.font=v;look();keep();});
   var a=sec(b,'Accent colour'),w=el('<div class="sw"></div>');TOKENS.accents.forEach(function(x){var c=TOKENS.vars[SET.theme+'-'+x[0]]['--active-color'],q=el('<button aria-label="'+x[1]+' accent"><i style="background:'+c+'"></i>'+x[1]+'</button>');cls(q,'on',SET.accent===x[0]);on(q,function(){SET.accent=x[0];look();keep();$$('button',w).forEach(function(z){cls(z,'on',z===q);});});w.appendChild(q);});a.appendChild(w);
   var v=sec(b,'Volume');[['Everything','master','Master volume'],['Drums and samples','drums','Drum volume']].forEach(function(q){var r=srow(v,q[0]),n=el('<b class="vp">'+pct(VOL[q[1]])+'</b>');r.classList.add('vr');r.append(slider(0,1,.05,VOL[q[1]],q[2],function(x){VOL[q[1]]=x;n.textContent=pct(x);setVol();keep();$('.row')._k='';}),n);});
-  var p=sec(b,'Pads');pick(srow(p,'Number of pads'),'g2',[[8,'8'],[12,'12']],OPT.count,function(x){OPT.count=x;keep();paint();});
+  var p=sec(b,'Pads'),pv=el('<div class="pvw" aria-hidden="true"></div>'),seen=function(){pv.innerHTML='';var kk=OPT.keys?[59,77]:null;[[0,60],[2,62],[4,64],[5,65]].forEach(function(q){pv.appendChild(el('<div class="pad" style="--pc:'+tint(kcol(q[0]))+'"><b>'+noteName(q[1])+'<sup>4</sup></b>'+(kk?piano([q[1]],kk):'')+'</div>'));});cls(pv,'keyed',kk);},redo=function(){keep();look();seen();paint();};p.appendChild(pv);
+  pick(p,'g2',[['fill','Filled'],['line','Outline']],OPT.look,function(x){OPT.look=x;redo();});
+  var tw=el('<div class="tints"></div>'),tn=el('<small></small>'),tr=srow(p,'Pad colour');tr.classList.add('fit');tr.appendChild(tn);var tsay=function(){tn.textContent=TINTS.find(function(t){return t[0]===(OPT.tint||'');})[1];$$('button',tw).forEach(function(q){cls(q,'on',q._c===(OPT.tint||''));q.setAttribute('aria-pressed',q._c===(OPT.tint||''));});};
+  TINTS.forEach(function(t){var q=el('<button aria-label="'+t[1]+' pads"><i'+(t[0]?' style="background:'+t[0]+'"':' class="all"')+'></i></button>');q._c=t[0];on(q,function(){OPT.tint=t[0];tsay();redo();});tw.appendChild(q);});p.appendChild(tw);tsay();
+  togg(p,'Piano on the pads','Shows the keys each pad plays',function(){return OPT.keys;},function(x){OPT.keys=x;redo();});seen();
+  pick(srow(p,'Number of pads'),'g2',[[8,'8'],[12,'12']],OPT.count,function(x){OPT.count=x;keep();paint();});
   togg(p,'Show theory','Chord numbers and scale steps',function(){return OPT.theory;},function(x){OPT.theory=x;keep();paint();});
   togg(p,'Pad vibration','Vibrate when you tap a pad',function(){return OPT.vibe;},function(x){OPT.vibe=x;keep();});
   togg(p,'Play in the background','Carries on if the screen locks',function(){return OPT.bg;},function(x){OPT.bg=x;keep();});
@@ -3714,14 +4044,19 @@ function boot(){
   var s=read('pads-stage-set',null);HADSET=!!s;if(s){Object.assign(SET,s.set);if(s.v!==3)delete s.opt.swap;Object.assign(OPT,s.opt);Object.assign(VOL,s.vol);if(KIND[OPT.tab])INST=OPT.tab;}
   SAVED=read('pads-stage-saved',[]).map(function(j){return retitle(j&&j.v>=3?modern(j):j);});if(App.booting)App.booting();MINE=read('pads-stage-sounds',[]);J=retitle(modern(read('pads-stage-draft',null)))||newJingle(nextName());
   look();build();paint();
-  MYS=read('pads-stage-mysounds',[]);bakeAll();if(allSounds(J).some(function(x){return x.src;}))document.addEventListener('pointerdown',function(){allSounds(J).forEach(decode);},{once:true});
+  MYS=read('pads-stage-mysounds',[]);MYFX=read('pads-stage-myfx',[]).filter(function(f){return FXD[f.id];});bakeAll();if(allSounds(J).some(function(x){return x.src;}))document.addEventListener('pointerdown',function(){allSounds(J).forEach(decode);},{once:true});
 }
 
 // ================= the app itself: storage, old setups, Android, About =================
-var VERSION='1.2.1',BUILD=4;
+var VERSION='1.3.0',BUILD=5;
 // Shown once after an update, never on a fresh install, and any time from Settings, About.
 // BUILD must match versionCode in android/app/build.gradle. Order: New, then Improved, then Fixed, always.
+// The number at the end is the build a line arrived in. Someone updating sees every line newer than the build they had
 var WHATS_NEW=[
+  ['New','28 effects to choose from, 16 of them new. Tap the three dots on an effect pad to swap it, or change it with dials.',5],
+  ['New','Save an effect you have shaped, and use it in any track.',5],
+  ['New','Melody and chord pads show which piano keys they play.',5],
+  ['New','Choose how the pads look in Settings: filled or outlined, colourful or all one colour.',5],
   ['New','Everything on one screen: your loops at the top, the pads underneath.'],
   ['New','Up to 24 loops, each 4, 8, 16 or 32 beats long. Swipe for the second twelve.'],
   ['New','Effects such as Reverse, Scratch and Tape stop. Hold them live, or record them as a loop.'],
@@ -3749,7 +4084,7 @@ STORE={data:{},db:null,
   },
   put:function(k,t){
     var self=this,had=this.data[k];if(had===t)return;this.data[k]=t;
-    var bad=function(){if(self.data[k]===t)self.data[k]=had;if(k!=='pads-stage-saved')return;SAVED=read(k,[]).map(retitle);paint();toast('Not saved: this device is out of room for tracks. Delete one you do not need, then try again');};
+    var bad=function(){if(self.data[k]===t)self.data[k]=had;if(k!=='pads-stage-saved')return;SAVED=read(k,[]).map(function(j){return retitle(j&&j.v>=3?modern(j):j);});paint();toast('Not saved: this device is out of room for tracks. Delete one you do not need, then try again');};
     if(!this.db){try{localStorage.setItem(k,t);}catch(e){throw e;}return;}
     try{var x=this.db.transaction('kv','readwrite');x.objectStore('kv').put(t,k);x.onabort=x.onerror=bad;}catch(e){throw e;}
   }};
@@ -3838,22 +4173,22 @@ function histSync(){
 window.addEventListener('popstate',function(){if(HIST.busy){HIST.busy=false;histSync();return;}if(HIST.n>0)HIST.n--;App.back();setTimeout(histSync,350);});
 ['click','pointerup','keyup'].forEach(function(n){document.addEventListener(n,function(){setTimeout(histSync,30);},true);});
 // ---- About and What's New ----
-function whatsNew(){
+function whatsNew(had){                              // had: the build they had before. Nothing given: just this version
   var b=popup('What\u2019s New'),c={New:'#7aa2f7',Improved:'#b070e8',Fixed:'#e0a800'},lt=SET.theme==='light';if(lt)c={New:'#2f5fd0',Improved:'#7a3fc0',Fixed:'#8a5f00'};
   b.appendChild(el('<div class="lab" style="margin:-4px 0 12px">Version '+VERSION+'</div>'));
-  WHATS_NEW.forEach(function(x){b.appendChild(el('<div class="wn"><b style="color:'+c[x[0]]+'">'+x[0]+'</b><span>'+esc(x[1])+'</span></div>'));});b.done();$('.foot .wide',b).textContent='Got it';
+  had=typeof had==='number'?had:BUILD-1;WHATS_NEW.filter(function(x){return (x[2]||3)>had;}).forEach(function(x){b.appendChild(el('<div class="wn"><b style="color:'+c[x[0]]+'">'+x[0]+'</b><span>'+esc(x[1])+'</span></div>'));});b.done();$('.foot .wide',b).textContent='Got it';
 }
 App.about=function(sheet){
   sheet.appendChild(on(el('<button class="wide" style="margin-top:14px">About Pads Loop Lab</button>'),function(){
     var b=popup('About'),a=el('<div class="abt"><img alt="" src="'+APP_IMAGE+'"><b>Pads Loop Lab</b><small>Version '+VERSION+'</small><p>Play pads that always fit, loop what you play, and turn loops on and off to make a track</p></div>');b.appendChild(a);
-    var w=el('<button>What\u2019s New in '+VERSION+'</button>');on(w,whatsNew);
+    var w=el('<button>What\u2019s New in '+VERSION+'</button>');on(w,function(){whatsNew();});
     a.appendChild(el('<a href="https://dataetude.co.uk/pads-lab/guide.html" target="_blank" rel="noopener">Guides at dataetude.co.uk</a>'));a.appendChild(w);a.appendChild(el('<a href="https://dataetude.co.uk/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>'));a.appendChild(el('<a href="mailto:support@dataetude.co.uk?subject=Pads%20Loop%20Lab">Contact Us</a>'));
     a.appendChild(el('<em>Made with <svg viewBox="0 0 24 24" width="11" height="11" aria-label="love"><path fill="#F6A8B0" d="M12 21S3 14.6 3 8.6A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 9 2.6C21 14.6 12 21 12 21z"/></svg> by Data Etude Studios</em>'));
   }));
 };
 // the recordings are made ready straight after opening, one instrument at a time, so the first note is already the real one
 STORE.open(function(){carryOver(function(o){boot();histSync();warmUp();
-  if(o&&o.was)setTimeout(function(){SET.wn=BUILD;keepSet();whatsNew();},900);else{if((SET.wn||0)<BUILD){SET.wn=BUILD;keepSet();}greet();}
+  if(o&&o.was)setTimeout(function(){SET.wn=BUILD;keepSet();whatsNew(0);},900);else{var had=SET.wn||0;if(had<BUILD){SET.wn=BUILD;keepSet();}if(had&&had<BUILD)setTimeout(function(){whatsNew(had);},900);greet();}
 });});
 
 </script>
