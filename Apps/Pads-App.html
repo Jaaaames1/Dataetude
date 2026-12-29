@@ -2603,7 +2603,7 @@ function takeStart(){
   m.start(500);return true;
 }
 
-// ---- Pads Loop Lab, version 1.2.0 ----
+// ---- Pads Loop Lab, version 1.2.1 ----
 var KIND={melody:{l:'Melody',c:'#5b9bd5',i:'melody'},chord:{l:'Chords',c:'#7a5dc7',i:'chords'},drum:{l:'Drums',c:'#4f9a75',i:'drum'},sample:{l:'Samples',c:'#c75c8e',i:'mic'},fx:{l:'Effects',c:'#d0823a',i:'fx'}};
 var BEATS=[['simple','Simple'],['disco','Disco'],['rock','Rock'],['breakdown','Break']];
 var DOTS='<svg width="4" height="16" viewBox="0 0 4 16" fill="currentColor" aria-hidden="true"><circle cx="2" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/></svg>';
@@ -3588,7 +3588,7 @@ function micBox(T,done){
   };
   var go=function(){
     m.onclick=null;stop();paint();
-    var no=function(){if(shut)return;idle();st.textContent='The microphone is not available here. Open this page in your browser to record';};
+    var no=function(e){if(shut)return;idle();st.textContent=e&&e.name==='NotAllowedError'&&window.top===window?'Allow the microphone to record a sound. If you are not asked, turn it on in your '+(NATIVE?'phone':'browser')+'\u2019s settings':NATIVE?'The microphone did not start. Close other apps that may be using it, then try again':'The microphone is not available here. Open this page in your browser to record';};
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return no();
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
       stream=s;if(shut)return off();var n=3;m.className='mic cnt';m.textContent=n;st.textContent='';
@@ -3718,7 +3718,7 @@ function boot(){
 }
 
 // ================= the app itself: storage, old setups, Android, About =================
-var VERSION='1.2.0',BUILD=3;
+var VERSION='1.2.1',BUILD=4;
 // Shown once after an update, never on a fresh install, and any time from Settings, About.
 // BUILD must match versionCode in android/app/build.gradle. Order: New, then Improved, then Fixed, always.
 var WHATS_NEW=[
@@ -3735,6 +3735,7 @@ var WHATS_NEW=[
   ['Improved','Drums and samples are louder and fuller, and chord patterns sit on a loop pad of their own.'],
   ['Improved','All four beats are rewritten, and there are five more chord patterns.'],
   ['Improved','Clear layouts for tablets, computers and phones held sideways.'],
+  ['Improved','The app only asks for the microphone when you record a sound.'],
   ['Fixed','Harmonic minor patterns now play their true chords.'],
   ['Fixed','Your saved setups are under Tracks, ready to open.']
 ];
