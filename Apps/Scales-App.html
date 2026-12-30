@@ -1569,6 +1569,29 @@ var ICON_PATHS={
   bin:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>'
 };
 function icon(n,sz){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"'+(sz?' style="width:'+sz+';height:'+sz+'"':'')+'>'+ICON_PATHS[n]+'</svg>';}
+// Android app only: Google Play's own rating card. Offered only after a finished
+// Tempo Trainer session has been stopped (nothing playing), once the app has been
+// used on 3 different days, at most once every 120 days and 3 times in total.
+// Google decides whether the card actually shows, and never more often than its own limit.
+var REVIEW_KEY='psl_review';
+function reviewState(){try{var r=JSON.parse(localStorage.getItem(REVIEW_KEY)||'{}');return r&&typeof r==='object'?r:{};}catch(e){return{};}}
+function reviewSave(r){try{localStorage.setItem(REVIEW_KEY,JSON.stringify(r));}catch(e){}}
+function reviewNoteDay(){
+  var r=reviewState(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  if(r.lastDay!==day){r.lastDay=day;r.days=(r.days||0)+1;reviewSave(r);}
+}
+function maybeAskForReview(){
+  try{
+    var P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview;
+    if(!P||!P.request)return;
+    var r=reviewState(),now=Date.now();
+    if((r.days||0)<3||(r.asked||0)>=3)return;
+    if(r.lastAsked&&now-r.lastAsked<120*864e5)return;
+    r.asked=(r.asked||0)+1;r.lastAsked=now;reviewSave(r);
+    setTimeout(function(){try{var p=P.request();if(p&&p.catch)p.catch(function(){});}catch(e){}},1200);
+  }catch(e){}
+}
+reviewNoteDay();
 // Android app only: dark clock and battery icons on the Light theme, white on the others
 function applySystemBars(){
   try{var SB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SystemBars;
@@ -4988,7 +5011,7 @@ function buildSettingsSheet(){
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.9rem',fontWeight:'700',
       color:'var(--text)',letterSpacing:'0.06em',marginBottom:'4px'}},'Piano Scales Lab'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.6rem',
-      color:'var(--sub)',marginBottom:'4px'}},'Version 1.3.1'));
+      color:'var(--sub)',marginBottom:'4px'}},'Version 1.3.2'));
     aBox.appendChild(el('div',{style:{fontFamily:JF,fontSize:'0.62rem',
       color:'var(--sub)',marginBottom:'20px',lineHeight:'1.5'}},'Piano scales, arpeggios and practice tools for every level'));
 
@@ -8427,6 +8450,7 @@ function buildUI(){
   stGoBtn.addEventListener('click',function(){
     if(ST.active||stGoBtn.textContent==='Stop Trainer'){
       // Stop training and playback
+      var _finishedSession=ST.goalReached;
       ST.active=false;stGoBtn.textContent='Start Trainer',stGoBtn.removeAttribute('data-on');
       stGoBtn.style.background='linear-gradient(135deg,var(--active-color),var(--acc-dk2))';
       stStatus.style.display='none';ST.loopCount=0;ST.countdownMs=null;ST.goalReached=false;ST.goalLoopCount=0;
@@ -8438,6 +8462,7 @@ function buildUI(){
         _wakeActive=false;_updateWakeBtn();_releaseWakeLock();
       }
       TR.loop=false;trStop();setTransportUI();
+      if(_finishedSession)maybeAskForReview();
     } else {
       // Auto screen wake lock during training session
       var _trainerWasAwake=_wakeActive;
