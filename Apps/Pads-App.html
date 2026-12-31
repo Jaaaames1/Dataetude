@@ -4170,7 +4170,7 @@ function boot(){
 }
 
 // ================= the app itself: storage, old setups, Android, About =================
-var VERSION='1.3.1',BUILD=6;
+var VERSION='1.3.2',BUILD=7,SINCE=5;                    // SINCE: What's New in About goes back to here, as 1.3.1 was only out for a few minutes
 // Shown once after an update, never on a fresh install, and any time from Settings, About.
 // BUILD must match versionCode in android/app/build.gradle. Order: New, then Improved, then Fixed, always.
 // The number at the end is the build a line arrived in. Someone updating sees every line newer than the build they had
@@ -4188,6 +4188,7 @@ var WHATS_NEW=[
   ['New','Record your track to an audio file.'],
   ['New','Shape any sample or drum with 16 dials: trim it, bend it, turn it backwards, add echo, then keep it in My sounds.'],
   ['New','Real recorded drums and cymbals, and 37 more sounds to put on your pads.'],
+  ['New','The app tells you when a new version is ready on Google Play.',7],
   ['New','Hold a saved track to rename or copy it, or hold and drag to put your tracks in order.',6],
   ['Improved','Pads now start with a coloured outline, and the small piano on them is much clearer. For solid pads, choose Filled in Settings, under Pads.',6],
   ['Improved','In Tracks, New track is at the top and the example can be deleted.',6],
@@ -4313,6 +4314,23 @@ function maybeAskForReview(){
 App.saved=function(){JUSTSAVED=!E.run&&!E.rec&&!TAKE;};
 App.settled=function(){if(!JUSTSAVED||openStack.length)return;JUSTSAVED=false;if(atRest())maybeAskForReview();};
 reviewNoteDay();
+// Android app only: says when Google Play has a newer version, as Piano Scales Lab does. Looked for on opening, and on coming back
+// after a few hours. Only shown if nothing has been touched yet and nothing is open or playing, otherwise it waits for another day.
+// Closing it, however that is done, means not now: it stays away until there is a version newer than that one.
+var UPD={at:0,touched:false};
+document.addEventListener('pointerdown',function(){UPD.touched=true;},true);
+function updateNote(v){
+  var b=popup('Update available'),go=false;b.classList.add('ask');b.appendChild(el('<p class="msg">A new version of Pads Loop Lab is ready, with the latest fixes and features.</p>'));
+  b.onclose=function(){if(!go){SET.noup=v;keepSet();}};
+  wide(b,'Update now','main',function(){go=true;b.close();try{var p=plug('AppUpdate').open();if(p&&p.catch)p.catch(function(){});}catch(e){}});wide(b,'Not now','soft',function(){b.close();});
+}
+function lookForUpdate(){
+  try{
+    var P=plug('AppUpdate');if(!P||!P.check||Date.now()-UPD.at<6*36e5)return;UPD.at=Date.now();
+    P.check().then(function(r){var v=r&&r.version||0;if(v<=BUILD||v<=(SET.noup||0)||UPD.touched||!atRest()){if(v>BUILD&&v>(SET.noup||0))UPD.at=0;return;}updateNote(v);}).catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)return;UPD.touched=false;setTimeout(lookForUpdate,900);});
 App.noFiles=NATIVE&&!(plug('Filesystem')&&plug('Share'));      // the button hides rather than fail
 App.saveFile=function(blob,file,ok,no){
   var F=plug('Filesystem'),S=plug('Share');
@@ -4337,7 +4355,7 @@ window.addEventListener('popstate',function(){if(HIST.busy){HIST.busy=false;hist
 function whatsNew(had){                              // had: the build they had before. Nothing given: just this version
   var b=popup('What\u2019s New'),c={New:'#7aa2f7',Improved:'#b070e8',Fixed:'#e0a800'},lt=SET.theme==='light';if(lt)c={New:'#2f5fd0',Improved:'#7a3fc0',Fixed:'#8a5f00'};
   b.appendChild(el('<div class="lab" style="margin:-4px 0 12px">Version '+VERSION+'</div>'));
-  had=typeof had==='number'?had:BUILD-1;WHATS_NEW.filter(function(x){return (x[2]||3)>had;}).forEach(function(x){b.appendChild(el('<div class="wn"><b style="color:'+c[x[0]]+'">'+x[0]+'</b><span>'+esc(x[1])+'</span></div>'));});b.done();$('.foot .wide',b).textContent='Got it';
+  had=typeof had==='number'?had:SINCE;WHATS_NEW.filter(function(x){return (x[2]||3)>had;}).forEach(function(x){b.appendChild(el('<div class="wn"><b style="color:'+c[x[0]]+'">'+x[0]+'</b><span>'+esc(x[1])+'</span></div>'));});b.done();$('.foot .wide',b).textContent='Got it';
 }
 App.about=function(sheet){
   sheet.appendChild(on(el('<button class="wide" style="margin-top:14px">About Pads Loop Lab</button>'),function(){
@@ -4350,6 +4368,7 @@ App.about=function(sheet){
 // the recordings are made ready straight after opening, one instrument at a time, so the first note is already the real one
 STORE.open(function(){carryOver(function(o){boot();histSync();warmUp();
   if(o&&o.was)setTimeout(function(){SET.wn=BUILD;keepSet();whatsNew(0);},900);else{var had=SET.wn||0;if(had<BUILD){SET.wn=BUILD;keepSet();}if(had&&had<BUILD)setTimeout(function(){whatsNew(had);},900);greet();}
+  setTimeout(lookForUpdate,1500);
 });});
 
 </script>
