@@ -241,10 +241,10 @@ input{font-family:inherit}
 .dr{flex:none;width:42px;height:38px;border-radius:10px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--text);display:flex;align-items:center;justify-content:center;gap:3px;font-size:1.02rem;touch-action:none}.dg{display:flex}.dg svg{width:11px;height:11px}
 .dr.on{background:var(--active-color);border-color:transparent;color:var(--on)}.dr.sliding{outline:2px solid var(--text);outline-offset:1px}.opt.pick{border-color:var(--active-border);color:var(--text)}
 .beat{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.beat .bp{--b:var(--active-color);height:38px;padding:5px 3px 4px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--b) 45%,transparent);background:var(--ov-bg);color:color-mix(in srgb,var(--b) 78%,var(--text));flex-direction:column;justify-content:space-between;gap:2px;font-weight:400}
+.beat .bp{--b:var(--active-color);height:38px;padding:5px 3px 4px;border-radius:10px;border:1.5px solid var(--ov-border);background:var(--ov-bg);color:var(--text);flex-direction:column;justify-content:space-between;gap:2px;font-weight:400}
 .bn{font-size:.56rem;line-height:1;color:var(--text);white-space:nowrap}.bn i{font-style:normal}.bpic{display:flex;justify-content:center;width:100%;min-height:0}.bpic svg{display:block;width:100%;height:15px;overflow:hidden}.hd{opacity:.34}
 .beat .bp.pick{border-color:var(--b)}.beat .bp.on{background:color-mix(in srgb,var(--b) 30%,var(--bg));border-color:var(--b);color:var(--text)}.bp.on .bn{font-weight:700}.bp.wait .bn{color:inherit}
-.beat .fill{--b:#d9793a}[data-theme=light] .beat .fill{--b:#b85f1f}.beat .fill{border-color:color-mix(in srgb,var(--b) 65%,transparent)}.fill .ico{width:15px;height:15px}
+.beat .fill{--b:#d9793a}[data-theme=light] .beat .fill{--b:#b85f1f}.beat .fill{border-color:color-mix(in srgb,var(--b) 65%,transparent)}.beat .fill:not(.on){color:color-mix(in srgb,var(--b) 78%,var(--text))}.fill .ico{width:15px;height:15px}
 /* pop-ups and panels */
 .ov{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:calc(18px + var(--sit)) calc(18px + var(--sir)) calc(18px + var(--sib)) calc(18px + var(--sil))}
 .box{background:var(--sb-bg);border-radius:16px;padding:16px;border:1px solid var(--ov-border);width:100%;max-width:350px;max-height:min(86vh,100%);overflow-y:auto;overscroll-behavior:contain}
@@ -2287,7 +2287,7 @@ function start(from){if(typeof fxTry.end==='function')fxTry.end();
   getAC();E.t0=AC.currentTime+(from<0?.08:.02)-from*60/J.bpm;E.sched=from;E.run=true;E.q=[];E.g=0;E.loopGate={};E.aud=null;beatOut.gain.value=volOf('bt');tick();
 }
 function stop(){
-  if(!E.run)return;E.stopB=beat();E.run=false;var ky=waiting('key');if(ky)ky.fn();E.q=[];cancelRec();J.fill=null;hush();fxRest();
+  if(!E.run)return;E.stopB=beat();E.run=false;var ky=waiting('key');if(ky)ky.fn();E.q=[];cancelRec();J.fill=null;E.fillEnd=0;HITS=[];hush();fxRest();
   if(!longest())restBack();                           // nothing is left playing alone, so nothing needs to wait
 }
 function later(id,at,fn){E.q=E.q.filter(function(x){return x.id!==id;});E.q.push({id:id,at:at,fn:fn});}
@@ -2422,19 +2422,22 @@ function tick(){
 }
 setInterval(tick,25);
 function each(a,b,step,off,fn){for(var n=Math.ceil((a-off)/step-1e-6);off+n*step<b-1e-6;n++)fn(off+n*step,n);}
-function part(k,t,v){drum({hat:'hihatc',open:'hihato'}[k]||k,t,beatOut,v,(BEAT_KIT[J.beat]||{})[k]||(typeof BEAT_KIT[k]==='string'?BEAT_KIT[k]:null));}      // one hit of the beat
+function part(k,t,v,out){drum({hat:'hihatc',open:'hihato'}[k]||k,t,out||beatOut,v,(BEAT_KIT[J.beat]||{})[k]||(typeof BEAT_KIT[k]==='string'?BEAT_KIT[k]:null));}      // one hit of the beat
+var HITS=[];                                          // the steps of the beat lined up but not heard yet, so a fill can take their place
+function inFill(x){return J.fill===Math.floor(x/4+1e-6)&&x>=E.fillX-1e-6;}
+function beatStep(x,n,t){                            // one step of the beat, or of a fill once it has begun
+  var s=mod(n,16),f=inFill(x),p=f?DRUM_PATTERNS['fill_'+J.beat]:busyBeat(J.beat,J.busy),g=null,k;if(!J.btOn&&!f)return;
+  for(k in p)if(p[k][s]){if(!g){g=AC.createGain();g.connect(beatOut);g._hat=beatOut._hat;}part(k,t,p[k][s],g);}
+  HITS=HITS.filter(function(h){return h.t>AC.currentTime-.05;});if(g){HITS.push({x:x,t:t,g:g,hat:beatOut._hat});beatOut._hat=g._hat;}
+  if(f&&s===15)J.fill=null;
+}
 function line(a,b){
   var now=AC.currentTime,T=function(x){return Math.max(timeOf(swung(x)),now+.004);},spb=60/J.bpm;
   if(a<0)each(a,Math.min(b,0),1,0,function(x){hit(function(ac,t){drClick(ac,t,x===-4);},T(x),clickOut);});
   a=Math.max(a,0);if(b<=a)return;
   var rc=E.rec,keepTime=rc&&!rc.done&&!J.btOn&&J.fill===null&&!longest();         // recording with nothing else to follow: a click
   if(OPT.click||keepTime)each(a,OPT.click?b:Math.min(b,rc.to),1,0,function(x,n){hit(function(ac,t){drClick(ac,t,mod(n,4)===0);},T(x),clickOut);});
-  if(J.btOn||J.fill!==null)each(a,b,.25,0,function(x,n){
-    var s=mod(n,16),bar=Math.floor(x/4),f=J.fill===bar,p=f?DRUM_PATTERNS['fill_'+J.beat]:busyBeat(J.beat,J.busy),t=T(x);
-    if(!J.btOn&&!f)return;
-    for(var k in p)if(p[k][s])part(k,t,p[k][s]);
-    if(f&&s===15)J.fill=null;
-  });
+  if(J.btOn||J.fill!==null)each(a,b,.25,0,function(x,n){beatStep(x,n,T(x));});
   J.loops.forEach(function(l){if(l&&l.k==='fx')fxLoop(l,a,b,T);});
   J.loops.forEach(function(l,i){
     if(!l||!l.on||l.k==='fx')return;
@@ -2450,7 +2453,17 @@ function line(a,b){
     });});
   });
 }
-function fillNow(){if(!E.run){beatTap();J.fill=0;}else J.fill=Math.floor(Math.max(0,E.sched)/4)+1;}
+// A fill closes the bar: it starts on the very next step and runs to the sixteenth, so the beat comes back on the one. With less than half a
+// beat left there is no room for one, so it takes the whole of the next bar
+function fillNow(){
+  if(!E.run)beatTap();var now=AC.currentTime,x=Math.max(0,Math.floor(beat(now)*4)/4);while(timeOf(swung(x))<now+.005)x+=.25;
+  var bar=Math.floor(x/4+1e-6);if((bar+1)*4-x<.5-1e-6)x=++bar*4;
+  if(J.fill===bar)return;                            // already on its way, or playing
+  J.fill=bar;E.fillX=x;E.fillEnd=bar*4+4;
+  var gone=HITS.filter(function(h){return h.x>=x-1e-6&&h.x<E.fillEnd-1e-6;});       // the beat's own hits that were lined up for these steps
+  if(gone.length){gone.forEach(function(h){h.g.gain.value=0;h.g.disconnect();});HITS=HITS.filter(function(h){return gone.indexOf(h)<0;});beatOut._hat=gone[0].hat;}
+  each(x,Math.min(E.sched,E.fillEnd),.25,0,function(q,n){beatStep(q,n,Math.max(timeOf(swung(q)),now+.004));});
+}
 
 // ---- a new track: a beat, twelve pads that fit the key, and nothing you did not ask for ----
 var KIT0=['tada','airhorn','riser','impact','sparkle','zap','boing','whoosh','siren'];
@@ -3545,7 +3558,6 @@ function paint(){
   var pl=$('.play');if(pl._r!==E.run){pl._r=E.run;pl.innerHTML=E.run?MT_STOP_SVG:MT_PLAY_SVG;pl.setAttribute('aria-label',E.run?'Stop':'Play');}
   tempoTxt();swingLook();[SW,FD,BZ,BL].forEach(function(d){if(!turning(d))d.sync();});beatLook();var bw=waiting('bt');var dr=$('.dr'),bs=beatSounding();cls(dr,'on',J.btOn);cls(dr,'live',bs);cls(dr,'wait',bw&&!bw.beat);if(dr._s!==bs){dr._s=bs;$('.dg',dr).innerHTML=bs?MT_STOP_SVG:MT_PLAY_SVG;dr.setAttribute('aria-label',bs?'Stop the beat':'Play the beat');}
   $$('.beat .opt').forEach(function(o){if(o.dataset.b){cls(o,'on',J.btOn&&J.beat===o.dataset.b&&!(bw&&bw.beat));cls(o,'pick',!J.btOn&&J.beat===o.dataset.b);cls(o,'wait',bw&&bw.beat===o.dataset.b);}});
-  cls($('.beat .fill'),'wait',J.fill!==null);
   buildRow();buildPads();if(DW&&DW.paint)DW.paint();
   draft();
 }
@@ -3557,7 +3569,7 @@ var fillWas=null,ranLast=false;
 function frame(){
   if(!J||!$(".s16"))return;
   if(++skip%2===0&&!document.hidden){drawScope();drawBars();if(TAKE){var tb=$('.takeb'),tx=clock((performance.now()-TAKE.t0)/1000);if(tb._t!==tx){tb._t=tx;tb.innerHTML=icon('rec')+tx+'<b>Stop</b>';}}}
-  var b=E.run?heardB():0;lights(b);
+  var b=E.run?heardB():0;lights(b);var fb=$('.beat .fill'),fl=E.run&&E.fillEnd&&b<E.fillEnd-.02;cls(fb,'wait',fl&&b<E.fillX-.02);cls(fb,'on',fl&&b>=E.fillX-.02);      // waiting for its bar, then lit while it plays
   if(!turning(FD)){var mvL=E.run&&!FILT?J.loops.find(function(l){return l&&l.k==='fx'&&l.on&&l.mv;}):null;FD.sync(mvL?moveAt(mvL,Math.max(0,b)):FILT);cls(FD,'auto',mvL);}   // recorded moves turn the dial by themselves
   if(skip%2===0)meters(b);if(E.run)keyLine(b);
   if(!E.run){if(ranLast){ranLast=false;$$('.pads .pad.now').forEach(function(p){p.classList.remove('now');});if(DW&&DW.w)$$('.steps .go',DW.w).forEach(function(c){c.classList.remove('go');});if(DW)DW.now=undefined;}return;}ranLast=true;       // stopped: nothing stays lit
@@ -4371,7 +4383,7 @@ function boot(){
 }
 
 // ================= the app itself: storage, old setups, Android, About =================
-var VERSION='1.5.1',BUILD=13,SINCE=12;                    // SINCE: What's New in About shows every line newer than this build
+var VERSION='1.5.2',BUILD=14,SINCE=12;                    // SINCE: What's New in About shows every line newer than this build
 // Shown once after an update, never on a fresh install, and any time from Settings, About.
 // BUILD must match versionCode in android/app/build.gradle. Order: New, then Improved, then Fixed, always.
 // The number at the end is the build a line arrived in. Someone updating sees every line newer than the build they had
@@ -4399,6 +4411,8 @@ var WHATS_NEW=[
   ['New','Every tone is now a pad with its own symbol and colour.',8],
   ['New','The app tells you when a new version is ready on Google Play.',7],
   ['New','Hold a saved track to rename or copy it, or hold and drag to put your tracks in order.',6],
+  ['Improved','Drum fill starts as you press it and runs to the end of the bar, so the beat comes back on the one.',14],
+  ['Improved','The drum beats are plain until you pick one, so the one playing stands out.',14],
   ['Improved','A loop with several samples or effects in it says how many, such as Samples (3). One on its own still shows its name.',13],
   ['Improved','Slide the volume of two loops at the same time.',13],
   ['Improved','Every beat shows its own steps, with a light running along them. Drum fill has a pad of its own.',11],
