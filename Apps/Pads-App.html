@@ -55,7 +55,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg)}
 body{color:var(--text);font-family:var(--uif);font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-button{outline:none;border:none;font-family:inherit;cursor:pointer;color:inherit;background:none;touch-action:manipulation}
+button{outline:none;border:none;font-family:inherit;cursor:pointer;color:inherit;background:none;touch-action:pan-x pan-y}
 button:focus-visible{outline:2px solid var(--active-color);outline-offset:2px}
 button:active{opacity:.82}button svg{pointer-events:none}
 input{font-family:inherit}
@@ -106,7 +106,7 @@ input{font-family:inherit}
 .cell{position:relative;min-width:0;display:flex}
 .tile{position:relative;flex:1;border-radius:10px;overflow:hidden;min-width:0;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);background:color-mix(in srgb,var(--k) 9%,var(--bg));color:color-mix(in srgb,var(--k) 72%,var(--text));display:flex;flex-direction:column;text-align:left}
 .tile .nm{font-size:.68rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 21px 0 7px}
-.tile .pic{flex:1;min-height:0;margin:2px 0 7px 7px;width:calc(100% - 31px);opacity:.55}.tile .nm.sm{font-size:.58rem;letter-spacing:-.01em}
+.tile .pic{flex:1;min-height:0;margin:2px 0 7px 7px;width:calc(100% - 31px);opacity:.55}.tile .nm.sm{font-size:.58rem;letter-spacing:-.01em}.tile .nm.xs{font-size:.53rem;letter-spacing:-.02em}.tile .nm.ct{display:flex;gap:0}.nm.ct i,.nm.ct b{font:inherit;white-space:pre}.nm.ct i{overflow:hidden;text-overflow:ellipsis;min-width:0}.nm.ct b{flex:none}
 .tile .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:#fff;opacity:0}
 .tile.ready{background:color-mix(in srgb,var(--k) 32%,var(--bg))}
 .tile.on,.tile.toOff{background:var(--k);border-color:transparent;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
@@ -2343,14 +2343,19 @@ function putLoop(slot,l){
   if(E.gains[slot]){E.gains[slot].disconnect();E.gains[slot]=null;}
   if(l.vol===undefined)l.vol=1;l.name=l.name||loopName(l,slot);J.loops[slot]=l;route();
 }
-function loopName(l,me){                           // named by what is in it: Bell, Bell 2, Drums
-  var n=baseName(l),x=n,i=2;while(J.loops.some(function(o,k){return o&&k!==me&&o!==l&&o.name===x;}))x=n+' '+i++;return x;
+function loopName(l,me){                           // named by what is in it: Bell, Bell 2, Drums, Samples (3), Samples 2 (3)
+  var n=baseName(l),c=/ \(\d+\)$/.exec(n),x=n,i=2;while(J.loops.some(function(o,k){return o&&k!==me&&o!==l&&o.name===x;}))x=c?n.slice(0,c.index)+' '+i+++c[0]:n+' '+i++;return x;
 }
+function kinds(l,nm){                                // the different sounds or effects you can hear in a loop, each counted once
+  var on=l.ev.filter(function(e){return !(e.on>=l.len);});return (on.length?on:l.ev).map(function(e){return nm(e.p);}).filter(function(n,i,a){return n&&a.indexOf(n)===i;});
+}
+function fxNm(p){var f=fxAt(p);return f&&fxName(f);}
+function smpNm(p){var s=sampleAt(p);return s&&s.name;}
 function baseName(l){
   if(l.pat)return l.pat.n.length>11?l.pat.n.split(' / ')[0]:l.pat.n;            // short enough to read on a loop
-  if(l.k==='fx'){var u=l.ev.map(function(e){return e.p;}).filter(function(p,i,a){return a.indexOf(p)===i;});return !u.length?'Filter':u.length===1&&!l.mv?fxName(fxAt(u[0])):'Effects';}
+  if(l.k==='fx'){var u=kinds(l,fxNm);if(l.mv)u.push('Filter');return u.length===1?u[0]:u.length?'Effects ('+u.length+')':'Effects';}      // the filter dial, if you moved it, is one of them
   if(l.k==='drum')return 'Drums';
-  if(l.k==='sample'){var a=l.ev[0]&&sampleAt(l.ev[0].p);return a?a.name:'Samples';}
+  if(l.k==='sample'){var a=kinds(l,smpNm);return a.length===1?a[0]:a.length?'Samples ('+a.length+')':'Samples';}
   return (l.ev[0]&&l.ev[0].tone._preset||l.tone&&l.tone._preset||'')||(l.k==='chord'?'Chords':'Melody');
 }
 // ---- ready-made chords, and chords you build, are ordinary loops ----
@@ -2466,12 +2471,17 @@ function spare(j){                                   // one drum pad left open, 
 function bare(p){return !!(J.gone&&J.gone[J.kit[p]]);}      // a drum pad with nothing on it
 function modern(j){                                  // open work from the last prototype: the chord pattern becomes a loop
   if(!j)return j;if(j.up3)j.home=mod(j.key-3,12);delete j.up3;if(j.v>=3){if(j.v<6)j.loops.forEach(function(l){if(l&&l.k==='fx')l.ev.forEach(function(e){e.p=FXWAS[e.p];});});var was=j.v;if(j.v===3)held(j);while(j.loops.length<SLOTS)j.loops.push(null);j.loops.forEach(function(l){if(l&&l.k==='fx'){l.to=tos(l);if(l.name==='Thin'&&!l.named)l.name='Radio';}});
-    if(was<6&&!(j.samp||[]).some(Boolean)&&/^old_/.test(j.id||''))j.samp=kit0();if(was<7)spare(j);if(was<8)fxChosen(j);j.v=8;return j;}var n=newJingle(j.name);
+    if(was<6&&!(j.samp||[]).some(Boolean)&&/^old_/.test(j.id||''))j.samp=kit0();if(was<7)spare(j);if(was<8)fxChosen(j);j.v=8;return counted(j);}var n=newJingle(j.name);
   if(!j.loops.some(Boolean)&&!(j.steps||[]).length)return n;
   ['id','minor','key','bpm','beat','btOn','samp','kit'].forEach(function(k){if(j[k]!==undefined)n[k]=j[k];});
   j.loops.forEach(function(l,i){if(l){l.ph=0;delete l.org;n.loops[i]=l;}});
   if((j.steps||[]).length){var i=n.loops.indexOf(null);n.loops[i]=patLoop(j.pname,j.steps,2,j.ctone,j.chOct);n.loops[i].on=!!j.chOn;n.loops[i].vol=1;n.loops[i].name=j.pname;}
-  held(n);fxChosen(n);n.v=8;return n;
+  held(n);fxChosen(n);n.v=8;return counted(n);
+}
+function counted(j){                                 // loops from before 1.5.1 took the name of the first sample in them, however many there were
+  var was=J;J=j;j.loops.forEach(function(l,i){
+    if(!l||l.named||l.pat||l.k!=='fx'&&l.k!=='sample'||!l.ev.length)return;var old=l.k==='fx'?'Effects':smpNm(l.ev[0].p);
+    if(old&&String(l.name||'').replace(/ \d+$/,'')===old.replace(/ \d+$/,'')&&/\(\d+\)$/.test(baseName(l)))l.name=loopName(l,i);});J=was;return j;
 }
 function held(j){                                    // effects that were simply left on become effect loops that run all the way through
   j.v=4;j.loops.forEach(function(l){if(l&&!l.id)l.id='l'+Math.random().toString(36).slice(2,9);});
@@ -3016,6 +3026,32 @@ var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){ret
 function el(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function on(n,f){n.addEventListener('click',f);return n;}
+// ---- every finger counts. A browser only calls a touch a click when it is the one finger on the screen, so with a dial or a pad held in
+// one hand, the other hand's taps went nowhere. Any touch that shared the screen with another gets its click from here instead ----
+var FINGERS={},TOOK={},GAVE={};                      // fingers down now, ones a hold or a slide has used, and ones given a click here
+window.addEventListener('pointerdown',function(e){
+  if(e.pointerType!=='touch')return;if(e.isPrimary)FINGERS={};                     // the first finger down: nothing left over from before
+  var others=Object.keys(FINGERS),b=e.target.closest&&e.target.closest('button,a,input,label')||e.target;
+  FINGERS[e.pointerId]={b:b,r:b.getBoundingClientRect(),x:e.clientX,y:e.clientY,t:performance.now(),two:others.length>0};others.forEach(function(k){FINGERS[k].two=true;});
+},true);
+window.addEventListener('pointermove',function(e){var f=FINGERS[e.pointerId];if(f&&Math.hypot(e.clientX-f.x,e.clientY-f.y)>14)f.off=true;},true);
+window.addEventListener('pointercancel',function(e){delete FINGERS[e.pointerId];},true);
+window.addEventListener('pointerup',function(e){
+  var f=FINGERS[e.pointerId],id=e.pointerId,x=e.clientX,y=e.clientY;delete FINGERS[id];
+  if(!f||!f.two||f.off||performance.now()-f.t>700||f.b.disabled)return;
+  if(f.b.classList.contains('pad')&&f.b.closest('.pads'))return;                  // these play on touch already, and an empty one stays quiet while you play
+  setTimeout(function(){                             // after everything else has seen the finger go
+    if(TOOK[id])return;var t=document.elementFromPoint(x,y),b=f.b;if(!t)return;
+    if(!b.isConnected){                              // drawn again meanwhile, as the steps are: the one now in its place will do
+      b=t.closest(b.tagName);if(!b)return;var q=b.getBoundingClientRect();if(b.className!==f.b.className&&b.className.split(' ')[0]!==f.b.className.split(' ')[0]||Math.abs(q.left-f.r.left)>2||Math.abs(q.top-f.r.top)>2||Math.abs(q.width-f.r.width)>2)return;}
+    if(!b.contains(t))return;if(b.tagName==='INPUT'){if(b.type==='range')return;b.focus();}
+    GAVE[id]=1;setTimeout(function(){delete GAVE[id];},700);
+    t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:x,clientY:y}));
+  },0);
+},true);
+window.addEventListener('click',function(e){         // never twice, should a browser send its own after all. And a slide is not a tap
+  if(e.isTrusted&&(GAVE[e.pointerId]||SLID&&performance.now()<SLID.t&&SLID.n.contains(e.target))){e.stopImmediatePropagation();e.preventDefault();}
+},true);
 ICON_PATHS.rub='<path d="M7 21l-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21M22 21H7M5 11l9 9"/>';ICON_PATHS.solo='<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/>';ICON_PATHS.undo='<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>';ICON_PATHS.spk='<path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>';
 var page=$('#page'),App={},INST='melody',SET={theme:'midnight',accent:'green',font:"'Liberation Sans'"},SAVED=[],MINE=[];
 var STORE=null;
@@ -3082,19 +3118,22 @@ function partName(id){if(id==='bt')return 'Beat';var l=J.loops.find(function(q){
 function partsName(ids){                             // Everything, Synth, Synth + Bell, or 3 parts
   if(!ids.length)return 'Everything';var n=ids.map(partName).join(' + ');return ids.length===1||(ids.length===2&&n.length<17)?n:ids.length+' parts';
 }
+function nmTag(n){                                    // on a narrow phone the word gives way, never the count
+  var c=/^(.+?)( \(\d+\))$/.exec(n);return '<span class="nm'+(n.length>8?' sm':'')+(c?' ct':'')+(n.length>11&&c?' xs':'')+'">'+(c?'<i>'+esc(c[1])+'</i><b>'+c[2]+'</b>':esc(n))+'</span>';
+}
 function paintTile(t){
   var i=t._i,s=stateOf(i),l=J.loops[i];if(l&&!l.uid)l.uid=Math.random();
   var key=s+(l?l.uid+l.name+l.len+hasFx(l)+(l.k==='sample'?WAVES+'b'+J.bpm:''):'');t.style.setProperty('--k',KIND[l?l.k:/armed|rec/.test(s)&&E.rec?E.rec.k:INST].c);t._s=s;
   var d=t.nextSibling;d.style.display=l&&!/armed|rec/.test(s)?'':'none';d.className='dots'+(s==='on'?' lit':'');
   cls(t.parentNode,'aimed',INST==='fx'&&l&&FXT.indexOf(l.id)>=0);
   if($$('.vm').length>i)meter(i);
-  if(t._k===key)return;t._k=key;t.className='tile '+s+(FADER&&FADER.i===i?' sliding':'');
+  if(t._k===key)return;t._k=key;t.className='tile '+s+(FADER[i]?' sliding':'');
   if(s==='empty next')t.innerHTML=icon('rec')+'Record';
   else if(s==='empty take')t.innerHTML=icon('plus')+'Put here';
   else if(s==='empty')t.innerHTML=icon('plus');
   else if(s==='armed')t.innerHTML='<span></span>';
   else if(s==='rec')t.innerHTML=icon('rec')+'<span class="cn">1</span><span class="bar"></span>';
-  else t.innerHTML='<span class="nm'+(l.name.length>8?' sm':'')+'">'+esc(l.name)+'</span>'+tilePic(l)+(hasFx(l)?'<span class="fxb">'+icon('fx')+'</span>':'')+'<span class="ph"></span><span class="st"></span>';
+  else t.innerHTML=nmTag(l.name)+tilePic(l)+(hasFx(l)?'<span class="fxb">'+icon('fx')+'</span>':'')+'<span class="ph"></span><span class="st"></span>';
   t.setAttribute('aria-label',l?KIND[l.k].l+' loop, '+l.name+', '+({on:'on',off:'off',ready:'ready',toOn:'coming in',toOff:'going out'}[s]||s):s==='armed'?'Recording starts soon, tap to cancel':s==='rec'?'Recording, tap to cancel':'Record a loop');
 }
 // slide up or down on a loop for its volume. The fader stands beside the finger, so the finger never hides it,
@@ -3104,20 +3143,20 @@ function fader(i,n){
   return {start:function(){
       l=i==='bt'?i:J.loops[i];v0=v=volOf(l);top=topVol(l);var r=n.getBoundingClientRect(),h=150,left=r.left+r.width/2<innerWidth/2;
       f=el('<div class="fader"><b></b><span><i></i><u></u>'+(top>1?'<s></s>':'')+'</span></div>');f.style.setProperty('--k',getComputedStyle(n).getPropertyValue('--k'));document.body.appendChild(f);
-      f.style.left=(left?r.right+10:r.left-10-f.offsetWidth)+'px';f.style.top=Math.max(8+edge('t'),r.bottom-h)+'px';n.classList.add('sliding');FADER={i:i,f:f};this.move(0);},
+      f.style.left=(left?r.right+10:r.left-10-f.offsetWidth)+'px';f.style.top=Math.max(8+edge('t'),r.bottom-h)+'px';n.classList.add('sliding');FADER[i]=f;this.move(0);},
     move:function(d){
       var x=Math.max(0,Math.min(top,v0+d/115));if(Math.abs(x-1)<.04)x=1;x=Math.round(x*100)/100;if(x!==v&&(x===0||x===1||x===top)&&OPT.vibe)buzz(8);
       v=x;setVolOf(i,v);f.firstChild.textContent=Math.round(v*100)+'%';f.style.setProperty('--v',v/top);meter(i);},
-    end:function(){f.remove();n.classList.remove('sliding');FADER=null;paint();}};
+    end:function(){f.remove();n.classList.remove('sliding');delete FADER[i];paint();}};
 }
-var FADER=null;
+var FADER={};
 function meter(i){if(i==='bt')return;var l=J.loops[i],m=$$('.vm')[i];cls(m,'none',!l||/armed|rec/.test(stateOf(i)));if(l)m.style.setProperty('--v',volOf(l)/topVol(l));}
 function meters(b){                                  // the bright part of each volume bar follows that loop's sound
   $$('.cell>.tile').forEach(function(t){
     var i=t._i,m=t.parentNode.lastChild,l=J.loops[i],x=0;if(!l||Math.floor(i/PER)!==PAGE){if(m._x){m._x=0;m.style.setProperty('--l',0);}return;}
     if(E.run&&/^(on|toOff)$/.test(t._s))x=l.k==='fx'?(b>=0&&l.ev.some(function(e){return fxCovers(l,e,b);})?1:0):levelOf(i);
     x=Math.max(x,(m._x||0)-.07);if(x<.01)x=0;if(x!==m._x){m._x=x;m.style.setProperty('--l',x.toFixed(3));}
-    if(FADER&&FADER.i===i)FADER.f.style.setProperty('--l',x.toFixed(3));
+    if(FADER[i])FADER[i].style.setProperty('--l',x.toFixed(3));
   });
 }
 function tapTile(i){
@@ -3137,7 +3176,7 @@ function flash(n){if(!n)return;n.classList.remove('landed');void n.offsetWidth;n
 function noRoom(){toast('All '+SLOTS+' loops are full. Hold one to remove it');}
 
 // ---- hold: a small menu opens beside it. Drag instead, and the menu goes and it moves ----
-var DRAG=null,BUB=null,edgeT;
+var DRAG=null,SLIDES=0,SLID=null,BUB=null,edgeT;      // picked up, how many volumes are being slid, the last one that was, and the menu
 function edge(s){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--si'+s))||0;}   // the phone's status bar (t) and navigation bar (b), which is at the side (l or r) when the phone is
 function bubble(node,items){
   shutBubble();var r=node.getBoundingClientRect(),w=el('<div class="bubw"><div class="bub" role="menu"></div></div>'),m=w.firstChild,born=Date.now();
@@ -3161,10 +3200,10 @@ function zoomBox(node,its,change,done){              // tap a block to take it o
 }
 function shutBubble(){if(!BUB)return;var b=BUB;BUB=null;b.w.remove();b.node.classList.remove('held');openStack=openStack.filter(function(x){return x!==b;});if(b.done)b.done();}
 function hold(e,node,still,o){
-  var x0=e.clientX,y0=e.clientY,id=e.pointerId,over=null,g=null,moved=false,y1=null,lx=0,ly=0,roll=0,rolling=0,t=setTimeout(function(){
-    if(o.slide&&Math.abs(ly)>=3&&Math.abs(ly)>Math.abs(lx)){DRAG=node;y1=y0+ly;o.slide.start();return;}       // already on the move, so it is a slide, however slowly it began
+  var x0=e.clientX,y0=e.clientY,id=e.pointerId,over=null,g=null,mine=false,moved=false,y1=null,lx=0,ly=0,roll=0,rolling=0,slide=function(y){y1=y;SLIDES++;o.slide.start();},t=setTimeout(function(){
+    if(DRAG)return end();if(o.slide&&Math.abs(ly)>=3&&Math.abs(ly)>Math.abs(lx)){slide(y0+ly);return;}       // already on the move, so it is a slide, however slowly it began
     if(still&&!still())return end();
-    DRAG=node;if(o.lift)o.lift();buzz(12);
+    DRAG=node;mine=true;if(o.lift)o.lift();buzz(12);
     if(o.fixed){node.classList.add('held');bubble(node,o.menu());return;}
     var r=node.getBoundingClientRect();g=node.cloneNode(true);g.classList.add('ghost');g.style.width=r.width+'px';g.style.height=r.height+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';
     ['--k','--key'].forEach(function(v){g.style.setProperty(v,getComputedStyle(node).getPropertyValue(v));});
@@ -3173,7 +3212,7 @@ function hold(e,node,still,o){
   function mv(v){
     if(v.pointerId!==id)return;var dx=lx=v.clientX-x0,dy=ly=v.clientY-y0;
     if(y1!==null){v.preventDefault();o.slide.move(y1-v.clientY);return;}
-    if(!g){if(!DRAG&&Math.hypot(dx,dy)>9){if(o.slide&&Math.abs(dy)>Math.abs(dx)*1.2){clearTimeout(t);DRAG=node;y1=v.clientY;o.slide.start();}else if(Math.hypot(dx,dy)>12)end();}return;}
+    if(!g){if(!DRAG&&Math.hypot(dx,dy)>9){if(o.slide&&Math.abs(dy)>Math.abs(dx)*1.2){clearTimeout(t);slide(v.clientY);}else if(Math.hypot(dx,dy)>12)end();}return;}
     v.preventDefault();if(!moved&&Math.hypot(dx,dy)<=14)return;
     if(!moved){moved=true;shutBubble();node.classList.add('lifted');if(o.bin)page.classList.add('binning');if(o.away)page.classList.add('placing');}
     g.style.transform='translate('+(o.live?0:dx)+'px,'+dy+'px) scale('+(o.live?1.02:1.06)+')';
@@ -3189,8 +3228,9 @@ function hold(e,node,still,o){
   }
   function along(){rolling=0;if(!roll||!g)return;o.live.scrollTop+=roll*7;makeWay(y0+ly);rolling=requestAnimationFrame(along);}
   function up(v){
-    if(v.pointerId!==id)return;var live=!!g||!!DRAG,n=over;roll=0;if(y1!==null)o.slide.end();end();
-    if(!live)return;v.preventDefault();if(BUB)BUB.up=Date.now();setTimeout(function(){DRAG=null;},60);           // swallow the tap that follows
+    if(v.pointerId!==id)return;var n=over;roll=0;end();if(mine||y1!==null){TOOK[id]=1;setTimeout(function(){delete TOOK[id];},100);}
+    if(y1!==null){SLIDES--;SLID={n:node,t:performance.now()+60};o.slide.end();v.preventDefault();return;}
+    if(!mine)return;v.preventDefault();if(BUB)BUB.up=Date.now();setTimeout(function(){if(DRAG===node)DRAG=null;},60);           // swallow the tap that follows
     if(o.live){if(moved)o.drop();return;}
     if(v.type==='pointercancel')return;
     if(n&&n.classList.contains('bin'))o.bin();else if(n)o.drop(n);
@@ -3198,7 +3238,7 @@ function hold(e,node,still,o){
   function end(){clearTimeout(t);clearTimeout(o._t);edgeT=0;window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);if(g)g.remove();node.classList.remove('lifted');if(over)over.classList.remove('over');page.classList.remove('binning','placing');}
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 }
-document.addEventListener('touchmove',function(e){if(DRAG)e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',function(e){if(DRAG||SLIDES)e.preventDefault();},{passive:false});
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input'))e.preventDefault();});
 
 // ---- pads ----
@@ -3310,7 +3350,7 @@ function buildPads(){
 function swapPads(k,L,i,j){var x=L[i];L[i]=L[j];L[j]=x;J.loops.forEach(function(l){if(l&&l.k===k)l.ev.forEach(function(v){v.p=v.p===i?j:v.p===j?i:v.p;});});paint();flash($$('.pads .pad')[j]);}
 
 // ---- dials: slide a finger up or down (or across) to turn, double tap to put one back. One with something behind it (tap) opens that instead ----
-var TURN=null;
+var TURNS=[];function turning(d){return TURNS.indexOf(d)>=0;}
 function arc(a0,a1){var p=function(a){a=(a-90)*Math.PI/180;return (18+14.5*Math.cos(a)).toFixed(2)+' '+(18+14.5*Math.sin(a)).toFixed(2);};if(a1-a0<.5)return '';return 'M'+p(a0)+'A14.5 14.5 0 '+(a1-a0>180?1:0)+' 1 '+p(a1);}
 function dial(host,o){                               // o: label, min, max, def, step, get, set, say. A dial with its middle at rest fills both ways
   var d=el('<button class="dial" role="slider" aria-label="'+(o.aria||o.label)+'"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="tr" d="'+arc(-135,135)+'"/><path class="vl"/><circle cx="18" cy="18" r="10"/><path class="pt" d="M18 10.5v5"/></svg><span>'+o.label+'</span></button>'),rest=o.min<0?0:o.min,shown,last=0;
@@ -3320,12 +3360,12 @@ function dial(host,o){                               // o: label, min, max, def,
   var tip,tell=function(){if(!tip){tip=el('<div class="dtip"></div>');document.body.appendChild(tip);}tip.innerHTML='<b>'+(o.aria||o.label)+'</b> '+o.say(o.get());var r=d.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(6+edge('l'),Math.min(innerWidth-w-6-edge('r'),r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-tip.offsetHeight-12)+'px';};
   var hide=function(ms){var t=tip;tip=null;if(t)setTimeout(function(){t.remove();},ms);};
   d.addEventListener('pointerdown',function(e){
-    e.preventDefault();e.stopPropagation();try{d.setPointerCapture(e.pointerId);}catch(x){}
+    if(turning(d))return;e.preventDefault();e.stopPropagation();try{d.setPointerCapture(e.pointerId);}catch(x){}
     if(!o.tap&&Date.now()-last<320){last=0;put(o.def);hide(700);if(o.end)o.end();return;}last=Date.now();
-    var v=o.get(),x=e.clientX,y=e.clientY,far=false;TURN=d;d.classList.add('turn');if(!o.tap)tell();
-    var mv=function(m){if(m.pointerId!==e.pointerId)return;var k=(m.clientX-x)+(y-m.clientY);x=m.clientX;y=m.clientY;if(k){last=0;if(o.tap&&!far&&Math.hypot(m.clientX-e.clientX,m.clientY-e.clientY)<5)return;far=true;v=Math.max(o.min,Math.min(o.max,v+k/(o.span||130)*(o.max-o.min)));put(v);}},
-      up=function(m){if(m.pointerId!==e.pointerId)return;['pointerup','pointercancel'].forEach(function(n){d.removeEventListener(n,up);});d.removeEventListener('pointermove',mv);TURN=null;d.classList.remove('turn');hide(last?900:250);if(o.end)o.end();paint();d._tap=!far&&m.type==='pointerup';};
-    d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
+    var v=o.get(),x=e.clientX,y=e.clientY,far=false;TURNS.push(d);d.classList.add('turn');if(!o.tap)tell();
+    var mv=function(m){if(m.pointerId!==e.pointerId)return;if(!d.isConnected)return up(m);var k=(m.clientX-x)+(y-m.clientY);x=m.clientX;y=m.clientY;if(k){last=0;if(o.tap&&!far&&Math.hypot(m.clientX-e.clientX,m.clientY-e.clientY)<5)return;far=true;v=Math.max(o.min,Math.min(o.max,v+k/(o.span||130)*(o.max-o.min)));put(v);}},
+      up=function(m){if(m.pointerId!==e.pointerId)return;['pointerup','pointercancel'].forEach(function(n){window.removeEventListener(n,up);});window.removeEventListener('pointermove',mv);TURNS=TURNS.filter(function(q){return q!==d;});d.classList.remove('turn');hide(last?900:250);if(o.end)o.end();paint();d._tap=!far&&m.type==='pointerup';};
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);      // on the window, in case the other hand has changed the page under it
   });
   d.addEventListener('keydown',function(e){var k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();put(o.get()+k*(o.max-o.min)/20);hide(700);if(o.end)o.end();paint();});
   d.addEventListener('click',function(e){e.stopPropagation();if(o.tap&&(!e.detail||d._tap)){d._tap=false;o.tap();}});
@@ -3366,8 +3406,8 @@ function whoRow(items,cur,fn){                       // in Sound: what am I chan
 }
 function fxTab(i){goTab('fx');FXT=[J.loops[i].id];paint();}
 function buildRow(){
-  if(TURN)return;FXT=FXT.filter(function(id){return partName(id);});
-  var r=$('.row'),key=[INST,INST==='melody'||INST==='chord'?soundName(INST):'',READY.on,READY.sel&&READY.sel.n,padOct(INST),OPT.tint,INST==='fx'?partsName(FXT):'',INST==='melody'||INST==='chord'?J.tones[INST]._preset:''].join();if(r._k===key)return;r._k=key;r.innerHTML='';
+  FXT=FXT.filter(function(id){return partName(id);});
+  var r=$('.row'),on1=[INST,READY.on,READY.sel&&READY.sel.n].join();if(r._on===on1&&TURNS.some(function(d){return r.contains(d);}))return;r._on=on1;var key=[INST,INST==='melody'||INST==='chord'?soundName(INST):'',READY.on,READY.sel&&READY.sel.n,padOct(INST),OPT.tint,INST==='fx'?partsName(FXT):'',INST==='melody'||INST==='chord'?J.tones[INST]._preset:''].join();if(r._k===key)return;r._k=key;r.innerHTML='';
   var chip=function(ic,t,f,c){var b=on(el('<button class="chip '+(c||'')+'">'+(ic?icon(ic):'')+t+'</button>'),f);r.appendChild(b);return b;};
   if(INST==='chord'&&READY.on){
     chip('chords','Chord pads',function(){READY.on=false;hush1();paint();});
@@ -3470,7 +3510,7 @@ function beatLook(){$$('.bp[data-b]').forEach(function(o){var P=busyBeat(o.datas
 function swingLook(){                                // the step lights show it: long, short, long, short
   var h=.5+(J.swing||0)*SWING,a=(h*2).toFixed(3)+'fr ',b=((1-h)*2).toFixed(3)+'fr ',k=a+a+b+b;$('.s16').style.gridTemplateColumns=k+k+k+k;
 }
-function tempoTxt(){$('b',TD).textContent=J.bpm;if(TURN!==TD)TD.sync();}
+function tempoTxt(){$('b',TD).textContent=J.bpm;if(!turning(TD))TD.sync();}
 var TRAIL=[];                                         // tabs to step back through
 function backSteps(){return openStack.length+(READY.on?1:0)+(PAGE?1:0)+TRAIL.length;}
 function goTab(k,back){
@@ -3503,7 +3543,7 @@ function paint(){
   cls(page,'arms',rs==='armed');cls(page,'recs',rs==='rec');
   $$('.lens button').forEach(function(b,i){cls(b,'on',LENS[i]===J.len);});
   var pl=$('.play');if(pl._r!==E.run){pl._r=E.run;pl.innerHTML=E.run?MT_STOP_SVG:MT_PLAY_SVG;pl.setAttribute('aria-label',E.run?'Stop':'Play');}
-  tempoTxt();swingLook();if(!TURN){SW.sync();FD.sync();BZ.sync();BL.sync();}beatLook();var bw=waiting('bt');var dr=$('.dr'),bs=beatSounding();cls(dr,'on',J.btOn);cls(dr,'live',bs);cls(dr,'wait',bw&&!bw.beat);if(dr._s!==bs){dr._s=bs;$('.dg',dr).innerHTML=bs?MT_STOP_SVG:MT_PLAY_SVG;dr.setAttribute('aria-label',bs?'Stop the beat':'Play the beat');}
+  tempoTxt();swingLook();[SW,FD,BZ,BL].forEach(function(d){if(!turning(d))d.sync();});beatLook();var bw=waiting('bt');var dr=$('.dr'),bs=beatSounding();cls(dr,'on',J.btOn);cls(dr,'live',bs);cls(dr,'wait',bw&&!bw.beat);if(dr._s!==bs){dr._s=bs;$('.dg',dr).innerHTML=bs?MT_STOP_SVG:MT_PLAY_SVG;dr.setAttribute('aria-label',bs?'Stop the beat':'Play the beat');}
   $$('.beat .opt').forEach(function(o){if(o.dataset.b){cls(o,'on',J.btOn&&J.beat===o.dataset.b&&!(bw&&bw.beat));cls(o,'pick',!J.btOn&&J.beat===o.dataset.b);cls(o,'wait',bw&&bw.beat===o.dataset.b);}});
   cls($('.beat .fill'),'wait',J.fill!==null);
   buildRow();buildPads();if(DW&&DW.paint)DW.paint();
@@ -3518,7 +3558,7 @@ function frame(){
   if(!J||!$(".s16"))return;
   if(++skip%2===0&&!document.hidden){drawScope();drawBars();if(TAKE){var tb=$('.takeb'),tx=clock((performance.now()-TAKE.t0)/1000);if(tb._t!==tx){tb._t=tx;tb.innerHTML=icon('rec')+tx+'<b>Stop</b>';}}}
   var b=E.run?heardB():0;lights(b);
-  if(TURN!==FD){var mvL=E.run&&!FILT?J.loops.find(function(l){return l&&l.k==='fx'&&l.on&&l.mv;}):null;FD.sync(mvL?moveAt(mvL,Math.max(0,b)):FILT);cls(FD,'auto',mvL);}   // recorded moves turn the dial by themselves
+  if(!turning(FD)){var mvL=E.run&&!FILT?J.loops.find(function(l){return l&&l.k==='fx'&&l.on&&l.mv;}):null;FD.sync(mvL?moveAt(mvL,Math.max(0,b)):FILT);cls(FD,'auto',mvL);}   // recorded moves turn the dial by themselves
   if(skip%2===0)meters(b);if(E.run)keyLine(b);
   if(!E.run){if(ranLast){ranLast=false;$$('.pads .pad.now').forEach(function(p){p.classList.remove('now');});if(DW&&DW.w)$$('.steps .go',DW.w).forEach(function(c){c.classList.remove('go');});if(DW)DW.now=undefined;}return;}ranLast=true;       // stopped: nothing stays lit
   $$('.cell>.tile').forEach(function(t){
@@ -3840,19 +3880,19 @@ function stepDrawer(i){
     for(var s=0;s<N;s++)(function(s){var b=el('<button></button>');fill(b,s);cells.push(b);g.appendChild(b);on(b,function(){if(slid)return;if(rub)tapRub(s);else if(sel!=='dial')tapStep(s);});})(s);
     var stepAt=function(ev){return cells.findIndex(function(c){var r=c.getBoundingClientRect();return ev.clientX>=r.left-3&&ev.clientX<=r.right+3&&ev.clientY>=r.top-3&&ev.clientY<=r.bottom+3;});};
     if(rub||sel!=='dial'){                             // slide across the steps to write, or with the eraser to wipe
-      var from=-1,last=-1,go=null,gone=false,ht=0,held=false,hx=0,hy=0,rubAt=function(s){if(!inside(s).length&&!(l.mv&&dialAt(s/2+.25)))return;if(!gone){gone=true;own();}wipe(s);refresh();};
-      g.addEventListener('pointerdown',function(ev){if(!ev.isPrimary)return;from=stepAt(ev);go=null;slid=gone=held=false;hx=ev.clientX;hy=ev.clientY;clearTimeout(ht);var s=from;
+      var gid=null,from=-1,last=-1,go=null,gone=false,ht=0,held=false,hx=0,hy=0,rubAt=function(s){if(!inside(s).length&&!(l.mv&&dialAt(s/2+.25)))return;if(!gone){gone=true;own();}wipe(s);refresh();};
+      g.addEventListener('pointerdown',function(ev){if(gid!==null&&gid!==ev.pointerId&&FINGERS[gid])return;gid=ev.pointerId;from=stepAt(ev);go=null;slid=gone=held=false;hx=ev.clientX;hy=ev.clientY;clearTimeout(ht);var s=from;
         if(s>=0&&(inside(s).length||l.mv&&Math.abs(dialAt(s/2+.25))>.01))ht=setTimeout(function(){if(from!==s||go)return;from=-1;held=slid=true;buzz(12);tapRub(s,1);},430);});
       g.addEventListener('pointermove',function(ev){
-        if(Math.hypot(ev.clientX-hx,ev.clientY-hy)>10)clearTimeout(ht);if(from<0)return;var s=stepAt(ev);if(!go){if(s<0||s===from)return;slid=true;try{g.setPointerCapture(ev.pointerId);}catch(e){}go=rub?rubAt:stretch(from);if(rub)rubAt(from);last=from;}
+        if(ev.pointerId!==gid)return;if(Math.hypot(ev.clientX-hx,ev.clientY-hy)>10)clearTimeout(ht);if(from<0)return;var s=stepAt(ev);if(!go){if(s<0||s===from)return;slid=true;try{g.setPointerCapture(ev.pointerId);}catch(e){}go=rub?rubAt:stretch(from);if(rub)rubAt(from);last=from;}
         ev.preventDefault();if(s<0||s===last)return;
         if(rub&&s>>3===last>>3)for(var q=last;q!==s;)go(q+=s>last?1:-1);else go(s);last=s;});   // a quick slide skips nothing in the row
-      ['pointerup','pointercancel'].forEach(function(k){g.addEventListener(k,function(){clearTimeout(ht);if(held){held=false;setTimeout(function(){slid=false;},80);}if(from<0)return;from=-1;if(!go)return;go=null;setTimeout(function(){slid=false;},80);if(rub&&!gone)return;if(rub)tidy();else{draw();paint();}});});
+      ['pointerup','pointercancel'].forEach(function(k){g.addEventListener(k,function(ev){if(ev.pointerId!==gid)return;gid=null;clearTimeout(ht);if(held){held=false;setTimeout(function(){slid=false;},80);}if(from<0)return;from=-1;if(!go)return;go=null;setTimeout(function(){slid=false;},80);if(rub&&!gone)return;if(rub)tidy();else{draw();paint();}});});
     }else if(sel==='dial'){                                  // draw the dial's moves straight onto the steps with a finger
       var put1=function(ev){var s=stepAt(ev);if(s<0)return;ev.preventDefault();
         var r=cells[s].getBoundingClientRect(),v=Math.max(-1,Math.min(1,(.5-(ev.clientY-r.top)/r.height)/.36));if(Math.abs(v)<.15)v=0;v=Math.round(v*50)/50;setDial(s,v);
         cells[s].querySelector('u').style.top=(50-v*36)+'%';l.uid=0;};
-      g.addEventListener('pointerdown',function(ev){g._d=1;own();try{g.setPointerCapture(ev.pointerId);}catch(e){}put1(ev);});g.addEventListener('pointermove',function(ev){if(g._d)put1(ev);});g.addEventListener('pointerup',function(){if(g._d){g._d=0;l.uid=0;tidy();}});g.addEventListener('pointercancel',function(){if(g._d){g._d=0;back();draw();}});
+      g.addEventListener('pointerdown',function(ev){if(g._d)return;g._d=ev.pointerId+1;own();try{g.setPointerCapture(ev.pointerId);}catch(e){}put1(ev);});g.addEventListener('pointermove',function(ev){if(g._d===ev.pointerId+1)put1(ev);});g.addEventListener('pointerup',function(ev){if(g._d===ev.pointerId+1){g._d=0;l.uid=0;tidy();}});g.addEventListener('pointercancel',function(ev){if(g._d===ev.pointerId+1){g._d=0;back();draw();}});
     }
     if(!rub&&d.was!==undefined&&d.was!==sel+'/'+oct)g.classList.add('pop');d.was=sel+'/'+oct;
     var r=srow(d.b,'Length','Beats');r.classList.add('fit');pick(r,'segs',LENS.map(function(x){return [x,''+x];}),l.len,function(v){own();l.len=v;l.uid=0;fxTouch(l);draw();paint();});
@@ -3966,7 +4006,7 @@ function fxKeep(f,say){                              // an effect you have shape
 // It waits a moment before it starts, so sliding a finger to scroll makes no sound
 function pressed(n,begin,tap){
   var tm=0,let1=null,t0=0,x=0,y=0,own=false,look=function(v){if(n.classList.contains('pad'))cls(n,'pressed',v);},end=function(){clearTimeout(tm);tm=0;look(false);if(let1){var f=let1;let1=null;f(performance.now()-t0<380);}};
-  n.addEventListener('pointerdown',function(e){if(!e.isPrimary||e.button>0)return;own=false;t0=performance.now();x=e.clientX;y=e.clientY;clearTimeout(tm);var id=e.pointerId;tm=setTimeout(function(){tm=0;own=true;look(true);try{n.setPointerCapture(id);}catch(q){}let1=begin()||function(){};},130);});
+  n.addEventListener('pointerdown',function(e){if(e.button>0)return;own=false;t0=performance.now();x=e.clientX;y=e.clientY;clearTimeout(tm);var id=e.pointerId;tm=setTimeout(function(){tm=0;own=true;look(true);try{n.setPointerCapture(id);}catch(q){}let1=begin()||function(){};},130);});
   n.addEventListener('pointermove',function(e){if(tm&&Math.hypot(e.clientX-x,e.clientY-y)>9){clearTimeout(tm);tm=0;}});
   n.addEventListener('touchmove',function(e){if(let1&&e.cancelable)e.preventDefault();},{passive:false});
   ['pointerup','pointercancel'].forEach(function(k){n.addEventListener(k,end);});
@@ -4117,16 +4157,17 @@ function loopBox(i){
   var l=J.loops[i];if(!l)return;var b=popup(KIND[l.k].l+' loop'),tune=l.k==='melody'||l.k==='chord';
   var shot=function(){return JSON.stringify(l,function(k,v){return k==='uid'||(k==='on'&&typeof v==='boolean')?undefined:v;});},was=shot();
   b.guard={dirty:function(){return shot()!==was;},undo:function(){var o=JSON.parse(was);Object.keys(l).forEach(function(k){if(!(k in o)&&k!=='on')delete l[k];});Object.assign(l,o);l.uid=0;if(E.gains[i])E.gains[i].gain.value=l.vol;fxTouch(l);recAll(l).forEach(function(X){amount(X,l.amt===undefined?1:l.amt);});route();paint();}};
-  var n=el('<input class="name" maxlength="16" aria-label="Loop name">');n.value=l.name;n.addEventListener('input',function(){l.name=n.value.trim()||loopName(l,i);l.named=true;l.uid=0;paint();});b.appendChild(n);
+  var n=el('<input class="name" maxlength="16" aria-label="Loop name">');n.value=l.name;n.addEventListener('input',function(){var v=n.value.trim();if(v)l.named=true;else delete l.named;l.name=v||loopName(l,i);l.uid=0;paint();});b.appendChild(n);
+  var again=function(){if(l.named||l.pat||l.k!=='fx'&&l.k!=='sample')return;n.value=l.name=loopName(l,i);};      // a name you have not touched keeps up with what is in the loop
   if(l.k==='fx'){var tr=srow(b,'Effects on');tr.classList.add('fit');var tb=on(el('<button class="chip sel"><span></span>'+CARET+'</button>'),function(){targetBox(tos(l),function(x){fxTouch(l);l.to=x;route();FXT=x.slice();nm();paint();});}),nm=function(){$('span',tb).textContent=partsName(tos(l));};nm();tr.appendChild(tb);
     srow(b,'Amount').appendChild(slider(0,1,.02,l.amt===undefined?1:l.amt,'Effect amount',function(v){if(v<1)l.amt=v;else delete l.amt;recAll(l).forEach(function(X){amount(X,v);});}));
-    if(l.mv&&l.ev.length){var mr=srow(b,'Filter moves');mr.classList.add('fit');mr.appendChild(on(el('<button class="chip">Remove</button>'),function(){delete l.mv;l.uid=0;route();paint();mr.parentNode.remove();}));}}
+    if(l.mv&&l.ev.length){var mr=srow(b,'Filter moves');mr.classList.add('fit');mr.appendChild(on(el('<button class="chip">Remove</button>'),function(){delete l.mv;l.uid=0;again();route();paint();mr.parentNode.remove();}));}}
   else srow(b,'Volume').appendChild(slider(0,1.5,.05,l.vol,'Loop volume',function(v){l.vol=v;if(E.gains[i])E.gains[i].gain.value=v;}));
   if(l.pat){
     var r=srow(b,'Each chord lasts','Beats');r.classList.add('fit');pick(r,'segs',[[1,'1'],[2,'2'],[4,'4']],l.pat.per,function(v){rePat(l,l.pat.s,v);paint();});
     togg(b,'Arpeggio','Notes one after another',function(){return !!l.arp;},function(v){if(v)l.arp=true;else delete l.arp;});
   }else{
-    var q=srow(b,'Length','Beats. Shorter cuts the end, longer leaves a gap');q.classList.add('fit');pick(q,'segs',LENS.map(function(x){return [x,''+x];}),l.len,function(v){l.len=v;l.uid=0;fxTouch(l);paint();});
+    var q=srow(b,'Length','Beats. Shorter cuts the end, longer leaves a gap');q.classList.add('fit');pick(q,'segs',LENS.map(function(x){return [x,''+x];}),l.len,function(v){l.len=v;l.uid=0;again();fxTouch(l);paint();});
   }
   if(l.k==='chord'&&l.ev.length)srow(b,'Strum').appendChild(slider(0,1,.02,l.ev[0].s||0,'Strum',function(v){l.ev.forEach(function(e){if(v)e.s=v;else delete e.s;});}));
   if(tune&&l.ev.length)stepper(srow(b,'Octave'),'',function(){return l.ev[0].o||0;},function(v){var df=v-(l.ev[0].o||0);l.ev.forEach(function(e){e.o=(e.o||0)+df;});l.uid=0;paint();});
@@ -4330,7 +4371,7 @@ function boot(){
 }
 
 // ================= the app itself: storage, old setups, Android, About =================
-var VERSION='1.5.0',BUILD=12,SINCE=10;                    // SINCE: What's New in About shows every line newer than this build
+var VERSION='1.5.1',BUILD=13,SINCE=12;                    // SINCE: What's New in About shows every line newer than this build
 // Shown once after an update, never on a fresh install, and any time from Settings, About.
 // BUILD must match versionCode in android/app/build.gradle. Order: New, then Improved, then Fixed, always.
 // The number at the end is the build a line arrived in. Someone updating sees every line newer than the build they had
@@ -4358,6 +4399,8 @@ var WHATS_NEW=[
   ['New','Every tone is now a pad with its own symbol and colour.',8],
   ['New','The app tells you when a new version is ready on Google Play.',7],
   ['New','Hold a saved track to rename or copy it, or hold and drag to put your tracks in order.',6],
+  ['Improved','A loop with several samples or effects in it says how many, such as Samples (3). One on its own still shows its name.',13],
+  ['Improved','Slide the volume of two loops at the same time.',13],
   ['Improved','Every beat shows its own steps, with a light running along them. Drum fill has a pad of its own.',11],
   ['Improved','Filter sits beside the tempo with Busy and Blend, and Swing is down with the drums.',11],
   ['Improved','The tempo buttons go in 5s, and the dial covers the rest.',11],
@@ -4378,6 +4421,7 @@ var WHATS_NEW=[
   ['Improved','All four beats are rewritten, and there are five more chord patterns.'],
   ['Improved','Clear layouts for tablets, computers and phones held sideways.'],
   ['Improved','The app only asks for the microphone when you record a sound.'],
+  ['Fixed','Hold a dial or a pad with one hand, and your other hand can now bring loops in, switch tabs, change the beat or start a drum fill.',13],
   ['Fixed','With your phone on its side, nothing is hidden behind the status bar, buttons or camera, and everything lines up.',9],
   ['Fixed','Your own recordings no longer go quiet when you reopen a track.',6],
   ['Fixed','A tone you save from Sax or Harpsi keeps its real sound.',6],
@@ -4472,7 +4516,7 @@ function reviewNoteDay(){
   var r=reviewState(),d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
   if(r.lastDay!==day){r.lastDay=day;r.days=(r.days||0)+1;reviewSave(r);}
 }
-function atRest(){return !E.run&&!E.rec&&!TAKE&&!fxTry.end&&!openStack.length&&!BUB&&!DRAG&&!document.hidden;}
+function atRest(){return !E.run&&!E.rec&&!TAKE&&!fxTry.end&&!openStack.length&&!BUB&&!DRAG&&!SLIDES&&!TURNS.length&&!document.hidden;}
 function maybeAskForReview(){
   try{
     var P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview;
