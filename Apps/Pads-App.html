@@ -230,20 +230,21 @@ input{font-family:inherit}
 .dtip{position:fixed;z-index:400;pointer-events:none;padding:8px 13px;border-radius:10px;background:var(--sb-bg);border:1px solid var(--ov-border);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}.dtip b{font-weight:400;color:var(--sub);margin-right:5px}
 .voice{display:flex;align-items:center;gap:3px;min-width:0}.voice .chip{margin-right:4px;max-width:104px}.voice .chip span{overflow:hidden;text-overflow:ellipsis}
 /* bottom bar */
-.dialrec.arms .dial:last-child circle,.dialrec.recs .dial:last-child circle{stroke:var(--wait);stroke-width:2.5}.dialrec.recs .dial:last-child circle{stroke:var(--rec)}.dialrec.arms .two .dial:last-child span,.dialrec.recs .two .dial:last-child span{color:var(--text);font-weight:700}
-.tbar{border-top:1px solid var(--border);background:var(--sb-bg);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:42px minmax(0,1fr) 38px;column-gap:9px;row-gap:8px;align-items:center;flex-shrink:0}
-.two{grid-column:3;grid-row:2/span 2;display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:3px}
-.dr{grid-column:1/3;grid-row:3;justify-self:start}.beat{grid-column:1/3;grid-row:3;margin-left:51px}
-.play{width:42px;height:42px;border-radius:50%;background:var(--active-color);color:var(--on);display:flex;align-items:center;justify-content:center}
+.dialrec.arms .fd circle,.dialrec.recs .fd circle{stroke:var(--wait);stroke-width:2.5}.dialrec.recs .fd circle{stroke:var(--rec)}.dialrec.arms .fd span,.dialrec.recs .fd span{color:var(--text);font-weight:700}
+.tbar{border-top:1px solid var(--border);background:var(--sb-bg);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;flex-shrink:0}
+.r1,.r2{display:flex;align-items:center;gap:7px;min-width:0}.lvd{display:flex;gap:5px;flex:none}.lvd .dial{width:39px}.lvd:not(.swh){margin-right:-1px}
+.play{flex:none;width:42px;height:42px;border-radius:50%;background:var(--active-color);color:var(--on);display:flex;align-items:center;justify-content:center}
 .play svg{width:18px;height:18px}
-.tempo{display:grid;grid-template-columns:1fr 1fr 2.3fr 1fr 1fr;gap:4px;align-items:center}
-.ng{height:32px;border-radius:9px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--sub);font-size:.74rem;touch-action:none}
+.tempo{flex:1;min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:3px;align-items:center}
+.ng{height:34px;border-radius:9px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--sub);font-size:.74rem;touch-action:none}
 .bpmh{display:flex;justify-content:center;min-width:0}.dial.bpm{width:auto;flex-direction:row;gap:5px;height:40px}.dial.bpm svg{width:35px;height:35px;flex:none}.dial.bpm span{display:flex;flex-direction:column;align-items:flex-start;color:var(--text);font-size:1rem;line-height:1.05;font-variant-numeric:tabular-nums}.bpm b{font-weight:700}.bpm small{font-size:.54rem;color:var(--sub);letter-spacing:.05em}
-.dr{width:42px;height:34px;border-radius:10px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--text);display:flex;align-items:center;justify-content:center;gap:3px;font-size:1.02rem;touch-action:none}.dg{display:flex}.dg svg{width:11px;height:11px}
+.dr{flex:none;width:42px;height:38px;border-radius:10px;border:1px solid var(--ov-border);background:var(--ov-bg);color:var(--text);display:flex;align-items:center;justify-content:center;gap:3px;font-size:1.02rem;touch-action:none}.dg{display:flex}.dg svg{width:11px;height:11px}
 .dr.on{background:var(--active-color);border-color:transparent;color:var(--on)}.dr.sliding{outline:2px solid var(--text);outline-offset:1px}.opt.pick{border-color:var(--active-border);color:var(--text)}
-.beat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.beat .opt{padding:0 1px;height:31px}
-.beat .fill{border-radius:9px;color:var(--text)}
+.beat{flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.beat .bp{--b:var(--active-color);height:38px;padding:5px 3px 4px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--b) 45%,transparent);background:var(--ov-bg);color:color-mix(in srgb,var(--b) 78%,var(--text));flex-direction:column;justify-content:space-between;gap:2px;font-weight:400}
+.bn{font-size:.56rem;line-height:1;color:var(--text);white-space:nowrap}.bn i{font-style:normal}.bpic{display:flex;justify-content:center;width:100%;min-height:0}.bpic svg{display:block;width:100%;height:15px;overflow:hidden}.hd{opacity:.34}
+.beat .bp.pick{border-color:var(--b)}.beat .bp.on{background:color-mix(in srgb,var(--b) 30%,var(--bg));border-color:var(--b);color:var(--text)}.bp.on .bn{font-weight:700}.bp.wait .bn{color:inherit}
+.beat .fill{--b:#d9793a}[data-theme=light] .beat .fill{--b:#b85f1f}.beat .fill{border-color:color-mix(in srgb,var(--b) 65%,transparent)}.fill .ico{width:15px;height:15px}
 /* pop-ups and panels */
 .ov{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:calc(18px + var(--sit)) calc(18px + var(--sir)) calc(18px + var(--sib)) calc(18px + var(--sil))}
 .box{background:var(--sb-bg);border-radius:16px;padding:16px;border:1px solid var(--ov-border);width:100%;max-width:350px;max-height:min(86vh,100%);overflow-y:auto;overscroll-behavior:contain}
@@ -291,9 +292,9 @@ a.help{display:block;text-align:center;font-size:.72rem;color:var(--sub);text-de
 /* room to spare: the same two rows of keys as Piano Scales Lab */
 @media(min-height:820px){.keys{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.keys button{letter-spacing:0;height:34px}.keys .d{display:inline}.keys .s{display:none}.tiles{--th:48px}}
 /* short screens */
-@media(max-height:690px){.tile .ph{top:16px;bottom:4px}.tbar{padding-top:7px;row-gap:6px}.whole .dh{height:43px}.whole .who{padding-bottom:7px}.snd .presets .mini{height:35px}.tps{grid-auto-rows:minmax(30.5px,1fr);margin-top:4px}.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles{--th:37px}.tile .pic{margin:0 0 5px 7px}.tile .nm{padding-top:4px}.lrow{height:35px}.row{height:43px}.pad b{font-size:1rem}.tabs button{height:38px}}
+@media(max-height:690px){.tile .ph{top:16px;bottom:4px}.tbar{padding-top:7px;gap:5px}.beat .bp,.dr{height:35px}.bpic svg,.fill .ico{height:13px}.whole .dh{height:43px}.whole .who{padding-bottom:7px}.snd .presets .mini{height:35px}.tps{grid-auto-rows:minmax(30.5px,1fr);margin-top:4px}.pads{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles{--th:37px}.tile .pic{margin:0 0 5px 7px}.tile .nm{padding-top:4px}.lrow{height:35px}.row{height:43px}.pad b{font-size:1rem}.tabs button{height:38px}}
 @media(max-height:600px){.pad.dim .ico,.pad.none .ico{width:1.05rem;height:1.05rem}.pad.dim,.pad.none{gap:1px}.hdr p:not(.soon){display:none}.hdr p.soon{position:absolute;top:calc(8px + env(safe-area-inset-top));margin:0}.hdr:has(.soon) small{visibility:hidden}.tiles{--th:32px;--tg:4px}.tile .pic{display:none}.tile .ph{top:0;bottom:0}.tile .nm{padding-top:9px}.dots{padding-top:7px}.keys button{height:29px}}
-@media(max-width:350px){.dr{width:38px}.beat{margin-left:45px}.restin{padding:0 8px;font-size:.66rem}.rests .lens{gap:2px}.rests .lens .opt{min-width:25px;padding:0 3px}.rests .mm{padding:6px 3px}.tbar{grid-template-columns:38px minmax(0,1fr) 34px;column-gap:7px}.dial{width:33px}.ng{font-size:.64rem}.dial.bpm{gap:3px}.dial.bpm svg{width:30px;height:30px}.dial.bpm span{font-size:.86rem}.voice .chip{max-width:78px}.tiles{margin:-3px -9px}.pg{padding:3px 9px}#body,.tbar{padding-left:9px;padding-right:9px}.hdr{padding-left:9px}.keys{gap:2px}.keys button{font-size:.66rem}.opt,.chip{font-size:.66rem;padding:0 7px}.row .stp .t{display:none}.nl{display:none}.nl:last-child{display:block}.steps{gap:4px}.hint{font-size:.64rem}.beat{gap:3px}.tile .nm{font-size:.62rem}}
+@media(max-width:350px){.dr{width:36px}.bn{font-size:.5rem}.fill .bn i{display:none}.fill .bn{display:inline-block}.fill .bn::first-letter{text-transform:uppercase}.r1,.r2{gap:5px}.lvd{gap:2px}.lvd .dial{width:32px}.tempo{grid-template-columns:28px minmax(0,1fr) 28px;gap:2px}.beat{gap:3px}.beat .bp{padding-left:2px;padding-right:2px}.restin{padding:0 8px;font-size:.66rem}.rests .lens{gap:2px}.rests .lens .opt{min-width:25px;padding:0 3px}.rests .mm{padding:6px 3px}.dial{width:33px}.ng{font-size:.64rem}.dial.bpm{gap:3px}.dial.bpm svg{width:30px;height:30px}.dial.bpm span{font-size:.86rem}.voice .chip{max-width:78px}.tiles{margin:-3px -9px}.pg{padding:3px 9px}#body,.tbar{padding-left:9px;padding-right:9px}.hdr{padding-left:9px}.keys{gap:2px}.keys button{font-size:.66rem}.opt,.chip{font-size:.66rem;padding:0 7px}.row .stp .t{display:none}.nl{display:none}.nl:last-child{display:block}.steps{gap:4px}.hint{font-size:.64rem}.beat{gap:3px}.tile .nm{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* taller tablets: the same screen with more room */
@@ -311,11 +312,11 @@ a.help{display:block;text-align:center;font-size:.72rem;color:var(--sub);text-de
 #body>.lrow,#body>.keys,#body>.tiles{grid-column:1}.keys{align-self:start}.rowx{grid-column:2;grid-row:1}.pads{grid-column:2;grid-row:2/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.pads.ready{grid-row:2/-1}
 .tiles{margin:-3px -8px 5px -14px;max-height:330px}.pg{padding-right:8px;grid-auto-rows:minmax(0,1fr)}
 .drawer{grid-column:1;grid-row:1/-1;height:100%}.drawn .pads{grid-row:1/-1;padding-top:6px}.whole .drawer{grid-column:1/-1;width:min(640px,100%);margin:0 auto}
-.tbar{grid-column:1/-1;grid-template-columns:42px minmax(0,1fr) 62px minmax(0,1.25fr) 92px;column-gap:12px;padding-left:calc(14px + var(--sil));padding-right:calc(14px + var(--sir))}.two{grid-column:5;grid-row:2;flex-direction:row;gap:10px}.dr{grid-column:3;grid-row:2;width:58px;height:36px}.beat{grid-column:4;grid-row:2;margin-left:0}
+.tbar{grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 11px) minmax(0,1fr);column-gap:22px;padding-left:calc(14px + var(--sil));padding-right:calc(14px + var(--sir))}.s16{grid-column:1/-1}.lvd{gap:9px}.r1{justify-content:space-between}.tempo{max-width:230px}
 }
-@media(orientation:landscape) and (min-width:640px) and (max-height:480px){:root{--hh:42px}.toast{top:calc(2px + var(--sit));min-height:38px;padding-top:0;padding-bottom:0}.hdr small{display:none}.hdr b{margin:0}.hdr:has(.soon) b{transform:translateY(-7px)}.hdr p.soon{top:calc(25px + var(--sit))}.tbar{padding-top:5px;padding-bottom:calc(4px + var(--sib));row-gap:4px}.lrow{height:33px}#body>.lrow:first-child{align-self:center}.rowx{margin-bottom:2px}.keys{margin:-6px 0 3px}.row{height:40px}.ov{padding-top:calc(6px + var(--sit));padding-bottom:calc(6px + var(--sib))}.box{max-height:100%}}
+@media(orientation:landscape) and (min-width:640px) and (max-height:480px){:root{--hh:42px}.toast{top:calc(2px + var(--sit));min-height:38px;padding-top:0;padding-bottom:0}.hdr small{display:none}.hdr b{margin:0}.hdr:has(.soon) b{transform:translateY(-7px)}.hdr p.soon{top:calc(25px + var(--sit))}.tbar{padding-top:5px;padding-bottom:calc(4px + var(--sib));row-gap:4px}.beat .bp,.dr{height:38px}.bpic svg{height:15px}.lrow{height:33px}#body>.lrow:first-child{align-self:center}.rowx{margin-bottom:2px}.keys{margin:-6px 0 3px}.row{height:40px}.ov{padding-top:calc(6px + var(--sit));padding-bottom:calc(6px + var(--sib))}.box{max-height:100%}}
 @media(orientation:landscape) and (min-width:640px) and (max-width:850px){.row .rm .ico{display:none}}
-@media(orientation:landscape) and (min-width:640px) and (max-width:770px){.row .rm{white-space:normal;width:50px;line-height:1.1;font-size:.64rem;padding:0 4px;flex:0 0 auto}.rests .nl{display:none!important}.rests .restin{padding:0 8px;font-size:.66rem}.rests .lens{gap:2px}.rests .lens .opt{min-width:25px;padding:0 3px}.hdr .takeb{right:128px;padding:0 6px;gap:4px}.hdr .takeb b{padding-left:5px}.hdr b{font-size:.92rem}#body{column-gap:16px}.tabs{padding-left:8px}.nl{display:none}.nl:last-child{display:block}.voice{gap:1px}.voice .tbtn{min-width:70px;max-width:78px;margin-right:0;padding:0 5px 0 7px;gap:3px}.voice .dial{width:33px}.voice .dial span{font-size:.52rem}.row .stp:has(button){grid-template-columns:28px 18px 28px}.tbar{grid-template-columns:42px minmax(0,1fr) 46px minmax(0,1.2fr) 76px;column-gap:8px}.dr{width:46px}.two{gap:0}.ng{font-size:.68rem}.dial.bpm{gap:3px}.dial.bpm svg{width:30px;height:30px}.dial.bpm span{font-size:.86rem}.tempo,.beat{gap:3px}.beat .opt{font-size:.62rem}}
+@media(orientation:landscape) and (min-width:640px) and (max-width:770px){.row .rm{white-space:normal;width:50px;line-height:1.1;font-size:.64rem;padding:0 4px;flex:0 0 auto}.rests .nl{display:none!important}.rests .restin{padding:0 8px;font-size:.66rem}.rests .lens{gap:2px}.rests .lens .opt{min-width:25px;padding:0 3px}.hdr .takeb{right:128px;padding:0 6px;gap:4px}.hdr .takeb b{padding-left:5px}.hdr b{font-size:.92rem}#body{column-gap:16px}.tabs{padding-left:8px}.nl{display:none}.nl:last-child{display:block}.voice{gap:1px}.voice .tbtn{min-width:70px;max-width:78px;margin-right:0;padding:0 5px 0 7px;gap:3px}.voice .dial{width:33px}.voice .dial span{font-size:.52rem}.row .stp:has(button){grid-template-columns:28px 18px 28px}.tbar{column-gap:16px;grid-template-columns:calc(50% - 8px) minmax(0,1fr)}.r1,.r2{gap:5px}.lvd{gap:1px}.lvd .dial{width:34px}.tempo{grid-template-columns:30px minmax(0,1fr) 30px}.beat{gap:3px}.bn{font-size:.52rem}.ng{font-size:.68rem}.dial.bpm{gap:3px}.dial.bpm svg{width:30px;height:30px}.dial.bpm span{font-size:.86rem}}
 .wn{display:flex;gap:10px;font-size:.76rem;line-height:1.45;padding:5px 0}.wn b{flex:0 0 62px;font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;padding-top:.22em}
 .abt{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.abt img{width:70px;border-radius:13px;box-shadow:0 0 0 1px rgba(255,255,255,.1);margin-bottom:6px}.abt>b{font-size:1rem}.abt small{color:var(--sub);font-size:.7rem}.abt p{color:var(--sub);font-size:.74rem;line-height:1.5;margin:4px 0 14px}.abt a,.abt button{color:var(--link,var(--active-color));text-decoration:none;font-size:.78rem;padding:9px 12px}.abt em{font-style:normal;color:var(--sub);font-size:.68rem;margin-top:12px}
 sup{font-size:.62em;font-weight:600;line-height:0;vertical-align:.52em;margin-left:.08em;opacity:.85;font-variant-numeric:tabular-nums}
@@ -471,6 +472,7 @@ var ICON_PATHS={
   bin:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',
   melody:'<circle cx="8" cy="18" r="3.4"/><path d="M11.4 18V3c.8 3.6 6.6 4.2 6.6 9.2"/>',
   mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.5 22h7"/>',
+  sticks:'<path d="M4.500 4.500 16.800 16.800M19.500 4.500 7.200 16.800"/><circle cx="18.200" cy="18.200" r="1.900" fill="currentColor"/><circle cx="5.800" cy="18.200" r="1.900" fill="currentColor"/>',
   drum:'<ellipse cx="12" cy="11" rx="9" ry="3.2"/><path d="M3 11v6.5c0 1.8 4 3.3 9 3.3s9-1.5 9-3.3V11"/><path d="M4 2.5l7 7.2M20 2.5l-7 7.2"/>',
   kick:'<circle cx="12" cy="11" r="8.5"/><circle cx="12" cy="11" r="3"/><path d="M6 17.2L4 21.5M18 17.2l2 4.3"/>',
   snare:'<ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v7c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M7.5 11.8v6.6M12 12.2V19M16.5 11.8v6.6"/>',
@@ -521,6 +523,25 @@ var DRUM_PATTERNS={
     fill_rock:     {kick:[1,0,.9,0,1,0,0,0,0,0,0,0,0,0,0,0],loose:[.9,0,.6,0,.9,0,0,0,0,0,0,0,0,0,0,0],snare:[0,0,0,0,1,0,.8,.8,0,0,0,0,0,0,0,0],tomhi:[0,0,0,0,0,0,0,0,1,.8,.9,0,0,0,0,0],tomlo:[0,0,0,0,0,0,0,0,0,0,0,0,1,.8,1,0]},
     fill_breakdown:{kick:[1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0],snare:[0,0,0,0,0,0,0,0,1,0,.7,.7,.8,.8,.9,1],crash:[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
 };
+// The Busy dial. Turned up, these come in one at a time, in this order: first the ones that push the beat along, last the ones that fill every gap
+var BUSIER={
+    simple:   [['hat',15,.45],['kick',10,.8],['hat',7,.45],['snare',15,.3],['hat',3,.4],['hat',11,.4],['kick',7,.55],['snare',7,.3],['open',14,.55],['hat',13,.35],['hat',5,.35],['snare',9,.3],['kick',3,.5],['hat',1,.35],['hat',9,.35],['snare',14,.4]],
+    disco:    [['snare',15,.35],['kick',14,.6],['hat',13,.3],['hat',5,.3],['snare',7,.3],['kick',7,.5],['hat',9,.3],['hat',1,.3],['clap',15,.35],['kick',10,.5],['snare',10,.3],['snare',13,.35]],
+    rock:     [['kick',7,.7],['hat',15,.4],['hat',7,.4],['snare',15,.35],['hat',3,.35],['hat',11,.35],['kick',15,.65],['snare',7,.3],['hat',13,.35],['hat',5,.35],['kick',11,.6],['snare',9,.3],['hat',1,.35],['hat',9,.35],['snare',14,.4]],
+    breakdown:[['china',14,.45],['kick',15,.9],['snare',15,.5],['china',2,.4],['kick',2,.8],['china',10,.4],['kick',11,.85],['snare',14,.4],['china',6,.4],['kick',9,.75],['hat',7,.4],['hat',3,.4],['hat',11,.4],['kick',14,.8],['hat',13,.4],['hat',5,.4]]
+};
+// Turned down, hits drop out until only these are left
+var BARE={simple:{kick:[0,8],snare:[4,12]},disco:{kick:[0,4,8,12],snare:[4,12]},rock:{kick:[0,8],snare:[4,12]},breakdown:{kick:[0],snare:[8]}};
+var BUSYC={};
+function busyBeat(id,v){                             // the beat as the dial has it. v: -1 bare, 0 as written, 1 as full as it goes
+  v=Math.round((v||0)*50)/50;var P=DRUM_PATTERNS[id];if(!v||!BARE[id])return P;var key=id+v;if(BUSYC[key])return BUSYC[key];
+  var o={},k,late=[15,7,11,3,13,5,9,1,14,6,10,2,12,4,8,0];for(k in P)o[k]=P[k].slice();
+  var at=function(i,n){return n<2?.5:.08+.88*i/(n-1);};
+  if(v>0){var M=BUSIER[id];M.forEach(function(m,i){if(v<at(i,M.length)-1e-6)return;if(!o[m[0]])o[m[0]]=new Array(16).fill(0);if(!o[m[0]][m[1]])o[m[0]][m[1]]=m[2];});}
+  else{var L=[];for(k in P)P[k].forEach(function(h,i){if(!h||BARE[id][k]&&BARE[id][k].indexOf(i)>=0)return;L.push([k,i,(i%2?0:i%4?1:2)+({kick:1.3,clap:-.5,china:.6,crash:3}[k]||0)+late.indexOf(i)/40]);});
+    L.sort(function(a,b){return a[2]-b[2];}).forEach(function(m,i){if(-v>=at(i,L.length)-1e-6)o[m[0]][m[1]]=0;});}
+  return BUSYC[key]=o;
+}
 // which sound each part is played on. Unless you have shaped that drum yourself, rock and break use bigger ones
 var BEAT_KIT={loose:'h_loose',china:'china',rock:{snare:'s_rock'},breakdown:{snare:'s_rock',crash:'crashr'}};
 var TONE_PRESETS=[
@@ -2032,7 +2053,8 @@ function getAC(){
     var len=AC.sampleRate*1.6,ir=AC.createBuffer(2,len,AC.sampleRate);
     for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);}
     var cv=AC.createConvolver();cv.buffer=ir;var wet=AC.createGain();wet.gain.value=.1;_masterGain.connect(cv);cv.connect(wet);wet.connect(mix);
-    drumOut=AC.createGain();drumOut.connect(mix);_drumVolGain=drumOut;beatOut=AC.createGain();clickOut=AC.createGain();clickOut.connect(drumOut);route();
+    drumOut=AC.createGain();drumOut.connect(mix);_drumVolGain=drumOut;beatOut=AC.createGain();clickOut=AC.createGain();clickOut.connect(drumOut);
+    BUS={beat:AC.createGain(),tune:AC.createGain(),samp:AC.createGain()};BUS.beat.connect(drumOut);BUS.samp.connect(drumOut);BUS.tune.connect(_masterGain);setBlend(BLEND);route();
     setVol();setTimeout(function(){if(J)gaugeAll(J);},0);
   }
   if(!getAC.rec&&window._ensurePianoSamplesLoading){getAC.rec=1;_ensurePianoSamplesLoading(AC);_ensureHarpsiSamplesLoading(AC);_ensureSaxSamplesLoading(AC);_ensureSaxHeldSamplesLoading(AC);_ensureBassSamplesLoading(AC);}      // the real recordings
@@ -2213,6 +2235,11 @@ function drum(id,t,out,v,as){                         // v: the beat is playing 
   var n=as||'dr_'+id;hit(LIB[n].gen,t,v?wrap(hats(n,t,out),db(BEAT_DB[n]!==undefined?BEAT_DB[n]:trimOf(n))*v):lifted(n,hats(n,t,out)));
 }
 function soundOff(nodes,t,tn){if(nodes)nodes.forEach(function(n,i){_scheduleLooperRelease(n,nodes._on?Math.max(t,nodes._on[i]+.04):t,tn);});}
+// the Blend dial: left fades the drums, right fades everything else. Only what plays by itself, the loops and the beat. A pad under your finger is always heard
+var BUS=null,BLEND=0;
+function blendOf(k){var v=k==='drum'?-BLEND:BLEND;return v<=0?1:Math.pow(1-v,1.5);}
+function setBlend(v){BLEND=v;if(!BUS)return;var t=AC.currentTime;BUS.beat.gain.setTargetAtTime(blendOf('drum'),t,.015);BUS.tune.gain.setTargetAtTime(blendOf('melody'),t,.015);BUS.samp.gain.setTargetAtTime(blendOf('sample'),t,.015);}
+function blendBus(l){return l.k==='drum'?BUS.beat:l.k==='sample'?BUS.samp:BUS.tune;}
 function loopBus(l){return l.k==='melody'||l.k==='chord'?_masterGain:drumOut;}
 function loopOut(i){
   var l=J.loops[i];if(!E.gains[i]){E.gains[i]=AC.createGain();route();}
@@ -2231,7 +2258,7 @@ function levelOf(i){                                 // read as the sound is mad
   var g=E.gains[i];if(!g||!E.run)return 0;if(!g._an){g._an=AC.createAnalyser();g._an.fftSize=1024;g.connect(g._an);g._h=[];}
   g._an.getFloatTimeDomainData(LV);var m=0,t=heardAt(),v=0;for(var k=0;k<1024;k+=2){var a=LV[k]<0?-LV[k]:LV[k];if(a>m)m=a;}
   g._h.push([AC.currentTime,m]);while(g._h.length>1&&g._h[1][0]<=t)g._h.shift();if(g._h[0][0]<=t)v=g._h[0][1];
-  return v<.0005?0:Math.pow(Math.max(0,Math.min(1,(20*Math.log10(v/Math.max(.02,J.loops[i].vol))+42-(loopBus(J.loops[i])===drumOut?3:0))/44)),1.6);
+  v*=blendOf(J.loops[i].k);return v<.0005?0:Math.pow(Math.max(0,Math.min(1,(20*Math.log10(v/Math.max(.02,J.loops[i].vol))+42-(loopBus(J.loops[i])===drumOut?3:0))/44)),1.6);
 }
 function hush(){                                    // silence everything already lined up
   if(!AC)return;var t=AC.currentTime;
@@ -2398,7 +2425,7 @@ function line(a,b){
   var rc=E.rec,keepTime=rc&&!rc.done&&!J.btOn&&J.fill===null&&!longest();         // recording with nothing else to follow: a click
   if(OPT.click||keepTime)each(a,OPT.click?b:Math.min(b,rc.to),1,0,function(x,n){hit(function(ac,t){drClick(ac,t,mod(n,4)===0);},T(x),clickOut);});
   if(J.btOn||J.fill!==null)each(a,b,.25,0,function(x,n){
-    var s=mod(n,16),bar=Math.floor(x/4),f=J.fill===bar,p=DRUM_PATTERNS[f?'fill_'+J.beat:J.beat],t=T(x);
+    var s=mod(n,16),bar=Math.floor(x/4),f=J.fill===bar,p=f?DRUM_PATTERNS['fill_'+J.beat]:busyBeat(J.beat,J.busy),t=T(x);
     if(!J.btOn&&!f)return;
     for(var k in p)if(p[k][s])part(k,t,p[k][s]);
     if(f&&s===15)J.fill=null;
@@ -2658,8 +2685,8 @@ function liveX(key){if(!LIVEFX[key]){LIVEFX[key]=fxNew();amount(LIVEFX[key],AMT)
 // who goes through what: a loop, then effect loops made for it, then pads held on it. The beat and the whole mix work the same way
 function route(){
   if(!MIX||!beatOut)return;var made=function(id){return J.loops.filter(function(l){return l&&l.k==='fx'&&(id==='all'?!tos(l).length:tos(l).indexOf(id)>=0);}).map(function(l){return recX(l,id);});};
-  var jobs=[[MIX,made('all').concat(J.loops.filter(function(l){return l&&l.k==='fx'&&l.mv;}).map(movesOf),ALL),MIXOUT],[beatOut,made('bt').concat(LIVEFX.bt||[]),drumOut]];
-  J.loops.forEach(function(l,i){if(l&&l.k!=='fx'&&E.gains[i])jobs.push([E.gains[i],made(l.id).concat(LIVEFX[l.id]||[]),loopBus(l)]);});
+  var jobs=[[MIX,made('all').concat(J.loops.filter(function(l){return l&&l.k==='fx'&&l.mv;}).map(movesOf),ALL),MIXOUT],[beatOut,made('bt').concat(LIVEFX.bt||[]),BUS.beat]];
+  J.loops.forEach(function(l,i){if(l&&l.k!=='fx'&&E.gains[i])jobs.push([E.gains[i],made(l.id).concat(LIVEFX[l.id]||[]),blendBus(l)]);});
   jobs=jobs.filter(function(j){var p=j[0]._via;return !p||p.length!==j[1].length||p.some(function(x,n){return x!==j[1][n];});});
   var cut=function(n){if(n._to){n.disconnect(n._to);n._to=null;}},join=function(n,to){n.connect(to);n._to=to;};
   jobs.forEach(function(j){cut(j[0]);(j[0]._via||[]).concat(j[1]).forEach(function(x){cut(x.end);});});
@@ -3412,10 +3439,13 @@ function build(){
       if(!l){hold(e,n,null,{fixed:1,menu:function(){return [['rec','Record',function(){recordOn(i);paint();}],['chords','Ready-made chords',function(){goTab('chord');READY.on=true;READY.sel=null;paint();}],['plus','Build chords',function(){goTab('chord');buildDrawer(null,i);}],['steps','Write in steps',function(){newSteps(i);}]];}});return;}
       hold(e,n,null,{to:'.cell .tile',pages:1,slide:fader(i,n),menu:function(){return loopMenu(i);},drop:function(t){if(recState()&&E.rec.slot===t._i)return;moveLoop(i,t._i);paint();flash(t);},bin:function(){removeLoop(i);}});});c.appendChild(el('<span class="vm" aria-hidden="true"><i></i><u></u></span>'));$$('.pg',body)[Math.floor(i/PER)].appendChild(c);})(i);
   var tl=$('.tiles',body);tl.addEventListener('scroll',function(){var p=Math.round(tl.scrollLeft/(tl.clientWidth||1));if(tl.clientWidth&&p!==PAGE){PAGE=p;paint();}},{passive:true});
-  var bar=el('<div class="tbar"><div class="s16" aria-hidden="true">'+new Array(17).join('<i></i>')+'</div><button class="play"></button><div class="tempo"><button class="ng" data-d="-10">\u221210</button><button class="ng" data-d="-5">\u22125</button><span class="bpmh"></span><button class="ng" data-d="5">+5</button><button class="ng" data-d="10">+10</button></div><button class="dr">'+icon('drum')+'<span class="dg"></span></button><div class="beat"></div></div>');
-  var two=el('<div class="two"></div>');bar.insertBefore(two,$('.dr',bar));
-  SW=dial(two,{label:'Swing',min:0,max:1,def:0,step:.02,get:function(){return J.swing||0;},set:function(v){J.swing=v;swingLook();},say:function(v){return v?pct(v):'Off, dead straight';}});
-  FD=dial(two,{label:'Filter',min:-1,max:1,def:0,step:.01,get:function(){return FILT;},set:setFilt,say:sayFilt});
+  var bar=el('<div class="tbar"><div class="s16" aria-hidden="true">'+new Array(17).join('<i></i>')+'</div><div class="r1"><button class="play"></button><div class="tempo"><button class="ng" data-d="-5">\u22125</button><span class="bpmh"></span><button class="ng" data-d="5">+5</button></div><div class="lvd"></div></div><div class="r2"><button class="dr">'+icon('drum')+'<span class="dg"></span></button><div class="beat"></div><div class="lvd swh"></div></div></div>');
+  // three to play with live: each does nothing in the middle and goes both ways
+  var lv=$(".r1 .lvd",bar);
+  SW=dial($('.swh',bar),{label:'Swing',min:0,max:1,def:0,step:.02,get:function(){return J.swing||0;},set:function(v){J.swing=v;swingLook();},say:function(v){return v?pct(v):'Off, dead straight';}});
+  FD=dial(lv,{label:'Filter',min:-1,max:1,def:0,step:.01,get:function(){return FILT;},set:setFilt,say:sayFilt});FD.classList.add('fd');
+  BZ=dial(lv,{label:'Busy',aria:'Busy drums',min:-1,max:1,def:0,step:.02,get:function(){return J.busy||0;},set:function(v){if(v)J.busy=v;else delete J.busy;beatLook();},say:function(v){return !v?'Normal':v===-1?'Just the basics':v===1?'As busy as it gets':pct(Math.abs(v))+(v<0?' sparser':' busier');},end:draft});
+  BL=dial(lv,{label:'Blend',min:-1,max:1,def:0,step:.02,get:function(){return BLEND;},set:setBlend,say:function(v){return !v?'Even':v===-1?'No drums':v===1?'Only drums':(v<0?'Drums ':'Everything else ')+pct(Math.abs(v))+' down';}});
   TD=dial($('.bpmh',bar),{label:'',aria:'Tempo',min:60,max:180,step:1,span:240,get:function(){return J.bpm;},set:function(v){setBpm(v);tempoTxt();},say:function(v){return v+' BPM';},tap:tempoBox,end:draft});TD.classList.add('bpm');$('span',TD).innerHTML='<b></b> <small>BPM</small>';
   on($('.play',bar),playStop);
   $$('.ng',bar).forEach(function(n){var t,go=function(){var d=+n.dataset.d,a=Math.abs(d);setBpm(d>0?Math.floor(J.bpm/a+1)*a:Math.ceil(J.bpm/a-1)*a);tempoTxt();};     // to the next round number: 116 and +5 is 120, 116 and -10 is 110             // hold to keep going
@@ -3424,11 +3454,19 @@ function build(){
     n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
   var bt=$('.dr',bar);on(bt,function(){if(DRAG)return;beatTap();paint();});
   bt.addEventListener('pointerdown',function(e){hold(e,bt,null,{fixed:1,slide:fader('bt',bt),menu:function(){return [['spk','Beat volume',0,0,{max:1.5,get:function(){return volOf('bt');},set:function(v){setVolOf('bt',v);draft();}}],['fx','Effects on the beat',function(){goTab('fx');FXT=['bt'];paint();}]];}});});
-  BEATS.forEach(function(x){var o=on(el('<button class="opt">'+x[1]+'</button>'),function(){setBeat(x[0]);paint();});o.dataset.b=x[0];$('.beat',bar).appendChild(o);});
-  $('.beat',bar).appendChild(on(el('<button class="opt fill">Fill</button>'),function(){fillNow();paint();}));
+  BEATS.forEach(function(x){var o=on(el('<button class="opt bp"><span class="bpic"></span><span class="bn">'+x[1]+'</span></button>'),function(){setBeat(x[0]);paint();});o.dataset.b=x[0];$('.beat',bar).appendChild(o);});
+  $('.beat',bar).appendChild(on(el('<button class="opt bp fill" aria-label="Drum fill">'+icon('sticks')+'<span class="bn"><i>Drum </i>fill</span></button>'),function(){fillNow();paint();}));
   page.append(h,tabs,body,bar);
 }
-var LENS=[4,8,16,32],SW=null,FD=null,TD=null;
+var LENS=[4,8,16,32],SW=null,FD=null,TD=null,BZ=null,BL=null;
+// each beat shows its own steps, as it plays right now: cymbals on top, snare in the middle, kick at the bottom
+function beatPic(P){
+  var s='',k,R=[new Array(16).fill(0),new Array(16).fill(0),new Array(16).fill(0)];for(k in P)P[k].forEach(function(h,i){if(h)R[k==='kick'?2:k==='snare'||k==='clap'?1:0][i]=1;});
+  R.forEach(function(r,y){r.forEach(function(h,x){s+='<rect x="'+stepX(x)+'" y="'+y*5.6+'" width="2.3" height="4.4" rx=".7"'+(h?'':' opacity=".17"')+'/>';});});
+  return '<svg viewBox="0 0 50.700 15.600" fill="currentColor" aria-hidden="true"><rect class="hd" x="-99" y="-.6" width="3.500" height="16.800" rx=".9"/>'+s+'</svg>';
+}
+function stepX(x){return +(x*3+Math.floor(x/4)*1.1).toFixed(1);}
+function beatLook(){$$('.bp[data-b]').forEach(function(o){var P=busyBeat(o.dataset.b,J.busy);if(o._p===P)return;o._p=P;$('.bpic',o).innerHTML=beatPic(P);});}
 function swingLook(){                                // the step lights show it: long, short, long, short
   var h=.5+(J.swing||0)*SWING,a=(h*2).toFixed(3)+'fr ',b=((1-h)*2).toFixed(3)+'fr ',k=a+a+b+b;$('.s16').style.gridTemplateColumns=k+k+k+k;
 }
@@ -3465,7 +3503,7 @@ function paint(){
   cls(page,'arms',rs==='armed');cls(page,'recs',rs==='rec');
   $$('.lens button').forEach(function(b,i){cls(b,'on',LENS[i]===J.len);});
   var pl=$('.play');if(pl._r!==E.run){pl._r=E.run;pl.innerHTML=E.run?MT_STOP_SVG:MT_PLAY_SVG;pl.setAttribute('aria-label',E.run?'Stop':'Play');}
-  tempoTxt();swingLook();if(!TURN){SW.sync();FD.sync();}var bw=waiting('bt');var dr=$('.dr'),bs=beatSounding();cls(dr,'on',J.btOn);cls(dr,'live',bs);cls(dr,'wait',bw&&!bw.beat);if(dr._s!==bs){dr._s=bs;$('.dg',dr).innerHTML=bs?MT_STOP_SVG:MT_PLAY_SVG;dr.setAttribute('aria-label',bs?'Stop the beat':'Play the beat');}
+  tempoTxt();swingLook();if(!TURN){SW.sync();FD.sync();BZ.sync();BL.sync();}beatLook();var bw=waiting('bt');var dr=$('.dr'),bs=beatSounding();cls(dr,'on',J.btOn);cls(dr,'live',bs);cls(dr,'wait',bw&&!bw.beat);if(dr._s!==bs){dr._s=bs;$('.dg',dr).innerHTML=bs?MT_STOP_SVG:MT_PLAY_SVG;dr.setAttribute('aria-label',bs?'Stop the beat':'Play the beat');}
   $$('.beat .opt').forEach(function(o){if(o.dataset.b){cls(o,'on',J.btOn&&J.beat===o.dataset.b&&!(bw&&bw.beat));cls(o,'pick',!J.btOn&&J.beat===o.dataset.b);cls(o,'wait',bw&&bw.beat===o.dataset.b);}});
   cls($('.beat .fill'),'wait',J.fill!==null);
   buildRow();buildPads();if(DW&&DW.paint)DW.paint();
@@ -3528,8 +3566,9 @@ function drawBars(){
   g.x.fillStyle=col;for(var i=0;i<n;i++){var a=Math.floor(60*Math.pow(200,i/n)/sr*2048),z=Math.max(a+1,Math.floor(60*Math.pow(200,(i+1)/n)/sr*2048)),v=0;for(var k=a;k<z&&k<1024;k++)v=Math.max(v,fbuf[k]);var h=Math.max(2,Math.pow(v/255,1.6)*g.h);g.x.globalAlpha=.35+.65*v/255;g.x.fillRect(i*7,g.h-h,5,h);}
 }
 function lights(b){                                  // sixteen steps along the top of the bar: brighter where the beat hits, white where you are
-  var n=E.run?Math.floor(mod(b,4)*4):-1,w=$('.s16'),h=(J.btOn?J.beat:'')+(recState()||'');if(w._n===n&&w._h===h)return;
-  var P=J.btOn?DRUM_PATTERNS[J.beat]:{};$$('i',w).forEach(function(d,i){d.className=((P.kick&&P.kick[i])||(P.snare&&P.snare[i])?'h ':'')+(i===n?'go':'');});w._n=n;w._h=h;
+  var n=E.run?Math.floor(mod(b,4)*4):-1,w=$('.s16'),h=(J.btOn?J.beat+(J.busy||''):'')+(recState()||'');if(w._n===n&&w._h===h)return;
+  var P=J.btOn?busyBeat(J.beat,J.busy):{};$$('i',w).forEach(function(d,i){d.className=((P.kick&&P.kick[i])||(P.snare&&P.snare[i])?'h ':'')+(i===n?'go':'');});w._n=n;w._h=h;
+  var bs=n>=0&&beatSounding();$$('.bp[data-b] .hd').forEach(function(r){r.setAttribute('x',bs&&r.closest('.bp').dataset.b===J.beat?stepX(n)-.6:-99);});
 }
 
 // ---- pop-ups and panels ----
@@ -4162,7 +4201,7 @@ function save(name){
   if(write('pads-stage-saved',SAVED)){if(App.saved)App.saved();return true;}SAVED=was;J.name=nm;J.id=id;toast('Not saved: this device is out of room for tracks. Delete one you do not need, then try again');return false;
 }
 function nextName(){var n=1;while(SAVED.some(function(s){return s.name==='Track '+n;}))n++;return 'Track '+n;}
-function openJ(j){stop();if(DW)DW.close();FXT=[];if(FILT)setFilt(0);J=modern(JSON.parse(JSON.stringify(j)));allSounds(J).forEach(decode);bakeAll();gaugeAll(J);route();paint();}
+function openJ(j){stop();if(DW)DW.close();FXT=[];if(FILT)setFilt(0);if(BLEND)setBlend(0);J=modern(JSON.parse(JSON.stringify(j)));allSounds(J).forEach(decode);bakeAll();gaugeAll(J);route();paint();}
 function guard(then,title,verb){                       // only asks when there is something to lose. It says what you are about to do, so it never looks like the wrong button
   if(!unsaved())return then();
   var old=SAVED.some(function(x){return x.id===J.id;}),b=popup(title);b.classList.add('ask','going');
@@ -4237,7 +4276,7 @@ function jingleSheet(){
   var b=popup('Tracks',true);
   var draw=function(){
     if(!b.isConnected)return;$$('.sec',b).forEach(function(x){x.remove();});
-    wide(sec(b,''),icon('plus')+'New track','',function(){guard(function(){stop();if(DW)DW.close();READY.on=false;INST='melody';FXT=[];if(FILT)setFilt(0);J=newJingle(nextName());route();b.close();},'Start a new track?','start new');}).classList.add('newt');
+    wide(sec(b,''),icon('plus')+'New track','',function(){guard(function(){stop();if(DW)DW.close();READY.on=false;INST='melody';FXT=[];if(FILT)setFilt(0);if(BLEND)setBlend(0);J=newJingle(nextName());route();b.close();},'Start a new track?','start new');}).classList.add('newt');
     var t=sec(b,'This track'),n=el('<input class="name" maxlength="24" aria-label="Track name">');n.value=J.name;t.appendChild(n);
     wide(t,icon('save')+'Save','',function(){if(!save(n.value.trim()))return;draw();toast(J.name+' saved');}).disabled=!hasWork();
     if(!TAKE&&!App.noFiles)wide(t,icon('rec')+'Record to an audio file','rec',function(){b.close();takeGo();}).disabled=!hasWork();
@@ -4291,7 +4330,7 @@ function boot(){
 }
 
 // ================= the app itself: storage, old setups, Android, About =================
-var VERSION='1.4.2',BUILD=10,SINCE=8;                    // SINCE: What's New in About shows every line newer than this build
+var VERSION='1.5.0',BUILD=11,SINCE=10;                    // SINCE: What's New in About shows every line newer than this build
 // Shown once after an update, never on a fresh install, and any time from Settings, About.
 // BUILD must match versionCode in android/app/build.gradle. Order: New, then Improved, then Fixed, always.
 // The number at the end is the build a line arrived in. Someone updating sees every line newer than the build they had
@@ -4309,6 +4348,8 @@ var WHATS_NEW=[
   ['New','Record your track to an audio file.'],
   ['New','Shape any sample or drum with 16 dials: trim it, bend it, turn it backwards, add echo, then keep it in My sounds.'],
   ['New','Real recorded drums and cymbals, and 37 more sounds to put on your pads.'],
+  ['New','Busy: a dial that thins the beat out or fills it with extra hits. The drum pads change as you turn it.',11],
+  ['New','Blend: a dial that fades the drums one way, and everything else the other.',11],
   ['New','Turn a loop on or off from its Steps page, with the Loop button at the top.',10],
   ['New','Hold a step to see everything in it, and clear just the one you want.',10],
   ['New','Hold one of your own tones or sounds to rename or delete it.',10],
@@ -4317,6 +4358,9 @@ var WHATS_NEW=[
   ['New','Every tone is now a pad with its own symbol and colour.',8],
   ['New','The app tells you when a new version is ready on Google Play.',7],
   ['New','Hold a saved track to rename or copy it, or hold and drag to put your tracks in order.',6],
+  ['Improved','Every beat shows its own steps, with a light running along them. Drum fill has a pad of its own.',11],
+  ['Improved','Filter sits beside the tempo with Busy and Blend, and Swing is down with the drums.',11],
+  ['Improved','The tempo buttons go in 5s, and the dial covers the rest.',11],
   ['Improved','The tempo is a dial: slide up or down on it. Tap it for Tap along and the metronome.',10],
   ['Improved','The app asks before it deletes or removes anything.',10],
   ['Improved','Opening another track asks a clearer question, and only when there is something to save.',10],
