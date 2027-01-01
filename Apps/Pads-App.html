@@ -4330,7 +4330,7 @@ function boot(){
 }
 
 // ================= the app itself: storage, old setups, Android, About =================
-var VERSION='1.5.0',BUILD=11,SINCE=10;                    // SINCE: What's New in About shows every line newer than this build
+var VERSION='1.5.0',BUILD=12,SINCE=10;                    // SINCE: What's New in About shows every line newer than this build
 // Shown once after an update, never on a fresh install, and any time from Settings, About.
 // BUILD must match versionCode in android/app/build.gradle. Order: New, then Improved, then Fixed, always.
 // The number at the end is the build a line arrived in. Someone updating sees every line newer than the build they had
@@ -4546,7 +4546,7 @@ App.about=function(sheet){
 };
 // the recordings are made ready straight after opening, one instrument at a time, so the first note is already the real one
 STORE.open(function(){carryOver(function(o){boot();histSync();warmUp();
-  if(o&&o.was)setTimeout(function(){SET.wn=BUILD;keepSet();whatsNew(0);},900);else{var had=SET.wn||0;if(had<BUILD){SET.wn=BUILD;keepSet();}if(had&&had<BUILD)setTimeout(function(){whatsNew(had);},900);greet();}
+  if(o&&o.was)setTimeout(function(){SET.wn=BUILD;keepSet();whatsNew(0);},900);else{var had=SET.wn||0;if(had<BUILD){SET.wn=BUILD;keepSet();}if(had&&had<BUILD&&WHATS_NEW.some(function(x){return (x[2]||3)>had;}))setTimeout(function(){whatsNew(had);},900);greet();}
   setTimeout(lookForUpdate,1500);
 });});
 
